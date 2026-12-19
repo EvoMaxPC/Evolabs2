@@ -1,4 +1,1 @@
-Evo.Engine.Tests.Wave2EngineTests.TestWave2Catalog_DryRun_NoSystemMutation (Evo.Engine.Tests): explorer.extract-context-menu.add: 
-   at Evo.Engine.Tests.Wave2EngineTests.TestWave2Catalog_DryRun_NoSystemMutation() in /_/tests/Evo.Engine.Tests/Wave2EngineTests.cs:line 118
---- End of stack trace from previous location ---
-
+sin tests fallidos

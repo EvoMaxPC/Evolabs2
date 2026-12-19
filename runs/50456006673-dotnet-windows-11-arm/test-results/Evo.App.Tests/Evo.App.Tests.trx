@@ -1,0 +1,274 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="a8f9aedd-9708-4795-be23-61b2fd5a75c5" name="runneradmin@runnervm6bgbx 2026-12-18 22:45:55" runUser="runnervm6bgbx\runneradmin" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-18T22:45:55.1747509-08:00" queuing="2026-12-18T22:45:55.1747512-08:00" start="2026-12-18T22:45:54.2044879-08:00" finish="2026-12-18T22:45:55.8859203-08:00" />
+  <TestSettings name="default" id="6cc1004d-5130-47a5-914b-f354df08506d">
+    <Deployment runDeploymentRoot="runneradmin_runnervm6bgbx_2026-12-18_22_45_55" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="81004627-f837-4e31-bd7f-1763cc3a9078" testId="64e8f7c4-bed7-947c-d30d-661e9c3bb10e" testName="Evo.App.Tests.Tests.Diecisiete_Secciones_Titulos_Exactos" computerName="runnervm6bgbx" duration="00:00:00.0005948" startTime="2026-12-18T22:45:55.4073617-08:00" endTime="2026-12-18T22:45:55.4073618-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="81004627-f837-4e31-bd7f-1763cc3a9078" />
+    <UnitTestResult executionId="dd66eb09-10b9-49b6-bf54-727023e567ce" testId="239a0c38-4003-e2ae-ea41-df4b40938326" testName="Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: X64, esperado: &quot;x64&quot;)" computerName="runnervm6bgbx" duration="00:00:00.0000119" startTime="2026-12-18T22:45:55.0252120-08:00" endTime="2026-12-18T22:45:55.0252121-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dd66eb09-10b9-49b6-bf54-727023e567ce" />
+    <UnitTestResult executionId="77f86902-dd25-4e65-98a5-35a33373ce8f" testId="819e51b0-1a67-940f-9405-73a9fef189de" testName="Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: Arm, esperado: &quot;desconocido-Arm&quot;)" computerName="runnervm6bgbx" duration="00:00:00.0010814" startTime="2026-12-18T22:45:55.0247823-08:00" endTime="2026-12-18T22:45:55.0247824-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="77f86902-dd25-4e65-98a5-35a33373ce8f" />
+    <UnitTestResult executionId="24b6edd6-f282-4a63-8783-679888cc7364" testId="ad934e8c-30ab-db2b-cacf-a3eb49fa76e6" testName="Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: Arm64, esperado: &quot;arm64&quot;)" computerName="runnervm6bgbx" duration="00:00:00.0000017" startTime="2026-12-18T22:45:55.0252506-08:00" endTime="2026-12-18T22:45:55.0252506-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="24b6edd6-f282-4a63-8783-679888cc7364" />
+    <UnitTestResult executionId="aee12578-ecfb-46c8-aa9e-b4b616b553d2" testId="2a560098-1872-e3ea-902a-b2a7e61ef5b2" testName="Evo.App.Tests.UndoTests.Simular_Despues_Aplicar_Y_Deshacer_Vuelve_Al_Estado_Original" computerName="runnervm6bgbx" duration="00:00:00.0267259" startTime="2026-12-18T22:45:55.4005355-08:00" endTime="2026-12-18T22:45:55.4005359-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aee12578-ecfb-46c8-aa9e-b4b616b553d2" />
+    <UnitTestResult executionId="4c9a9135-5a0a-440f-9955-ece8a910f869" testId="7fb05f96-5d40-c99f-d068-5f8e91f28479" testName="Evo.App.Tests.Tests.Tarea_No_Disponible_Y_Comando_Permitido_Se_Ejecuta" computerName="runnervm6bgbx" duration="00:00:00.0254337" startTime="2026-12-18T22:45:55.3911720-08:00" endTime="2026-12-18T22:45:55.3911726-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4c9a9135-5a0a-440f-9955-ece8a910f869" />
+    <UnitTestResult executionId="ab56287d-a6a3-4710-92b2-035f9eecaf3d" testId="58c3ebd7-7d28-eed9-0008-ffe4eacd0f69" testName="Evo.App.Tests.UndoTests.DespuesDeAplicar_SegundoAplicarFalla_DeshacerReviertePrimera" computerName="runnervm6bgbx" duration="00:00:00.0281353" startTime="2026-12-18T22:45:55.3499978-08:00" endTime="2026-12-18T22:45:55.3499984-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ab56287d-a6a3-4710-92b2-035f9eecaf3d" />
+    <UnitTestResult executionId="655e9467-add5-4252-a351-98fee6447d50" testId="0fb259f3-e7bd-f2b6-9f9e-e58254657094" testName="Evo.App.Tests.UndoTests.DeshacerPorCapacidad_A_No_Afecta_A_B" computerName="runnervm6bgbx" duration="00:00:00.1516513" startTime="2026-12-18T22:45:55.2312564-08:00" endTime="2026-12-18T22:45:55.2312566-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="655e9467-add5-4252-a351-98fee6447d50" />
+    <UnitTestResult executionId="7abbcede-5816-4616-960b-43df3826a9c5" testId="e4aa4702-b421-3315-f856-0fcd70cd94c5" testName="Evo.App.Tests.AsyncApplyTests.ApplyAsync_SinProteccionDelSistema_RechazaSinMutar" computerName="runnervm6bgbx" duration="00:00:00.0383945" startTime="2026-12-18T22:45:55.3162395-08:00" endTime="2026-12-18T22:45:55.3162399-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7abbcede-5816-4616-960b-43df3826a9c5" />
+    <UnitTestResult executionId="b2e497af-a618-4f60-808a-8321879776ae" testId="f41a5656-9bac-1fc1-2a5d-e5d9980be9b3" testName="Evo.App.Tests.Tests.Confirmacion_No_Impide_Mutar_Fake" computerName="runnervm6bgbx" duration="00:00:00.0131439" startTime="2026-12-18T22:45:55.4066916-08:00" endTime="2026-12-18T22:45:55.4066922-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b2e497af-a618-4f60-808a-8321879776ae" />
+    <UnitTestResult executionId="67836419-16f2-4ac4-9596-6f21b2c8b2c6" testId="00a0e256-55d7-de88-b6fe-14e8e452b31c" testName="Evo.App.Tests.CommandRunnerTests.WindowsRunnerPropagatesCancellationAndKillsCommandTree" computerName="runnervm6bgbx" duration="00:00:00.5467820" startTime="2026-12-18T22:45:55.8156204-08:00" endTime="2026-12-18T22:45:55.8156209-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="67836419-16f2-4ac4-9596-6f21b2c8b2c6" />
+    <UnitTestResult executionId="98df4b25-d41b-48a7-8feb-174116cd99fd" testId="0d23a015-7fc0-ae39-8e3d-7d0c0e5b25fa" testName="Evo.App.Tests.ArchitectureMappingTests.EntornoReal_Arquitectura_NoVacia_Y_DeclaradaEnCatalogo" computerName="runnervm6bgbx" duration="00:00:00.0846705" startTime="2026-12-18T22:45:55.1034587-08:00" endTime="2026-12-18T22:45:55.1034592-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="98df4b25-d41b-48a7-8feb-174116cd99fd" />
+    <UnitTestResult executionId="f72dfec8-3c03-4f5d-8aa7-f1a060820f55" testId="7e9aa5ce-8cb8-abca-9538-891fa5f21096" testName="Evo.App.Tests.Tests.Apply_SinPuntoDisponible_MuestraElMensajeNuevo" computerName="runnervm6bgbx" duration="00:00:00.0046014" startTime="2026-12-18T22:45:55.4127333-08:00" endTime="2026-12-18T22:45:55.4127334-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f72dfec8-3c03-4f5d-8aa7-f1a060820f55" />
+    <UnitTestResult executionId="72d0e20e-2a8a-4519-a0a7-e84dce9478ed" testId="0e9e8513-e7b8-b280-8269-83951dc11db1" testName="Evo.App.Tests.CommandRunnerTests.RunnerRejectsPairNotInItsAllowlist" computerName="runnervm6bgbx" duration="00:00:00.0073086" startTime="2026-12-18T22:45:55.1350004-08:00" endTime="2026-12-18T22:45:55.1350006-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="72d0e20e-2a8a-4519-a0a7-e84dce9478ed" />
+    <UnitTestResult executionId="3c451dfb-6c77-4714-949b-697baffac2ff" testId="286b7cbc-a10a-01f0-5f68-dca58ab00f7a" testName="Evo.App.Tests.UndoTests.DespuesDeAplicar_Deshacer_RestauraValorPrevio" computerName="runnervm6bgbx" duration="00:00:00.0095862" startTime="2026-12-18T22:45:55.4116004-08:00" endTime="2026-12-18T22:45:55.4116007-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3c451dfb-6c77-4714-949b-697baffac2ff" />
+    <UnitTestResult executionId="5aa021fc-50a2-4401-af1c-789a34ec72b8" testId="557c91e8-dd2c-1a5e-7267-1476ecff826d" testName="Evo.App.Tests.Tests.Specified_No_Ejecutable" computerName="runnervm6bgbx" duration="00:00:00.0086979" startTime="2026-12-18T22:45:55.2872878-08:00" endTime="2026-12-18T22:45:55.2872882-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5aa021fc-50a2-4401-af1c-789a34ec72b8" />
+    <UnitTestResult executionId="b1359362-a140-4372-9b8f-bb37bb27f4b8" testId="49356a0e-3a14-45f7-c5ed-d4d4f2e4a771" testName="Evo.App.Tests.Tests.Privilege_Admin_NoAdmin_Muestra_Aviso" computerName="runnervm6bgbx" duration="00:00:00.0008507" startTime="2026-12-18T22:45:55.4137822-08:00" endTime="2026-12-18T22:45:55.4137825-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b1359362-a140-4372-9b8f-bb37bb27f4b8" />
+    <UnitTestResult executionId="bbfdd6f5-d6ab-42b1-bcce-b2206fb6ab20" testId="b1f5cfc1-6746-cae8-e26e-1c70903e059a" testName="Evo.App.Tests.AsyncApplyTests.ApplyAsync_RechazaUnaSegundaOperacionMientrasHayUnaEnCurso" computerName="runnervm6bgbx" duration="00:00:00.0234624" startTime="2026-12-18T22:45:55.3544647-08:00" endTime="2026-12-18T22:45:55.3544652-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bbfdd6f5-d6ab-42b1-bcce-b2206fb6ab20" />
+    <UnitTestResult executionId="1a640dfe-c9a3-4272-80d7-472ad1a08dc9" testId="054fc8df-603a-f158-3306-ba0e1e9d578d" testName="Evo.App.Tests.UndoTests.DosClicsEnDeshacer_ElSegundo_DiceNoHayNada" computerName="runnervm6bgbx" duration="00:00:00.0333623" startTime="2026-12-18T22:45:55.3080417-08:00" endTime="2026-12-18T22:45:55.3080425-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1a640dfe-c9a3-4272-80d7-472ad1a08dc9" />
+    <UnitTestResult executionId="2863f415-b7ba-41e7-a16d-52a4cb2f7b37" testId="107c0db4-682e-2360-5a22-17afe1133d17" testName="Evo.App.Tests.BcdAppTests.Aplicar_AccionBcd_EstadoDevuelto_IndicaExitoYDryRun" computerName="runnervm6bgbx" duration="00:00:00.0153559" startTime="2026-12-18T22:45:55.4124093-08:00" endTime="2026-12-18T22:45:55.4124095-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2863f415-b7ba-41e7-a16d-52a4cb2f7b37" />
+    <UnitTestResult executionId="b3eeb7d0-676f-4432-af2c-41cddc4510b5" testId="a7375c17-6759-46d5-f9e4-b6e79d56c0c5" testName="Evo.App.Tests.Tests.Windows_NoCompatible_NoAplicaNada" computerName="runnervm6bgbx" duration="00:00:00.0006779" startTime="2026-12-18T22:45:55.4196709-08:00" endTime="2026-12-18T22:45:55.4196711-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b3eeb7d0-676f-4432-af2c-41cddc4510b5" />
+    <UnitTestResult executionId="b7f959d3-c71c-4ff1-b10a-da909cca4bc3" testId="894f873d-1a8e-d8dd-60d2-2a20a4596039" testName="Evo.App.Tests.UndoTests.DespuesDeAplicar_Deshacer_EliminaValorCreado" computerName="runnervm6bgbx" duration="00:00:00.0307429" startTime="2026-12-18T22:45:55.2650079-08:00" endTime="2026-12-18T22:45:55.2650086-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b7f959d3-c71c-4ff1-b10a-da909cca4bc3" />
+    <UnitTestResult executionId="0032d042-22a6-4251-8af5-f19a173e84ee" testId="a8098573-a0ff-91e8-cee3-db03b0e4a928" testName="Evo.App.Tests.Tests.Critical_Bloqueada" computerName="runnervm6bgbx" duration="00:00:00.0032410" startTime="2026-12-18T22:45:55.3648472-08:00" endTime="2026-12-18T22:45:55.3648476-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0032d042-22a6-4251-8af5-f19a173e84ee" />
+    <UnitTestResult executionId="899822bb-70d8-4298-9400-9db72c214829" testId="e7e5b737-4281-0189-86fc-d9d855cfa8ca" testName="Evo.App.Tests.Tests.Execute_TodasOmitidas_DiceNadaQueCambiar" computerName="runnervm6bgbx" duration="00:00:00.0227622" startTime="2026-12-18T22:45:55.3613519-08:00" endTime="2026-12-18T22:45:55.3613523-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="899822bb-70d8-4298-9400-9db72c214829" />
+    <UnitTestResult executionId="7e79d73a-3f24-4afb-9ad5-74033cd2d50e" testId="658480f0-2416-a38f-7bb0-116950d8bbc8" testName="Evo.App.Tests.Tests.Execute_TodasOmitidas_DeshacerDiceNoHayNada" computerName="runnervm6bgbx" duration="00:00:00.0357094" startTime="2026-12-18T22:45:55.2778015-08:00" endTime="2026-12-18T22:45:55.2778021-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7e79d73a-3f24-4afb-9ad5-74033cd2d50e" />
+    <UnitTestResult executionId="7c14eb43-87ea-49a2-8c76-951bc8261446" testId="6ef8675c-6891-b77f-7fa5-97e0c9e706d6" testName="Evo.App.Tests.AsyncApplyTests.ApplyAsync_ConTokenCancelado_NoLanzaExcepcion" computerName="runnervm6bgbx" duration="00:00:00.1120464" startTime="2026-12-18T22:45:55.2335155-08:00" endTime="2026-12-18T22:45:55.2335157-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7c14eb43-87ea-49a2-8c76-951bc8261446" />
+    <UnitTestResult executionId="9d9e39b3-25c0-4b12-a508-777adbe866f3" testId="4e133e7f-cea3-63ea-624c-259fec3273a6" testName="Evo.App.Tests.UndoTests.DeshacerSinAplicar_Dice_NoHayNada" computerName="runnervm6bgbx" duration="00:00:00.0590342" startTime="2026-12-18T22:45:55.0676141-08:00" endTime="2026-12-18T22:45:55.0676143-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9d9e39b3-25c0-4b12-a508-777adbe866f3" />
+    <UnitTestResult executionId="3a2a9536-ad5c-4ce2-906d-b457f6d1490b" testId="049c99eb-dc41-6df5-2d96-973842888bbe" testName="Evo.App.Tests.UndoTests.AplicarADosVeces_DeshacerUnaVez_VuelveAlEstadoOriginal" computerName="runnervm6bgbx" duration="00:00:00.0142643" startTime="2026-12-18T22:45:55.3682575-08:00" endTime="2026-12-18T22:45:55.3682577-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3a2a9536-ad5c-4ce2-906d-b457f6d1490b" />
+    <UnitTestResult executionId="ac3d4391-6a09-41a5-b5fe-443cd6a643ec" testId="afe02a57-992a-99eb-68b8-e3f63a76ea07" testName="Evo.App.Tests.Tests.Simular_DryRun_No_Muta_Fake" computerName="runnervm6bgbx" duration="00:00:00.1609461" startTime="2026-12-18T22:45:55.2276398-08:00" endTime="2026-12-18T22:45:55.2276403-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="ac3d4391-6a09-41a5-b5fe-443cd6a643ec" />
+    <UnitTestResult executionId="4807e217-4b01-4633-93f9-0044d4618a37" testId="e4fd1529-cacd-f06a-6c26-633fdb31d57c" testName="Evo.App.Tests.Tests.Restauracion_Pendiente_No_Llama_Al_Motor" computerName="runnervm6bgbx" duration="00:00:00.0031513" startTime="2026-12-18T22:45:55.4189040-08:00" endTime="2026-12-18T22:45:55.4189043-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4807e217-4b01-4633-93f9-0044d4618a37" />
+    <UnitTestResult executionId="b8656b0f-342f-4623-ba24-5fd528c96796" testId="8a8a432b-6bcc-fa54-aeb9-19bede540f96" testName="Evo.App.Tests.Tests.Seccion_Sin_Capacidades_Muestra_Sin_Capacidades_Todavia" computerName="runnervm6bgbx" duration="00:00:00.0006788" startTime="2026-12-18T22:45:55.4261984-08:00" endTime="2026-12-18T22:45:55.4261988-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b8656b0f-342f-4623-ba24-5fd528c96796" />
+    <UnitTestResult executionId="529f8b01-ae7a-4c96-80b6-bffe70e115f0" testId="b97173d8-2ac8-4e3f-cc97-de846e2f579b" testName="Evo.App.Tests.Tests.TrustedInstaller_No_Disponible" computerName="runnervm6bgbx" duration="00:00:00.0435687" startTime="2026-12-18T22:45:55.0520873-08:00" endTime="2026-12-18T22:45:55.0520877-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="529f8b01-ae7a-4c96-80b6-bffe70e115f0" />
+    <UnitTestResult executionId="4fca41cc-a656-433f-82b8-3235a9117bfc" testId="7fadd0c4-f550-c64d-5c89-ad5976c2a82d" testName="Evo.App.Tests.AsyncApplyTests.IsBusy_EsVerdaderoDuranteLaOperacionYFalsoAlTerminar" computerName="runnervm6bgbx" duration="00:00:00.0311153" startTime="2026-12-18T22:45:55.2682511-08:00" endTime="2026-12-18T22:45:55.2682512-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4fca41cc-a656-433f-82b8-3235a9117bfc" />
+    <UnitTestResult executionId="f6f3f2b8-3c6c-435a-87f5-dcd4194aebd4" testId="49b27fe6-de9a-8000-eeb3-4ee61e21e6ab" testName="Evo.App.Tests.Tests.RestorePoint_Bloqueada_SinServicio" computerName="runnervm6bgbx" duration="00:00:00.0281522" startTime="2026-12-18T22:45:55.3315386-08:00" endTime="2026-12-18T22:45:55.3315394-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f6f3f2b8-3c6c-435a-87f5-dcd4194aebd4" />
+    <UnitTestResult executionId="acaad6a8-f887-4fd9-a10f-4431d6083003" testId="36382ce0-97bb-169e-be38-50a2e87eb221" testName="Evo.App.Tests.Tests.Build_Conocido_Cliente_Compatible" computerName="runnervm6bgbx" duration="00:00:00.0003537" startTime="2026-12-18T22:45:55.2783700-08:00" endTime="2026-12-18T22:45:55.2783703-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="acaad6a8-f887-4fd9-a10f-4431d6083003" />
+    <UnitTestResult executionId="b29891e8-4b90-4fcb-b52e-2f0c0708498f" testId="e1d7b6d1-4c72-3f57-b02f-7ea166a18482" testName="Evo.App.Tests.CommandRunnerTests.WindowsRunnerStartsAllowlistedSystemCommandAndCapturesOutput" computerName="runnervm6bgbx" duration="00:00:00.1330835" startTime="2026-12-18T22:45:55.2682052-08:00" endTime="2026-12-18T22:45:55.2682056-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b29891e8-4b90-4fcb-b52e-2f0c0708498f" />
+    <UnitTestResult executionId="3dd1510b-4dc0-4ce4-ae8f-d02e925dfec7" testId="9e81ed59-621b-f0eb-8df8-02ff2762b529" testName="Evo.App.Tests.BcdAppTests.Aplicar_AccionBcd_ConFake_MutaYDeshaceHastaElEstadoOriginal" computerName="runnervm6bgbx" duration="00:00:00.0202719" startTime="2026-12-18T22:45:55.3960420-08:00" endTime="2026-12-18T22:45:55.3960424-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3dd1510b-4dc0-4ce4-ae8f-d02e925dfec7" />
+    <UnitTestResult executionId="e115db00-cd2f-40dd-846a-2b9a1e215361" testId="81ec1ccc-e80b-a6e2-2d62-15d6d6ae8dc1" testName="Evo.App.Tests.Tests.Build_Desconocido_NoAplicaNada" computerName="runnervm6bgbx" duration="00:00:00.0014946" startTime="2026-12-18T22:45:55.4153639-08:00" endTime="2026-12-18T22:45:55.4153641-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e115db00-cd2f-40dd-846a-2b9a1e215361" />
+    <UnitTestResult executionId="62149432-e000-45b1-a347-492d3cd2e679" testId="ce09de10-e150-c524-7fa7-c56086b84964" testName="Evo.App.Tests.Tests.AplicarYDeshacer_Fake_Vuelve_Al_Estado_Original" computerName="runnervm6bgbx" duration="00:00:00.0050395" startTime="2026-12-18T22:45:55.4253100-08:00" endTime="2026-12-18T22:45:55.4253105-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="62149432-e000-45b1-a347-492d3cd2e679" />
+    <UnitTestResult executionId="bfb72926-487b-43bb-84f6-527b1b4288c2" testId="8bce8e5c-0761-06af-4826-f21864124393" testName="Evo.App.Tests.AsyncApplyTests.ApplyAsync_DevuelveElControlAntesDeQueTermineElPuntoDeRestauracion" computerName="runnervm6bgbx" duration="00:00:00.0092095" startTime="2026-12-18T22:45:55.3658601-08:00" endTime="2026-12-18T22:45:55.3658603-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bfb72926-487b-43bb-84f6-527b1b4288c2" />
+    <UnitTestResult executionId="9a55e040-a570-4317-8484-a4f52ea55c87" testId="e3870065-35d4-c0f1-49e1-4ce23de6e2ef" testName="Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: X86, esperado: &quot;x86&quot;)" computerName="runnervm6bgbx" duration="00:00:00.0057212" startTime="2026-12-18T22:45:55.0191235-08:00" endTime="2026-12-18T22:45:55.0192096-08:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9a55e040-a570-4317-8484-a4f52ea55c87" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Evo.App.Tests.AsyncApplyTests.ApplyAsync_SinProteccionDelSistema_RechazaSinMutar" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="e4aa4702-b421-3315-f856-0fcd70cd94c5">
+      <Execution id="7abbcede-5816-4616-960b-43df3826a9c5" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.AsyncApplyTests" name="ApplyAsync_SinProteccionDelSistema_RechazaSinMutar" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.Execute_TodasOmitidas_DiceNadaQueCambiar" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="e7e5b737-4281-0189-86fc-d9d855cfa8ca">
+      <Execution id="899822bb-70d8-4298-9400-9db72c214829" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="Execute_TodasOmitidas_DiceNadaQueCambiar" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.AsyncApplyTests.ApplyAsync_RechazaUnaSegundaOperacionMientrasHayUnaEnCurso" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="b1f5cfc1-6746-cae8-e26e-1c70903e059a">
+      <Execution id="bbfdd6f5-d6ab-42b1-bcce-b2206fb6ab20" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.AsyncApplyTests" name="ApplyAsync_RechazaUnaSegundaOperacionMientrasHayUnaEnCurso" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.AsyncApplyTests.IsBusy_EsVerdaderoDuranteLaOperacionYFalsoAlTerminar" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="7fadd0c4-f550-c64d-5c89-ad5976c2a82d">
+      <Execution id="4fca41cc-a656-433f-82b8-3235a9117bfc" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.AsyncApplyTests" name="IsBusy_EsVerdaderoDuranteLaOperacionYFalsoAlTerminar" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.Apply_SinPuntoDisponible_MuestraElMensajeNuevo" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="7e9aa5ce-8cb8-abca-9538-891fa5f21096">
+      <Execution id="f72dfec8-3c03-4f5d-8aa7-f1a060820f55" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="Apply_SinPuntoDisponible_MuestraElMensajeNuevo" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.TrustedInstaller_No_Disponible" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="b97173d8-2ac8-4e3f-cc97-de846e2f579b">
+      <Execution id="529f8b01-ae7a-4c96-80b6-bffe70e115f0" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="TrustedInstaller_No_Disponible" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.Critical_Bloqueada" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="a8098573-a0ff-91e8-cee3-db03b0e4a928">
+      <Execution id="0032d042-22a6-4251-8af5-f19a173e84ee" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="Critical_Bloqueada" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.UndoTests.DosClicsEnDeshacer_ElSegundo_DiceNoHayNada" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="054fc8df-603a-f158-3306-ba0e1e9d578d">
+      <Execution id="1a640dfe-c9a3-4272-80d7-472ad1a08dc9" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.UndoTests" name="DosClicsEnDeshacer_ElSegundo_DiceNoHayNada" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.UndoTests.DeshacerSinAplicar_Dice_NoHayNada" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="4e133e7f-cea3-63ea-624c-259fec3273a6">
+      <Execution id="9d9e39b3-25c0-4b12-a508-777adbe866f3" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.UndoTests" name="DeshacerSinAplicar_Dice_NoHayNada" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.Seccion_Sin_Capacidades_Muestra_Sin_Capacidades_Todavia" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="8a8a432b-6bcc-fa54-aeb9-19bede540f96">
+      <Execution id="b8656b0f-342f-4623-ba24-5fd528c96796" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="Seccion_Sin_Capacidades_Muestra_Sin_Capacidades_Todavia" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.CommandRunnerTests.WindowsRunnerStartsAllowlistedSystemCommandAndCapturesOutput" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="e1d7b6d1-4c72-3f57-b02f-7ea166a18482">
+      <Execution id="b29891e8-4b90-4fcb-b52e-2f0c0708498f" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.CommandRunnerTests" name="WindowsRunnerStartsAllowlistedSystemCommandAndCapturesOutput" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: X64, esperado: &quot;x64&quot;)" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="239a0c38-4003-e2ae-ea41-df4b40938326">
+      <Execution id="dd66eb09-10b9-49b6-bf54-727023e567ce" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.ArchitectureMappingTests" name="MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: Arm64, esperado: &quot;arm64&quot;)" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="ad934e8c-30ab-db2b-cacf-a3eb49fa76e6">
+      <Execution id="24b6edd6-f282-4a63-8783-679888cc7364" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.ArchitectureMappingTests" name="MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.Specified_No_Ejecutable" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="557c91e8-dd2c-1a5e-7267-1476ecff826d">
+      <Execution id="5aa021fc-50a2-4401-af1c-789a34ec72b8" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="Specified_No_Ejecutable" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.CommandRunnerTests.WindowsRunnerPropagatesCancellationAndKillsCommandTree" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="00a0e256-55d7-de88-b6fe-14e8e452b31c">
+      <Execution id="67836419-16f2-4ac4-9596-6f21b2c8b2c6" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.CommandRunnerTests" name="WindowsRunnerPropagatesCancellationAndKillsCommandTree" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: Arm, esperado: &quot;desconocido-Arm&quot;)" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="819e51b0-1a67-940f-9405-73a9fef189de">
+      <Execution id="77f86902-dd25-4e65-98a5-35a33373ce8f" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.ArchitectureMappingTests" name="MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.UndoTests.DespuesDeAplicar_Deshacer_RestauraValorPrevio" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="286b7cbc-a10a-01f0-5f68-dca58ab00f7a">
+      <Execution id="3c451dfb-6c77-4714-949b-697baffac2ff" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.UndoTests" name="DespuesDeAplicar_Deshacer_RestauraValorPrevio" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.UndoTests.Simular_Despues_Aplicar_Y_Deshacer_Vuelve_Al_Estado_Original" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="2a560098-1872-e3ea-902a-b2a7e61ef5b2">
+      <Execution id="aee12578-ecfb-46c8-aa9e-b4b616b553d2" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.UndoTests" name="Simular_Despues_Aplicar_Y_Deshacer_Vuelve_Al_Estado_Original" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.CommandRunnerTests.RunnerRejectsPairNotInItsAllowlist" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="0e9e8513-e7b8-b280-8269-83951dc11db1">
+      <Execution id="72d0e20e-2a8a-4519-a0a7-e84dce9478ed" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.CommandRunnerTests" name="RunnerRejectsPairNotInItsAllowlist" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.Diecisiete_Secciones_Titulos_Exactos" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="64e8f7c4-bed7-947c-d30d-661e9c3bb10e">
+      <Execution id="81004627-f837-4e31-bd7f-1763cc3a9078" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="Diecisiete_Secciones_Titulos_Exactos" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.Windows_NoCompatible_NoAplicaNada" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="a7375c17-6759-46d5-f9e4-b6e79d56c0c5">
+      <Execution id="b3eeb7d0-676f-4432-af2c-41cddc4510b5" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="Windows_NoCompatible_NoAplicaNada" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.UndoTests.DespuesDeAplicar_Deshacer_EliminaValorCreado" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="894f873d-1a8e-d8dd-60d2-2a20a4596039">
+      <Execution id="b7f959d3-c71c-4ff1-b10a-da909cca4bc3" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.UndoTests" name="DespuesDeAplicar_Deshacer_EliminaValorCreado" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.AsyncApplyTests.ApplyAsync_ConTokenCancelado_NoLanzaExcepcion" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="6ef8675c-6891-b77f-7fa5-97e0c9e706d6">
+      <Execution id="7c14eb43-87ea-49a2-8c76-951bc8261446" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.AsyncApplyTests" name="ApplyAsync_ConTokenCancelado_NoLanzaExcepcion" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.RestorePoint_Bloqueada_SinServicio" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="49b27fe6-de9a-8000-eeb3-4ee61e21e6ab">
+      <Execution id="f6f3f2b8-3c6c-435a-87f5-dcd4194aebd4" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="RestorePoint_Bloqueada_SinServicio" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.Tarea_No_Disponible_Y_Comando_Permitido_Se_Ejecuta" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="7fb05f96-5d40-c99f-d068-5f8e91f28479">
+      <Execution id="4c9a9135-5a0a-440f-9955-ece8a910f869" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="Tarea_No_Disponible_Y_Comando_Permitido_Se_Ejecuta" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.Execute_TodasOmitidas_DeshacerDiceNoHayNada" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="658480f0-2416-a38f-7bb0-116950d8bbc8">
+      <Execution id="7e79d73a-3f24-4afb-9ad5-74033cd2d50e" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="Execute_TodasOmitidas_DeshacerDiceNoHayNada" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.ArchitectureMappingTests.EntornoReal_Arquitectura_NoVacia_Y_DeclaradaEnCatalogo" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="0d23a015-7fc0-ae39-8e3d-7d0c0e5b25fa">
+      <Execution id="98df4b25-d41b-48a7-8feb-174116cd99fd" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.ArchitectureMappingTests" name="EntornoReal_Arquitectura_NoVacia_Y_DeclaradaEnCatalogo" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.BcdAppTests.Aplicar_AccionBcd_EstadoDevuelto_IndicaExitoYDryRun" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="107c0db4-682e-2360-5a22-17afe1133d17">
+      <Execution id="2863f415-b7ba-41e7-a16d-52a4cb2f7b37" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.BcdAppTests" name="Aplicar_AccionBcd_EstadoDevuelto_IndicaExitoYDryRun" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.Build_Conocido_Cliente_Compatible" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="36382ce0-97bb-169e-be38-50a2e87eb221">
+      <Execution id="acaad6a8-f887-4fd9-a10f-4431d6083003" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="Build_Conocido_Cliente_Compatible" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.UndoTests.DeshacerPorCapacidad_A_No_Afecta_A_B" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="0fb259f3-e7bd-f2b6-9f9e-e58254657094">
+      <Execution id="655e9467-add5-4252-a351-98fee6447d50" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.UndoTests" name="DeshacerPorCapacidad_A_No_Afecta_A_B" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.AplicarYDeshacer_Fake_Vuelve_Al_Estado_Original" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="ce09de10-e150-c524-7fa7-c56086b84964">
+      <Execution id="62149432-e000-45b1-a347-492d3cd2e679" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="AplicarYDeshacer_Fake_Vuelve_Al_Estado_Original" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.Privilege_Admin_NoAdmin_Muestra_Aviso" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="49356a0e-3a14-45f7-c5ed-d4d4f2e4a771">
+      <Execution id="b1359362-a140-4372-9b8f-bb37bb27f4b8" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="Privilege_Admin_NoAdmin_Muestra_Aviso" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.BcdAppTests.Aplicar_AccionBcd_ConFake_MutaYDeshaceHastaElEstadoOriginal" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="9e81ed59-621b-f0eb-8df8-02ff2762b529">
+      <Execution id="3dd1510b-4dc0-4ce4-ae8f-d02e925dfec7" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.BcdAppTests" name="Aplicar_AccionBcd_ConFake_MutaYDeshaceHastaElEstadoOriginal" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.Simular_DryRun_No_Muta_Fake" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="afe02a57-992a-99eb-68b8-e3f63a76ea07">
+      <Execution id="ac3d4391-6a09-41a5-b5fe-443cd6a643ec" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="Simular_DryRun_No_Muta_Fake" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.Confirmacion_No_Impide_Mutar_Fake" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="f41a5656-9bac-1fc1-2a5d-e5d9980be9b3">
+      <Execution id="b2e497af-a618-4f60-808a-8321879776ae" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="Confirmacion_No_Impide_Mutar_Fake" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.UndoTests.DespuesDeAplicar_SegundoAplicarFalla_DeshacerReviertePrimera" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="58c3ebd7-7d28-eed9-0008-ffe4eacd0f69">
+      <Execution id="ab56287d-a6a3-4710-92b2-035f9eecaf3d" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.UndoTests" name="DespuesDeAplicar_SegundoAplicarFalla_DeshacerReviertePrimera" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: X86, esperado: &quot;x86&quot;)" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="e3870065-35d4-c0f1-49e1-4ce23de6e2ef">
+      <Execution id="9a55e040-a570-4317-8484-a4f52ea55c87" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.ArchitectureMappingTests" name="MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.UndoTests.AplicarADosVeces_DeshacerUnaVez_VuelveAlEstadoOriginal" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="049c99eb-dc41-6df5-2d96-973842888bbe">
+      <Execution id="3a2a9536-ad5c-4ce2-906d-b457f6d1490b" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.UndoTests" name="AplicarADosVeces_DeshacerUnaVez_VuelveAlEstadoOriginal" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.Build_Desconocido_NoAplicaNada" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="81ec1ccc-e80b-a6e2-2d62-15d6d6ae8dc1">
+      <Execution id="e115db00-cd2f-40dd-846a-2b9a1e215361" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="Build_Desconocido_NoAplicaNada" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.AsyncApplyTests.ApplyAsync_DevuelveElControlAntesDeQueTermineElPuntoDeRestauracion" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="8bce8e5c-0761-06af-4826-f21864124393">
+      <Execution id="bfb72926-487b-43bb-84f6-527b1b4288c2" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.AsyncApplyTests" name="ApplyAsync_DevuelveElControlAntesDeQueTermineElPuntoDeRestauracion" />
+    </UnitTest>
+    <UnitTest name="Evo.App.Tests.Tests.Restauracion_Pendiente_No_Llama_Al_Motor" storage="d:\a\evolabs2\evolabs2\tests\evo.app.tests\bin\release\net10.0-windows\evo.app.tests.dll" id="e4fd1529-cacd-f06a-6c26-633fdb31d57c">
+      <Execution id="4807e217-4b01-4633-93f9-0044d4618a37" />
+      <TestMethod codeBase="D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll" adapterTypeName="executor://xunit/VsTestRunner2/netcoreapp" className="Evo.App.Tests.Tests" name="Restauracion_Pendiente_No_Llama_Al_Motor" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="64e8f7c4-bed7-947c-d30d-661e9c3bb10e" executionId="81004627-f837-4e31-bd7f-1763cc3a9078" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="239a0c38-4003-e2ae-ea41-df4b40938326" executionId="dd66eb09-10b9-49b6-bf54-727023e567ce" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="819e51b0-1a67-940f-9405-73a9fef189de" executionId="77f86902-dd25-4e65-98a5-35a33373ce8f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ad934e8c-30ab-db2b-cacf-a3eb49fa76e6" executionId="24b6edd6-f282-4a63-8783-679888cc7364" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="2a560098-1872-e3ea-902a-b2a7e61ef5b2" executionId="aee12578-ecfb-46c8-aa9e-b4b616b553d2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7fb05f96-5d40-c99f-d068-5f8e91f28479" executionId="4c9a9135-5a0a-440f-9955-ece8a910f869" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="58c3ebd7-7d28-eed9-0008-ffe4eacd0f69" executionId="ab56287d-a6a3-4710-92b2-035f9eecaf3d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0fb259f3-e7bd-f2b6-9f9e-e58254657094" executionId="655e9467-add5-4252-a351-98fee6447d50" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e4aa4702-b421-3315-f856-0fcd70cd94c5" executionId="7abbcede-5816-4616-960b-43df3826a9c5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f41a5656-9bac-1fc1-2a5d-e5d9980be9b3" executionId="b2e497af-a618-4f60-808a-8321879776ae" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="00a0e256-55d7-de88-b6fe-14e8e452b31c" executionId="67836419-16f2-4ac4-9596-6f21b2c8b2c6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0d23a015-7fc0-ae39-8e3d-7d0c0e5b25fa" executionId="98df4b25-d41b-48a7-8feb-174116cd99fd" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7e9aa5ce-8cb8-abca-9538-891fa5f21096" executionId="f72dfec8-3c03-4f5d-8aa7-f1a060820f55" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="0e9e8513-e7b8-b280-8269-83951dc11db1" executionId="72d0e20e-2a8a-4519-a0a7-e84dce9478ed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="286b7cbc-a10a-01f0-5f68-dca58ab00f7a" executionId="3c451dfb-6c77-4714-949b-697baffac2ff" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="557c91e8-dd2c-1a5e-7267-1476ecff826d" executionId="5aa021fc-50a2-4401-af1c-789a34ec72b8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="49356a0e-3a14-45f7-c5ed-d4d4f2e4a771" executionId="b1359362-a140-4372-9b8f-bb37bb27f4b8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b1f5cfc1-6746-cae8-e26e-1c70903e059a" executionId="bbfdd6f5-d6ab-42b1-bcce-b2206fb6ab20" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="054fc8df-603a-f158-3306-ba0e1e9d578d" executionId="1a640dfe-c9a3-4272-80d7-472ad1a08dc9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="107c0db4-682e-2360-5a22-17afe1133d17" executionId="2863f415-b7ba-41e7-a16d-52a4cb2f7b37" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a7375c17-6759-46d5-f9e4-b6e79d56c0c5" executionId="b3eeb7d0-676f-4432-af2c-41cddc4510b5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="894f873d-1a8e-d8dd-60d2-2a20a4596039" executionId="b7f959d3-c71c-4ff1-b10a-da909cca4bc3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a8098573-a0ff-91e8-cee3-db03b0e4a928" executionId="0032d042-22a6-4251-8af5-f19a173e84ee" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e7e5b737-4281-0189-86fc-d9d855cfa8ca" executionId="899822bb-70d8-4298-9400-9db72c214829" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="658480f0-2416-a38f-7bb0-116950d8bbc8" executionId="7e79d73a-3f24-4afb-9ad5-74033cd2d50e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6ef8675c-6891-b77f-7fa5-97e0c9e706d6" executionId="7c14eb43-87ea-49a2-8c76-951bc8261446" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4e133e7f-cea3-63ea-624c-259fec3273a6" executionId="9d9e39b3-25c0-4b12-a508-777adbe866f3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="049c99eb-dc41-6df5-2d96-973842888bbe" executionId="3a2a9536-ad5c-4ce2-906d-b457f6d1490b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="afe02a57-992a-99eb-68b8-e3f63a76ea07" executionId="ac3d4391-6a09-41a5-b5fe-443cd6a643ec" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e4fd1529-cacd-f06a-6c26-633fdb31d57c" executionId="4807e217-4b01-4633-93f9-0044d4618a37" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8a8a432b-6bcc-fa54-aeb9-19bede540f96" executionId="b8656b0f-342f-4623-ba24-5fd528c96796" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b97173d8-2ac8-4e3f-cc97-de846e2f579b" executionId="529f8b01-ae7a-4c96-80b6-bffe70e115f0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7fadd0c4-f550-c64d-5c89-ad5976c2a82d" executionId="4fca41cc-a656-433f-82b8-3235a9117bfc" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="49b27fe6-de9a-8000-eeb3-4ee61e21e6ab" executionId="f6f3f2b8-3c6c-435a-87f5-dcd4194aebd4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="36382ce0-97bb-169e-be38-50a2e87eb221" executionId="acaad6a8-f887-4fd9-a10f-4431d6083003" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e1d7b6d1-4c72-3f57-b02f-7ea166a18482" executionId="b29891e8-4b90-4fcb-b52e-2f0c0708498f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="9e81ed59-621b-f0eb-8df8-02ff2762b529" executionId="3dd1510b-4dc0-4ce4-ae8f-d02e925dfec7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="81ec1ccc-e80b-a6e2-2d62-15d6d6ae8dc1" executionId="e115db00-cd2f-40dd-846a-2b9a1e215361" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ce09de10-e150-c524-7fa7-c56086b84964" executionId="62149432-e000-45b1-a347-492d3cd2e679" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8bce8e5c-0761-06af-4826-f21864124393" executionId="bfb72926-487b-43bb-84f6-527b1b4288c2" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e3870065-35d4-c0f1-49e1-4ce23de6e2ef" executionId="9a55e040-a570-4317-8484-a4f52ea55c87" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="41" executed="41" passed="41" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.16)&#xD;
+[xUnit.net 00:00:00.12]   Discovering: Evo.App.Tests&#xD;
+[xUnit.net 00:00:00.19]   Discovered:  Evo.App.Tests&#xD;
+[xUnit.net 00:00:00.19]   Starting:    Evo.App.Tests&#xD;
+[xUnit.net 00:00:01.06]   Finished:    Evo.App.Tests&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

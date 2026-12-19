@@ -1,61 +1,61 @@
-Build started 12/18/2026 10:42:58 PM.
+Build started 12/18/2026 10:45:52 PM.
 Test run for D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\bin\Release\net10.0-windows\Evo.App.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.16)
 [xUnit.net 00:00:00.12]   Discovering: Evo.App.Tests
-[xUnit.net 00:00:00.18]   Discovered:  Evo.App.Tests
-[xUnit.net 00:00:00.18]   Starting:    Evo.App.Tests
+[xUnit.net 00:00:00.19]   Discovered:  Evo.App.Tests
+[xUnit.net 00:00:00.19]   Starting:    Evo.App.Tests
   Passed Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: X86, esperado: "x86") [5 ms]
   Passed Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: Arm, esperado: "desconocido-Arm") [1 ms]
   Passed Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: X64, esperado: "x64") [< 1 ms]
   Passed Evo.App.Tests.ArchitectureMappingTests.MapArchitecture_DevuelveStringsDelCatalogo_O_NoCompatible(arch: Arm64, esperado: "arm64") [< 1 ms]
-  Passed Evo.App.Tests.UndoTests.DeshacerSinAplicar_Dice_NoHayNada [34 ms]
-  Passed Evo.App.Tests.ArchitectureMappingTests.EntornoReal_Arquitectura_NoVacia_Y_DeclaradaEnCatalogo [46 ms]
-  Passed Evo.App.Tests.Tests.TrustedInstaller_No_Disponible [4 ms]
+  Passed Evo.App.Tests.Tests.TrustedInstaller_No_Disponible [43 ms]
+  Passed Evo.App.Tests.UndoTests.DeshacerSinAplicar_Dice_NoHayNada [59 ms]
+  Passed Evo.App.Tests.ArchitectureMappingTests.EntornoReal_Arquitectura_NoVacia_Y_DeclaradaEnCatalogo [84 ms]
   Passed Evo.App.Tests.CommandRunnerTests.RunnerRejectsPairNotInItsAllowlist [7 ms]
-  Passed Evo.App.Tests.UndoTests.DeshacerPorCapacidad_A_No_Afecta_A_B [72 ms]
-  Passed Evo.App.Tests.AsyncApplyTests.ApplyAsync_ConTokenCancelado_NoLanzaExcepcion [104 ms]
-  Passed Evo.App.Tests.Tests.Simular_DryRun_No_Muta_Fake [39 ms]
-  Passed Evo.App.Tests.Tests.Execute_TodasOmitidas_DeshacerDiceNoHayNada [31 ms]
+  Passed Evo.App.Tests.Tests.Simular_DryRun_No_Muta_Fake [160 ms]
+  Passed Evo.App.Tests.UndoTests.DeshacerPorCapacidad_A_No_Afecta_A_B [151 ms]
+  Passed Evo.App.Tests.AsyncApplyTests.ApplyAsync_ConTokenCancelado_NoLanzaExcepcion [112 ms]
+  Passed Evo.App.Tests.UndoTests.DespuesDeAplicar_Deshacer_EliminaValorCreado [30 ms]
+  Passed Evo.App.Tests.CommandRunnerTests.WindowsRunnerStartsAllowlistedSystemCommandAndCapturesOutput [133 ms]
+  Passed Evo.App.Tests.AsyncApplyTests.IsBusy_EsVerdaderoDuranteLaOperacionYFalsoAlTerminar [31 ms]
+  Passed Evo.App.Tests.Tests.Execute_TodasOmitidas_DeshacerDiceNoHayNada [35 ms]
   Passed Evo.App.Tests.Tests.Build_Conocido_Cliente_Compatible [< 1 ms]
-  Passed Evo.App.Tests.Tests.Specified_No_Ejecutable [5 ms]
-  Passed Evo.App.Tests.AsyncApplyTests.IsBusy_EsVerdaderoDuranteLaOperacionYFalsoAlTerminar [36 ms]
-  Passed Evo.App.Tests.UndoTests.DespuesDeAplicar_Deshacer_EliminaValorCreado [40 ms]
-  Passed Evo.App.Tests.CommandRunnerTests.WindowsRunnerStartsAllowlistedSystemCommandAndCapturesOutput [82 ms]
-  Passed Evo.App.Tests.Tests.RestorePoint_Bloqueada_SinServicio [8 ms]
-  Passed Evo.App.Tests.AsyncApplyTests.ApplyAsync_SinProteccionDelSistema_RechazaSinMutar [7 ms]
-  Passed Evo.App.Tests.UndoTests.DosClicsEnDeshacer_ElSegundo_DiceNoHayNada [6 ms]
-  Passed Evo.App.Tests.Tests.Execute_TodasOmitidas_DiceNadaQueCambiar [11 ms]
-  Passed Evo.App.Tests.Tests.Critical_Bloqueada [4 ms]
-  Passed Evo.App.Tests.AsyncApplyTests.ApplyAsync_RechazaUnaSegundaOperacionMientrasHayUnaEnCurso [10 ms]
-  Passed Evo.App.Tests.UndoTests.DespuesDeAplicar_SegundoAplicarFalla_DeshacerReviertePrimera [8 ms]
-  Passed Evo.App.Tests.AsyncApplyTests.ApplyAsync_DevuelveElControlAntesDeQueTermineElPuntoDeRestauracion [11 ms]
-  Passed Evo.App.Tests.Tests.Tarea_No_Disponible_Y_Comando_Permitido_Se_Ejecuta [12 ms]
-  Passed Evo.App.Tests.UndoTests.AplicarADosVeces_DeshacerUnaVez_VuelveAlEstadoOriginal [16 ms]
-  Passed Evo.App.Tests.Tests.Confirmacion_No_Impide_Mutar_Fake [18 ms]
+  Passed Evo.App.Tests.Tests.Specified_No_Ejecutable [8 ms]
+  Passed Evo.App.Tests.UndoTests.DosClicsEnDeshacer_ElSegundo_DiceNoHayNada [33 ms]
+  Passed Evo.App.Tests.AsyncApplyTests.ApplyAsync_SinProteccionDelSistema_RechazaSinMutar [38 ms]
+  Passed Evo.App.Tests.Tests.RestorePoint_Bloqueada_SinServicio [28 ms]
+  Passed Evo.App.Tests.UndoTests.DespuesDeAplicar_SegundoAplicarFalla_DeshacerReviertePrimera [28 ms]
+  Passed Evo.App.Tests.AsyncApplyTests.ApplyAsync_RechazaUnaSegundaOperacionMientrasHayUnaEnCurso [23 ms]
+  Passed Evo.App.Tests.Tests.Execute_TodasOmitidas_DiceNadaQueCambiar [22 ms]
+  Passed Evo.App.Tests.Tests.Critical_Bloqueada [3 ms]
+  Passed Evo.App.Tests.AsyncApplyTests.ApplyAsync_DevuelveElControlAntesDeQueTermineElPuntoDeRestauracion [9 ms]
+  Passed Evo.App.Tests.UndoTests.AplicarADosVeces_DeshacerUnaVez_VuelveAlEstadoOriginal [14 ms]
+  Passed Evo.App.Tests.Tests.Tarea_No_Disponible_Y_Comando_Permitido_Se_Ejecuta [25 ms]
+  Passed Evo.App.Tests.BcdAppTests.Aplicar_AccionBcd_ConFake_MutaYDeshaceHastaElEstadoOriginal [20 ms]
+  Passed Evo.App.Tests.UndoTests.Simular_Despues_Aplicar_Y_Deshacer_Vuelve_Al_Estado_Original [26 ms]
+  Passed Evo.App.Tests.Tests.Confirmacion_No_Impide_Mutar_Fake [13 ms]
   Passed Evo.App.Tests.Tests.Diecisiete_Secciones_Titulos_Exactos [< 1 ms]
-  Passed Evo.App.Tests.BcdAppTests.Aplicar_AccionBcd_ConFake_MutaYDeshaceHastaElEstadoOriginal [17 ms]
-  Passed Evo.App.Tests.UndoTests.Simular_Despues_Aplicar_Y_Deshacer_Vuelve_Al_Estado_Original [12 ms]
-  Passed Evo.App.Tests.BcdAppTests.Aplicar_AccionBcd_EstadoDevuelto_IndicaExitoYDryRun [4 ms]
-  Passed Evo.App.Tests.UndoTests.DespuesDeAplicar_Deshacer_RestauraValorPrevio [8 ms]
-  Passed Evo.App.Tests.Tests.Apply_SinPuntoDisponible_MuestraElMensajeNuevo [11 ms]
-  Passed Evo.App.Tests.Tests.Privilege_Admin_NoAdmin_Muestra_Aviso [1 ms]
-[xUnit.net 00:00:00.94]   Finished:    Evo.App.Tests
+  Passed Evo.App.Tests.UndoTests.DespuesDeAplicar_Deshacer_RestauraValorPrevio [9 ms]
+  Passed Evo.App.Tests.BcdAppTests.Aplicar_AccionBcd_EstadoDevuelto_IndicaExitoYDryRun [15 ms]
+  Passed Evo.App.Tests.Tests.Apply_SinPuntoDisponible_MuestraElMensajeNuevo [4 ms]
+  Passed Evo.App.Tests.Tests.Privilege_Admin_NoAdmin_Muestra_Aviso [< 1 ms]
   Passed Evo.App.Tests.Tests.Build_Desconocido_NoAplicaNada [1 ms]
-  Passed Evo.App.Tests.Tests.Restauracion_Pendiente_No_Llama_Al_Motor [4 ms]
+  Passed Evo.App.Tests.Tests.Restauracion_Pendiente_No_Llama_Al_Motor [3 ms]
+[xUnit.net 00:00:01.06]   Finished:    Evo.App.Tests
   Passed Evo.App.Tests.Tests.Windows_NoCompatible_NoAplicaNada [< 1 ms]
-  Passed Evo.App.Tests.Tests.AplicarYDeshacer_Fake_Vuelve_Al_Estado_Original [11 ms]
-  Passed Evo.App.Tests.Tests.Seccion_Sin_Capacidades_Muestra_Sin_Capacidades_Todavia [1 ms]
-  Passed Evo.App.Tests.CommandRunnerTests.WindowsRunnerPropagatesCancellationAndKillsCommandTree [539 ms]
+  Passed Evo.App.Tests.Tests.AplicarYDeshacer_Fake_Vuelve_Al_Estado_Original [5 ms]
+  Passed Evo.App.Tests.Tests.Seccion_Sin_Capacidades_Muestra_Sin_Capacidades_Todavia [< 1 ms]
+  Passed Evo.App.Tests.CommandRunnerTests.WindowsRunnerPropagatesCancellationAndKillsCommandTree [546 ms]
 Results File: D:\a\Evolabs2\Evolabs2\ci-out\test-results\Evo.App.Tests\Evo.App.Tests.trx
 
 Test Run Successful.
 Total tests: 41
      Passed: 41
- Total time: 1.5412 Seconds
+ Total time: 1.6284 Seconds
 
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:02.87
+Time Elapsed 00:00:03.10

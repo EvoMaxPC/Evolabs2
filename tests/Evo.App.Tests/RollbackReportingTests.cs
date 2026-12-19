@@ -136,6 +136,7 @@ public sealed class RollbackReportingTests
             "cap.error-history", irreversible: true, AllowedCommand(1));
         var vm = CreateVm(capability, new FakeRegistryAccessor());
         await vm.ApplyAsync(Capabilidad(vm, capability.Id));
+        await vm.UndoAsync(capability.Id);
         var report = vm.ResultsText;
 
         vm.AppendError(new InvalidOperationException("fallo de interfaz simulado"));

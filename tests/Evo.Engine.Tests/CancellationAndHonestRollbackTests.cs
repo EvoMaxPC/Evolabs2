@@ -57,17 +57,17 @@ public sealed class CancellationAndHonestRollbackTests
     }
 
     /// <summary>
-    /// 2. Cancelación tras mutación reversible: la primera acción se deshace y el
-    /// FakeRegistry vuelve al valor ORIGINAL; Cancelled + RolledBack.
+    /// 2. Una OCE sin token cancelado es un fallo interno, no una cancelación
+    /// del usuario; la mutación anterior igualmente se deshace (RolledBack).
     /// </summary>
     [Fact]
-    public async Task CancelacionTrasMutacionReversible_FakeRegistryVuelveAlOriginal()
+    public async Task OperationCanceledWithoutToken_IsFailureAndRollsBackEarlierChanges()
     {
         var harness = TestHarness.Create();
         harness.Registry.Seed(RegistryHive.LocalMachine, KeyPath, "A", 1);
         harness.Registry.Seed(RegistryHive.LocalMachine, KeyPath, "B", 2);
         harness.Registry.ResetSetValueCounter();
-        // La 2ª escritura (SetValue #2) lanza OperationCanceledException.
+        // La 2ª escritura lanza OCE, pero el token del llamante sigue activo.
         harness.Registry.ThrowOnSetValueCall = 2;
 
         var actions = new CapabilityAction[]
@@ -81,8 +81,9 @@ public sealed class CancellationAndHonestRollbackTests
         var summary = await harness.Coordinator.ExecuteAsync(
             TestHarness.Plan(contract, actions), ExecutionMode.Execute, context, CancellationToken.None);
 
-        Assert.Equal("Cancelado", summary.AbortedReason);
-        Assert.True(summary.Aborted);
+        Assert.False(summary.Aborted);
+        Assert.Equal(string.Empty, summary.AbortedReason);
+        Assert.Equal(1, summary.Failed);
         Assert.Equal(1, (int?)harness.Registry.GetValue(RegistryHive.LocalMachine, KeyPath, "A")); // vuelve al original
         Assert.Equal(2, (int?)harness.Registry.GetValue(RegistryHive.LocalMachine, KeyPath, "B")); // nunca se aplicó: queda en el valor sembrado
         Assert.NotNull(summary.RollbackReport);
@@ -178,10 +179,9 @@ public sealed class CancellationAndHonestRollbackTests
     }
 
     /// <summary>
-    /// 5. Cancelación DURANTE el rollback: 3 acciones aplicadas, la 3ª lanza OCE
-    /// (dispara rollback); el hook cancela el cts durante la PRIMERA restauración.
-    /// El rollback se completa entero (usa CancellationToken.None) y el resumen es
-    /// Cancelled con RolledBack. La cancelación durante el rollback se ignora.
+    /// 5. El token se cancela en la 3ª acción y dispara el rollback de las dos
+    /// mutaciones anteriores. El rollback termina aunque el token ya esté
+    /// cancelado; el resumen es Cancelled con RolledBack.
     /// </summary>
     [Fact]
     public async Task CancelacionDuranteElRollback_SeIgnoraYElRollbackSeCompleta()
@@ -191,15 +191,18 @@ public sealed class CancellationAndHonestRollbackTests
         harness.Registry.Seed(RegistryHive.LocalMachine, KeyPath, "B", 2);
         harness.Registry.Seed(RegistryHive.LocalMachine, KeyPath, "C", 3);
         harness.Registry.ResetSetValueCounter();
-        var cts = new CancellationTokenSource();
-        // SetValue #3 (la 3ª acción) lanza OCE; #4 (1ª restauración) cancela el cts.
+        using var cts = new CancellationTokenSource();
+        // SetValue #3 cancela el token y lanza OCE; #4 es la 1ª restauración,
+        // que debe completarse aunque el token siga cancelado.
         harness.Registry.OnSetValue = call =>
         {
-            if (call == 3) cts.Token.ThrowIfCancellationRequested(); // nunca llega: C se cancela antes
-            if (call == 4) cts.Cancel(); // durante la 1ª restauración
+            if (call == 3)
+            {
+                cts.Cancel();
+                cts.Token.ThrowIfCancellationRequested();
+            }
+            if (call == 4) cts.Cancel();
         };
-        // Forzar que la 3ª acción lance OCE: ThrowOnSetValueCall = 3.
-        harness.Registry.ThrowOnSetValueCall = 3;
 
         var actions = new CapabilityAction[]
         {

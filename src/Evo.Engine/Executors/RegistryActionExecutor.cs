@@ -32,12 +32,33 @@ public sealed class RegistryActionExecutor : IActionExecutor
         var previous = Serialize(before);
 
         string? next;
+        var applied = false;
         if (registryAction.Operation == RegistryOperation.Delete)
         {
             next = null;
+            if (before is null)
+            {
+                return Task.FromResult(ActionResult.Skip(
+                    action.Key,
+                    "El valor de registro no existe; no hay nada que borrar.",
+                    Describe(registryAction),
+                    previous));
+            }
+
             if (context.Mutates)
             {
-                context.Registry.DeleteValue(hive, registryAction.KeyPath, registryAction.ValueName);
+                var deleted = context.Registry.DeleteValue(
+                    hive, registryAction.KeyPath, registryAction.ValueName);
+                if (!deleted)
+                {
+                    return Task.FromResult(ActionResult.Fail(
+                        action.Key,
+                        "No se pudo borrar el valor de registro: el accesor informó de que no se realizó el borrado.",
+                        previous,
+                        Describe(registryAction)));
+                }
+
+                applied = true;
             }
         }
         else
@@ -52,10 +73,11 @@ public sealed class RegistryActionExecutor : IActionExecutor
                     registryAction.ValueName,
                     value!,
                     ToRegistryKind(registryAction.ValueType));
+                applied = true;
             }
         }
 
-        if (context.Mutates)
+        if (applied)
         {
             context.Journal.Add(new RegistryUndoEntry
             {
@@ -73,7 +95,7 @@ public sealed class RegistryActionExecutor : IActionExecutor
         }
 
         return Task.FromResult(ActionResult.Ok(
-            action.Key, previous, next, context.Mutates, Describe(registryAction)));
+            action.Key, previous, next, applied, Describe(registryAction)));
     }
 
     public string? ReadCurrentState(CapabilityAction action, ActionContext context)

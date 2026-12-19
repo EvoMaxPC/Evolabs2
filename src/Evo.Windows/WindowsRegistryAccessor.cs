@@ -60,7 +60,9 @@ public sealed class WindowsRegistryAccessor : IRegistryAccessor, IRegistryTreeRe
     /// <returns>true si el valor existía y se borró.</returns>
     public bool DeleteValue(RegistryHive hive, string keyPath, string valueName)
     {
-        using var key = OpenWrite(hive, keyPath);
+        // Borrar nunca crea la clave: OpenWrite está reservado para escrituras.
+        using var root = RootKey(hive);
+        using var key = root.OpenSubKey(keyPath, writable: true);
         if (key is null) return false;
         var names = key.GetValueNames();
         if (!names.Contains(valueName, StringComparer.OrdinalIgnoreCase)) return false;

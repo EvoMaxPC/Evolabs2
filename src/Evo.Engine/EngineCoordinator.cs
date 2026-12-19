@@ -326,12 +326,19 @@ public sealed class EngineCoordinator
                     }
                 }
             }
-            catch (OperationCanceledException)
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
-                // Cancelación en la puerta previa (confirmación / punto de
-                // restauración con token ya cancelado): se trata como cancelación
-                // honesta (H1). Nunca se deja escapar una OCE del coordinador.
+                // Cancelación solicitada por el llamante en la puerta previa
+                // (confirmación / punto de restauración): no se muta nada (H1).
                 canceled = true;
+            }
+            catch (OperationCanceledException ex)
+            {
+                // Una OCE interna no se presenta como decisión del usuario.
+                return Aborted(
+                    plan, mode, stopwatch, planned,
+                    $"La operación previa se canceló sin una solicitud del llamante: {ex.Message}",
+                    confirmed: confirmed, confirmationType: confirmationType);
             }
         }
 
@@ -351,7 +358,13 @@ public sealed class EngineCoordinator
             executionJournal.RestorePointId = restorePointId;
         }
 
-        var context = template with { Mode = mode, Journal = executionJournal, CapabilityId = plan.Capability.Id };
+        var context = template with
+        {
+            Mode = mode,
+            Journal = executionJournal,
+            CapabilityId = plan.Capability.Id,
+            CancellationToken = cancellationToken,
+        };
         var failed = false;
 
         if (!canceled)
@@ -371,6 +384,7 @@ public sealed class EngineCoordinator
                 }
 
                 var result = await executor.ExecuteAsync(step.Action, context).ConfigureAwait(false);
+                cancellationToken.ThrowIfCancellationRequested();
                 results.Add(result);
 
                 if (result.Status == ActionStatus.Failed)
@@ -379,11 +393,11 @@ public sealed class EngineCoordinator
                     break;
                 }
             }
-            catch (OperationCanceledException)
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
-                // Cancelación antes o durante una acción: se trata como un
-                // fallo controlado para que entre por el mismo camino de
-                // rollback que cualquier otro fallo (A3).
+                // Sólo el token del llamante define una cancelación de usuario.
+                // Un timeout u otra OCE interna cae en el catch general como
+                // fallo controlado y usa el mismo camino de rollback (A3).
                 canceled = true;
                 failed = true;
                 break;
@@ -416,7 +430,8 @@ public sealed class EngineCoordinator
         {
             var undoContext = new UndoContext(
                 template.Registry, template.Services, template.Tasks,
-                template.Processes, template.Commands);
+                template.Processes, template.Commands,
+                dryRun: false, bcd: template.Bcd);
             // Tras un rollback el diario local conserva solo las entradas que
             // fallaron (para reintento); las restauradas y no reversibles se
             // descardan. El estado de los recursos ya se deshizo.
@@ -516,7 +531,8 @@ public sealed class EngineCoordinator
         ArgumentNullException.ThrowIfNull(context);
 
         var undoContext = new UndoContext(
-            context.Registry, context.Services, context.Tasks, context.Processes, context.Commands);
+            context.Registry, context.Services, context.Tasks, context.Processes, context.Commands,
+            dryRun: false, bcd: context.Bcd);
         return Journal.RollbackAsync(undoContext);
     }
 

@@ -100,6 +100,52 @@ public sealed class WindowsAccessorsTests : IAsyncLifetime
         Assert.Equal(RegistryValueKind.Unknown, _registry.GetKind(RegistryHive.CurrentUser, _testRoot, "NoExiste"));
     }
 
+    /// <summary>Borrar en una clave inexistente no debe crearla como efecto secundario.</summary>
+    [Fact]
+    public void Registry_DeleteValueMissingKey_DoesNotCreateKey()
+    {
+        var missing = $"{_testRoot}\\NoExiste";
+
+        Assert.False(_registry.DeleteValue(RegistryHive.CurrentUser, missing, "Valor"));
+
+        Assert.False(_registry.KeyExists(RegistryHive.CurrentUser, missing));
+        Assert.False(_registry.KeyExists(RegistryHive.CurrentUser, _testRoot));
+    }
+
+    /// <summary>El ejecutor y el accesor real acordarán un no-op honesto y sin diario.</summary>
+    [Fact]
+    public async Task RegistryAction_DeleteMissingValue_SkipsWithoutCreatingKeyOrUndo()
+    {
+        var missing = $"{_testRoot}\\NoExiste";
+        var journal = new UndoJournal();
+        var context = new ActionContext
+        {
+            Registry = _registry,
+            Services = new WindowsServiceAccessor(),
+            Tasks = new UnavailableTaskAccessor(),
+            Processes = new WindowsProcessAccessor(),
+            Commands = _commands,
+            Mode = ExecutionMode.Execute,
+            Journal = journal,
+            CapabilityId = "test.windows",
+        };
+
+        var result = await new RegistryActionExecutor().ExecuteAsync(new RegistryAction
+        {
+            Order = 1,
+            Hive = RegistryHiveKind.CurrentUser,
+            KeyPath = missing,
+            ValueName = "Valor",
+            Operation = RegistryOperation.Delete,
+        }, context);
+
+        Assert.Equal(ActionStatus.Skipped, result.Status);
+        Assert.False(result.Applied);
+        Assert.Empty(journal.Entries);
+        Assert.False(_registry.KeyExists(RegistryHive.CurrentUser, missing));
+        Assert.False(_registry.KeyExists(RegistryHive.CurrentUser, _testRoot));
+    }
+
     /// <summary>Clave anidada: se crean los ancestros.</summary>
     [Fact]
     public async Task Registry_NestedKey_AncestorsCreated()

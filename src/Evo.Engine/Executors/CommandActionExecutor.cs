@@ -55,12 +55,21 @@ public sealed class CommandActionExecutor : IActionExecutor
             result = await context.Commands
                 .RunCommandAsync(commandAction.FileName, commandAction.Arguments, timeout.Token)
                 .ConfigureAwait(false);
+            context.CancellationToken.ThrowIfCancellationRequested();
+            if (timeout.IsCancellationRequested)
+            {
+                return TimedOut(commandAction);
+            }
+        }
+        catch (OperationCanceledException) when (context.CancellationToken.IsCancellationRequested)
+        {
+            // La cancelación del llamante debe llegar al coordinador para que
+            // informe Cancelled y ejecute el rollback; no es un timeout.
+            throw;
         }
         catch (OperationCanceledException) when (timeout.IsCancellationRequested)
         {
-            return ActionResult.Fail(action.Key,
-                $"El comando excedió {commandAction.TimeoutSeconds} segundos o fue cancelado.",
-                description: Describe(commandAction));
+            return TimedOut(commandAction);
         }
 
         var allowed = commandAction.IgnoreExitCode
@@ -90,6 +99,12 @@ public sealed class CommandActionExecutor : IActionExecutor
     }
 
     public string? ReadCurrentState(CapabilityAction action, ActionContext context) => null;
+
+    private static ActionResult TimedOut(CommandAction action) =>
+        ActionResult.Fail(
+            action.Key,
+            $"El comando excedió el tiempo límite de {action.TimeoutSeconds} segundos.",
+            description: Describe(action));
 
     private static string Describe(CommandAction action) => $"Comando: {action.CommandLine}";
 }

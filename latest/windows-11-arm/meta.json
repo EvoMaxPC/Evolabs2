@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "label": "windows-11-arm",
+  "status": "success",
+  "run_id": "50445321707",
+  "run_attempt": "1",
+  "sha": "fa97c99bcbe151c75c89253b20e61f62e446b4b5",
+  "repository": "EvoMaxPC/Evolabs2",
+  "runner_name": "GitHub Actions 1000002790",
+  "runner_os": "Windows",
+  "runner_image": "win11-vs2026-arm64",
+  "generated_utc": "2026-12-19T04:53:13Z",
+  "ref": "refs/heads/main",
+  "event": "push",
+  "files": 4
+}

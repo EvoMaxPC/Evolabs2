@@ -94,5 +94,5 @@ FAILED tools/ledger_extract/tests/test_reproducibilidad_worktrees.py::test_par_d
   
 assert 1 == 0
  +  where 1 = CompletedProcess(args=['/usr/bin/python3', '/home/runner/work/Evolabs2/Evolabs2/tools/ledger_extract/reproducibilidad_...es.py'], returncode=1, stdout='', stderr='no se pudo hacer worktree de 830290c: fatal: invalid reference: 830290c\n\n').returncode
-4 failed, 618 passed, 2 warnings in 105.67s (0:01:45)
+4 failed, 618 passed, 2 warnings in 79.79s (0:01:19)
 pytest_exit=1

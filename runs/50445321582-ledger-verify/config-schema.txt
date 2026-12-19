@@ -1,9 +1,0 @@
-escrito: /home/runner/work/Evolabs2/Evolabs2/docs/inventory-recon/winutil-config-schema.md
-  applications.json      top=239  campos=8
-  appnavigation.json     top=11   campos=7
-  appx.json              top=34   campos=6
-  dns.json               top=8    campos=6
-  feature.json           top=33   campos=10
-  preset.json            top=4    campos=1
-  themes.json            top=3    campos=89
-  tweaks.json            top=69   campos=14

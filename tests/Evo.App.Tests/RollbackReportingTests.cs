@@ -129,6 +129,22 @@ public sealed class RollbackReportingTests
         Assert.Equal(1, LeeDWord(registry, "A"));
     }
 
+    [Fact]
+    public async Task AppendError_AfterRollback_PreservesPreviousReport()
+    {
+        var capability = Capability(
+            "cap.error-history", irreversible: true, AllowedCommand(1));
+        var vm = CreateVm(capability, new FakeRegistryAccessor());
+        await vm.ApplyAsync(Capabilidad(vm, capability.Id));
+        var report = vm.ResultsText;
+
+        vm.AppendError(new InvalidOperationException("fallo de interfaz simulado"));
+
+        Assert.StartsWith(report, vm.ResultsText, StringComparison.Ordinal);
+        Assert.Contains("Error: fallo de interfaz simulado", vm.ResultsText);
+        Assert.Contains("No reversibles: 1", vm.ResultsText);
+    }
+
     private static MainViewModel CreateVm(
         CapabilityDefinition capability, FakeRegistryAccessor registry) =>
         MainViewModel.CreateForTest(

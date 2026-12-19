@@ -599,6 +599,13 @@ public sealed class MainViewModel
         }
     }
 
+    /// <summary>Añade un error inesperado sin sustituir los resultados anteriores.</summary>
+    public void AppendError(Exception exception)
+    {
+        ArgumentNullException.ThrowIfNull(exception);
+        AppendResult($"Error: {exception.Message}");
+    }
+
     private void AppendResult(string text)
     {
         ResultsText = ResultsText + text + Environment.NewLine;

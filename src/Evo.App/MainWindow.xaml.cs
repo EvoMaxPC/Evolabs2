@@ -55,7 +55,8 @@ public partial class MainWindow : Window
             }
             catch (System.Exception ex)
             {
-                ResultsText.Text = ex.Message;
+                _viewModel.AppendError(ex);
+                RefreshResults();
             }
             finally
             {
@@ -79,7 +80,8 @@ public partial class MainWindow : Window
             }
             catch (System.Exception ex)
             {
-                ResultsText.Text = ex.Message;
+                _viewModel.AppendError(ex);
+                RefreshResults();
             }
             finally
             {
@@ -103,7 +105,8 @@ public partial class MainWindow : Window
             }
             catch (System.Exception ex)
             {
-                ResultsText.Text = ex.Message;
+                _viewModel.AppendError(ex);
+                RefreshResults();
             }
             finally
             {

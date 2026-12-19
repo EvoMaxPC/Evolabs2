@@ -1,55 +1,55 @@
-Build started 12/19/2026 6:58:43 AM.
+Build started 12/19/2026 7:03:01 AM.
 Test run for D:\a\Evolabs2\Evolabs2\tests\Evo.Windows.Tests\bin\Release\net10.0-windows\Evo.Windows.Tests.dll (.NETCoreApp,Version=v10.0)
 A total of 1 test files matched the specified pattern.
 [xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v2.8.2+699d445a1a (64-bit .NET 10.0.16)
-[xUnit.net 00:00:00.10]   Discovering: Evo.Windows.Tests
-[xUnit.net 00:00:00.14]   Discovered:  Evo.Windows.Tests
-[xUnit.net 00:00:00.14]   Starting:    Evo.Windows.Tests
-  Passed Evo.Windows.Tests.WindowsShellAccessorTests.IsElevated_EsIgualAEnvironmentIsPrivilegedProcess [11 ms]
-  Passed Evo.Windows.Tests.WindowsShellAccessorTests.WaitForShell_NoLanza [8 ms]
+[xUnit.net 00:00:00.09]   Discovering: Evo.Windows.Tests
+[xUnit.net 00:00:00.13]   Discovered:  Evo.Windows.Tests
+[xUnit.net 00:00:00.13]   Starting:    Evo.Windows.Tests
+  Passed Evo.Windows.Tests.WindowsShellAccessorTests.IsElevated_EsIgualAEnvironmentIsPrivilegedProcess [9 ms]
+  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.ElementoNoPermitido_NoEjecutaNada [9 ms]
+  Passed Evo.Windows.Tests.WindowsShellAccessorTests.WaitForShell_NoLanza [6 ms]
   Passed Evo.Windows.Tests.WindowsShellAccessorTests.CurrentSessionId_EsMayorOIgualACero [1 ms]
-  Passed Evo.Windows.Tests.WindowsShellAccessorTests.StopProcess_Inexistente_DevuelveNotRunning [10 ms]
-  Passed Evo.Windows.Tests.WindowsShellAccessorTests.StartExplorer_SesionDistinta_LanzaInvalidOperationException [4 ms]
-  Passed Evo.Windows.Tests.EngineCoordinatorRealTest.Motor_Real_Escribe_Y_Deshace_En_HKCU [76 ms]
-  Passed Evo.Windows.Tests.RegistryDeleteKeyRealRollbackTest.BorradoReal_RestauraValores_Kinds_Y_Subclave [38 ms]
-  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.ElementoNoPermitido_NoEjecutaNada [5 ms]
-  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.Escribir_UsaLosArgumentosExactos [12 ms]
+  Passed Evo.Windows.Tests.WindowsShellAccessorTests.StopProcess_Inexistente_DevuelveNotRunning [6 ms]
+  Passed Evo.Windows.Tests.WindowsShellAccessorTests.StartExplorer_SesionDistinta_LanzaInvalidOperationException [3 ms]
+  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.Escribir_UsaLosArgumentosExactos [19 ms]
   Passed Evo.Windows.Tests.WindowsBcdAccessorTests.CodigoDeSalidaDistintoDeCero_Lanza [1 ms]
-  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.Leer_GlobalSettings_Custom16000067_UsaEnumCorrecto [5 ms]
+  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.Leer_GlobalSettings_Custom16000067_UsaEnumCorrecto [3 ms]
   Passed Evo.Windows.Tests.WindowsBcdAccessorTests.Leer_ValorAusente_DevuelveNulo [< 1 ms]
   Passed Evo.Windows.Tests.WindowsBcdAccessorTests.EntradaNoPermitida_NoEjecutaNada [< 1 ms]
   Passed Evo.Windows.Tests.WindowsBcdAccessorTests.Escribir_BootmgrTimeout_UsaArgumentosExactos [< 1 ms]
-  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.Leer_ValorPresente_DevuelveElValor [< 1 ms]
+  Passed Evo.Windows.Tests.WindowsBcdAccessorTests.Leer_ValorPresente_DevuelveElValor [4 ms]
   Passed Evo.Windows.Tests.WindowsBcdAccessorTests.Borrar_UsaLosArgumentosExactos [< 1 ms]
   Passed Evo.Windows.Tests.WindowsBcdAccessorTests.Borrar_GlobalSettings_Highestmode_UsaArgumentosExactos [< 1 ms]
   Passed Evo.Windows.Tests.WindowsBcdAccessorTests.ElementoNoPermitidoParaEntrada_NoEjecutaNada [< 1 ms]
-  Passed Evo.Windows.Tests.WindowsAccessorsTests.Registry_Roundtrip_AllSupportedKinds [6 ms]
-  Passed Evo.Windows.Tests.WindowsAccessorsTests.Registry_Binary_ZeroAndFF [2 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.IsAvailable_FalseSiElBackendLanza [36 ms]
+  Passed Evo.Windows.Tests.RegistryDeleteKeyRealRollbackTest.BorradoReal_RestauraValores_Kinds_Y_Subclave [55 ms]
+  Passed Evo.Windows.Tests.EngineCoordinatorRealTest.Motor_Real_Escribe_Y_Deshace_En_HKCU [63 ms]
+  Passed Evo.Windows.Tests.WindowsAccessorsTests.Registry_Roundtrip_AllSupportedKinds [5 ms]
+  Passed Evo.Windows.Tests.WindowsAccessorsTests.Registry_Binary_ZeroAndFF [1 ms]
   Passed Evo.Windows.Tests.WindowsAccessorsTests.Registry_NestedKey_AncestorsCreated [1 ms]
   Passed Evo.Windows.Tests.WindowsAccessorsTests.Registry_MissingKeyAndValue_ReturnNull [< 1 ms]
   Passed Evo.Windows.Tests.WindowsAccessorsTests.Registry_ExpandString_NotExpanded [< 1 ms]
   Passed Evo.Windows.Tests.WindowsAccessorsTests.Registry_DefaultValue_EmptyName [< 1 ms]
-  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.IsAvailable_FalseSiElBackendLanza [70 ms]
-  Passed Evo.Windows.Tests.UndoRealRegistryTest.AplicarYDeshacer_RegistroReal_RevierteValor [153 ms]
-  Passed Evo.Windows.Tests.DetectorRealArchitectureTests.DetectorReal_NoRechazaPorArquitecturaVacia [86 ms]
-  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.IsAvailable_FalseSiLaPoliticaDeshabilitaSystemRestore [7 ms]
-  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_FallaSiElBackendDevuelveCodigoDistintoDeCero [12 ms]
+  Passed Evo.Windows.Tests.WindowsAccessorsTests.Process_StartAndTerminate_Ping [10 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.IsAvailable_FalseSiLaPoliticaDeshabilitaSystemRestore [75 ms]
+  Passed Evo.Windows.Tests.WindowsAccessorsTests.RegistryAction_DeleteMissingValue_SkipsWithoutCreatingKeyOrUndo [5 ms]
+  Passed Evo.Windows.Tests.DetectorRealArchitectureTests.DetectorReal_NoRechazaPorArquitecturaVacia [110 ms]
+  Passed Evo.Windows.Tests.UndoRealRegistryTest.AplicarYDeshacer_RegistroReal_RevierteValor [52 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_FallaSiElBackendDevuelveCodigoDistintoDeCero [14 ms]
   Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_RestauraLaFrecuenciaAunqueElBackendLance [2 ms]
   Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.IsAvailable_TrueConPoliticaAusenteYBackendAlcanzable [1 ms]
-  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_BorraLaFrecuenciaSiNoExistiaAntes [2 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_BorraLaFrecuenciaSiNoExistiaAntes [3 ms]
   Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_ExitoCuandoApareceUnPuntoNuevoConSuDescripcion [5 ms]
-  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.IsAvailable_FalseSiElBackendNoEstaAlcanzable [2 ms]
-  Passed Evo.Windows.Tests.WindowsAccessorsTests.Process_StartAndTerminate_Ping [216 ms]
-  Passed Evo.Windows.Tests.WindowsAccessorsTests.RegistryAction_DeleteMissingValue_SkipsWithoutCreatingKeyOrUndo [5 ms]
-  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.ServicioReal_IsAvailable_NoLanzaEnEsteEquipo [167 ms]
-  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_NoHaceNadaSiLaCancelacionYaEstabaPedida [3 ms]
-  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_FallaSiElPuntoNoApareceTrasLaLlamada [3 ms]
-  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_PoneLaFrecuenciaACeroYRestauraElValorAnterior [2 ms]
-  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.NoHayInterbloqueoConContextoDeSincronizacionDeUnHilo [6 ms]
-[xUnit.net 00:00:01.25]   Finished:    Evo.Windows.Tests
-  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_TruncaLaDescripcionA256 [3 ms]
-  Passed Evo.Windows.Tests.WindowsAccessorsTests.Service_EventLog_ReadOnly [673 ms]
-  Passed Evo.Windows.Tests.WindowsAccessorsTests.Service_MissingService_NoException [6 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.IsAvailable_FalseSiElBackendNoEstaAlcanzable [1 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.ServicioReal_IsAvailable_NoLanzaEnEsteEquipo [315 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_NoHaceNadaSiLaCancelacionYaEstabaPedida [4 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_FallaSiElPuntoNoApareceTrasLaLlamada [2 ms]
+[xUnit.net 00:00:01.00]   Finished:    Evo.Windows.Tests
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_PoneLaFrecuenciaACeroYRestauraElValorAnterior [3 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.NoHayInterbloqueoConContextoDeSincronizacionDeUnHilo [5 ms]
+  Passed Evo.Windows.Tests.WindowsRestorePointServiceTests.Create_TruncaLaDescripcionA256 [2 ms]
+  Passed Evo.Windows.Tests.WindowsAccessorsTests.Service_EventLog_ReadOnly [649 ms]
+  Passed Evo.Windows.Tests.WindowsAccessorsTests.Service_MissingService_NoException [5 ms]
   Passed Evo.Windows.Tests.WindowsAccessorsTests.Registry_DeleteValueMissingKey_DoesNotCreateKey [< 1 ms]
   Passed Evo.Windows.Tests.WindowsAccessorsTests.RegistryDeleteKey_RealExecutor_RollbackRestoresTree [6 ms]
 Results File: D:\a\Evolabs2\Evolabs2\ci-out\test-results\Evo.Windows.Tests\Evo.Windows.Tests.trx
@@ -57,10 +57,10 @@ Results File: D:\a\Evolabs2\Evolabs2\ci-out\test-results\Evo.Windows.Tests\Evo.W
 Test Run Successful.
 Total tests: 46
      Passed: 46
- Total time: 1.7781 Seconds
+ Total time: 1.5045 Seconds
 
 Build succeeded.
     0 Warning(s)
     0 Error(s)
 
-Time Elapsed 00:00:02.50
+Time Elapsed 00:00:02.19

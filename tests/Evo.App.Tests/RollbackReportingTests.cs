@@ -2,6 +2,7 @@ using Evo.App;
 using Evo.Core.Actions;
 using Evo.Core.Enums;
 using Evo.Catalog.Model;
+using Evo.Detection;
 using Evo.Detection.Model;
 using Evo.Testing;
 using Microsoft.Win32;
@@ -169,7 +170,7 @@ public sealed class RollbackReportingTests
     };
 
     private static CapabilityViewModel Capabilidad(MainViewModel vm, string id) =>
-        Assert.Single(vm.Sections.SelectMany(s => s.Capabilities).Where(c => c.Id == id));
+        Assert.Single(vm.Sections.SelectMany(s => s.Capabilities), c => c.Id == id);
 
     private static RegistryAction SetDword(int order, string name, string value) => new()
     {

@@ -368,5 +368,36 @@ public class UndoTests
         Assert.Equal(ServiceStatus.Running, services.GetStatus(serviceName));
     }
 
+    [Fact]
+    public async Task ApplyAsync_Conflict_TracksAppliedStateAndUndoReleasesIt()
+    {
+        var first = SafeCapability("cap.conflict.first", "First", 1) with
+        {
+            ConflictsWith = ["cap.conflict.second"],
+        };
+        var second = SafeCapability("cap.conflict.second", "Second", 2) with
+        {
+            ConflictsWith = ["cap.conflict.first"],
+        };
+        var registry = new FakeRegistryAccessor();
+        var vm = CreateVmConRegistro(
+            new List<CapabilityDefinition> { first, second }, registry);
+        var firstView = CapacidadDe(vm, first.Id);
+        var secondView = CapacidadDe(vm, second.Id);
+
+        await vm.ApplyAsync(firstView);
+        Assert.Equal(1, LeeDWord(registry, "First"));
+
+        var blocked = await vm.ApplyAsync(secondView);
+        Assert.Contains("Conflicto", blocked.ResultsText, StringComparison.Ordinal);
+        Assert.Null(LeeDWord(registry, "Second"));
+
+        await vm.UndoAsync(first.Id);
+        Assert.Null(LeeDWord(registry, "First"));
+
+        await vm.ApplyAsync(secondView);
+        Assert.Equal(2, LeeDWord(registry, "Second"));
+    }
+
     #endregion
 }

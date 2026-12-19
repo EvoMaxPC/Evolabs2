@@ -42,6 +42,8 @@ public sealed class MainViewModel
     /// de una fila revierta SOLO lo aplicado de esa capacidad.</summary>
     private readonly Dictionary<string, UndoJournal> _journals = new(StringComparer.Ordinal);
     private readonly Dictionary<string, CapabilityDefinition> _byCapabilityId = new(StringComparer.Ordinal);
+    /// <summary>Capacidades con cambios que permanecen aplicados en esta sesión.</summary>
+    private readonly HashSet<string> _appliedCapabilityIds = new(StringComparer.Ordinal);
 
     private MainViewModel(
         ISystemEnvironment environment,
@@ -380,6 +382,7 @@ public sealed class MainViewModel
                     return this;
                 }
 
+                TrackAppliedCapability(capability.Id, summary);
                 AppendResult(summary);
             }
             catch (OperationCanceledException)
@@ -435,6 +438,14 @@ public sealed class MainViewModel
                     async () => await journal.RollbackAsync(context),
                     cancellationToken);
 
+                // Sólo un deshacer completo libera las dependencias y los
+                // conflictos. Si queda algo fallido o no reversible, la
+                // capacidad sigue contando como aplicada.
+                if (report.Failed.Count == 0 && report.NotReversible.Count == 0)
+                {
+                    _appliedCapabilityIds.Remove(capabilityId);
+                }
+
                 var lines = new List<string>();
                 if (report.Restored.Count > 0)
                 {
@@ -464,6 +475,23 @@ public sealed class MainViewModel
         }
 
         return this;
+    }
+
+    /// <summary>
+    /// Registra sólo cambios que siguen aplicados. Un rollback completo no
+    /// debe marcar la capacidad; uno parcial o fallido sí debe conservarla
+    /// para que los conflictos sigan bloqueando operaciones incompatibles.
+    /// </summary>
+    private void TrackAppliedCapability(string capabilityId, ExecutionSummary summary)
+    {
+        if (summary.Mode != ExecutionMode.Execute ||
+            !summary.Mutated ||
+            summary.RollbackOutcome == RollbackOutcome.RolledBack)
+        {
+            return;
+        }
+
+        _appliedCapabilityIds.Add(capabilityId);
     }
 
     /// <summary>Obtiene (o crea si no existe) el diario de la capacidad dada.</summary>
@@ -522,6 +550,7 @@ public sealed class MainViewModel
             Mode = mode,
             Journal = journal,
             CapabilityId = capability.Id,
+            AppliedCapabilityIds = _appliedCapabilityIds.ToArray(),
             Bcd = _bcd,
             Shell = _shell,
         };

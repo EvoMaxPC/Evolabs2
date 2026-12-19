@@ -174,7 +174,7 @@ public sealed class EngineCoordinator
 
         var stopwatch = Stopwatch.StartNew();
         var planned = plan.Steps.Select(s => s.Description).ToList();
-        var preflight = Preflight(plan.Capability);
+        var preflight = Preflight(plan.Capability, template.AppliedCapabilityIds);
 
         if (!preflight.Allowed)
         {

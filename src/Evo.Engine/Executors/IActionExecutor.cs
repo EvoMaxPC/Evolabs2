@@ -31,6 +31,13 @@ public sealed record ActionContext
     public CancellationToken CancellationToken { get; init; }
 
     /// <summary>
+    /// Capacidades que el llamante tiene aplicadas actualmente. El coordinador
+    /// las usa para evaluar dependencias y conflictos antes de mutar; una
+    /// simulación no modifica esta colección.
+    /// </summary>
+    public IReadOnlyList<string> AppliedCapabilityIds { get; init; } = [];
+
+    /// <summary>
     /// Opción explícita del usuario: aceptar ejecutar sin punto de restauración
     /// aunque el contrato lo exija. El motor lo registra en el resumen
     /// (<c>RestorePointWaived</c>). Nunca se activa solo.

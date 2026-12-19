@@ -285,6 +285,52 @@ public sealed class EngineCoordinatorTests
     }
 
     [Fact]
+    public async Task ExecuteAsync_WithSatisfiedDependency_AllowsExecution()
+    {
+        var harness = TestHarness.Create();
+        harness.Registry.Seed(RegistryHive.LocalMachine, KeyPath, "A", 1);
+        var actions = new CapabilityAction[] { SetDword(1, "A", "0") };
+        var contract = TestHarness.Contract(
+            actions, risk: RiskLevel.Safe, restore: RestoreLevel.SessionUndo,
+            confirmation: ConfirmationType.None, dependsOn: ["base.capability"]);
+        var context = harness.Context(ExecutionMode.Execute) with
+        {
+            AppliedCapabilityIds = ["base.capability"],
+        };
+
+        var summary = await harness.Coordinator.ExecuteAsync(
+            TestHarness.Plan(contract, actions), ExecutionMode.Execute, context);
+
+        Assert.False(summary.Blocked, summary.BlockedReason);
+        Assert.Equal(1, summary.Succeeded);
+        Assert.Equal(0, (int?)harness.Registry.GetValue(RegistryHive.LocalMachine, KeyPath, "A"));
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_WithAppliedConflict_BlocksBeforeMutation()
+    {
+        var harness = TestHarness.Create();
+        harness.Registry.Seed(RegistryHive.LocalMachine, KeyPath, "A", 1);
+        var actions = new CapabilityAction[] { SetDword(1, "A", "0") };
+        var contract = TestHarness.Contract(
+            actions, risk: RiskLevel.Safe, restore: RestoreLevel.SessionUndo,
+            confirmation: ConfirmationType.None, conflictsWith: ["other.capability"]);
+        var context = harness.Context(ExecutionMode.Execute) with
+        {
+            AppliedCapabilityIds = ["other.capability"],
+        };
+
+        var summary = await harness.Coordinator.ExecuteAsync(
+            TestHarness.Plan(contract, actions), ExecutionMode.Execute, context);
+
+        Assert.True(summary.Blocked);
+        Assert.Contains("Conflicto", summary.BlockedReason, StringComparison.Ordinal);
+        Assert.Empty(summary.Results);
+        Assert.Equal(1, (int?)harness.Registry.GetValue(RegistryHive.LocalMachine, KeyPath, "A"));
+        Assert.Empty(context.Journal.Entries);
+    }
+
+    [Fact]
     public async Task AuditModeReportsStateWithoutMutating()
     {
         var harness = TestHarness.Create();

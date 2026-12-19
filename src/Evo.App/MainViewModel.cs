@@ -428,18 +428,23 @@ public sealed class MainViewModel
 
                 var report = await Task.Run(async () => await journal.RollbackAsync(context));
 
+                var lines = new List<string>();
                 if (report.Restored.Count > 0)
                 {
-                    AppendResult($"Se deshizo: {report.Restored.Count} cambio(s) de {capabilityId}");
+                    lines.Add($"Se deshizo: {report.Restored.Count} cambio(s) de {capabilityId}");
                 }
-                else if (report.Failed.Count > 0)
+                if (report.Failed.Count > 0)
                 {
-                    AppendResult($"Fallo al deshacer: {string.Join(" | ", report.Errors)}");
+                    lines.Add($"Fallo al deshacer: {string.Join(" | ", report.Errors)}");
                 }
-                else
+                if (report.Restored.Count == 0 && report.Failed.Count == 0 && report.NotReversible.Count == 0)
                 {
-                    AppendResult("No hay nada para deshacer");
+                    lines.Add("No hay nada para deshacer");
                 }
+
+                AppendRollbackReport(lines, report, string.Empty);
+                lines.Add(string.Empty);
+                AppendResult(string.Join(Environment.NewLine, lines));
             }
             catch (OperationCanceledException)
             {
@@ -534,6 +539,10 @@ public sealed class MainViewModel
             lines.Add($"  Abortado: {summary.AbortedReason}");
         if (!string.IsNullOrEmpty(summary.RestorePointId))
             lines.Add($"  Punto de restauración: {summary.RestorePointId}");
+        if (summary.RollbackOutcome != RollbackOutcome.None)
+            lines.Add($"  RollbackOutcome: {DescribeRollbackOutcome(summary.RollbackOutcome)}");
+        if (summary.RollbackReport is not null)
+            AppendRollbackReport(lines, summary.RollbackReport, "  ");
         if (summary.Mode == ExecutionMode.Execute && summary.Succeeded == 0 && summary.Failed == 0 && summary.Skipped > 0)
             lines.Add("  Nada que cambiar: el sistema ya estaba en el estado pedido.");
 
@@ -546,6 +555,48 @@ public sealed class MainViewModel
 
         lines.Add(string.Empty);
         AppendResult(string.Join(Environment.NewLine, lines));
+    }
+
+    private static string DescribeRollbackOutcome(RollbackOutcome outcome) => outcome switch
+    {
+        RollbackOutcome.RolledBack => "RolledBack — todos los cambios se deshicieron",
+        RollbackOutcome.RolledBackWithUnrestorable =>
+            "RolledBackWithUnrestorable — hay cambios que permanecen aplicados",
+        RollbackOutcome.PartiallyRolledBack =>
+            "PartiallyRolledBack — sólo algunos cambios se deshicieron",
+        RollbackOutcome.RollbackFailed =>
+            "RollbackFailed — no se pudo deshacer ningún cambio",
+        _ => outcome.ToString(),
+    };
+
+    private static void AppendRollbackReport(
+        List<string> lines, RollbackReport report, string indent)
+    {
+        lines.Add($"{indent}Restaurados: {report.Restored.Count} | " +
+            $"No reversibles: {report.NotReversible.Count} | Fallidos: {report.Failed.Count}");
+
+        if (report.NotReversible.Count > 0)
+        {
+            lines.Add($"{indent}ATENCIÓN: {report.NotReversible.Count} cambio(s) " +
+                "permanecen aplicados porque no tienen deshacer automático.");
+        }
+
+        foreach (var item in report.NotReversible)
+        {
+            lines.Add($"{indent}  No reversible: {item.ActionKey} — {item.Description}");
+            if (!string.IsNullOrWhiteSpace(item.FailureMessage))
+                lines.Add($"{indent}    Detalle: {item.FailureMessage}");
+        }
+
+        if (report.Failed.Count > 0)
+            lines.Add($"{indent}ERROR: {report.Failed.Count} cambio(s) no se deshicieron.");
+
+        foreach (var item in report.Failed)
+        {
+            lines.Add($"{indent}  Fallido: {item.ActionKey} — {item.Description}");
+            if (!string.IsNullOrWhiteSpace(item.FailureMessage))
+                lines.Add($"{indent}    Detalle: {item.FailureMessage}");
+        }
     }
 
     private void AppendResult(string text)

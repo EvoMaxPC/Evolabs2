@@ -65,12 +65,15 @@
             </ItemsControl>
         </ScrollViewer>
 
-        <!-- Área de resultados -->
-        <Border Grid.Row="2" BorderThickness="1" BorderBrush="#CCCCCC" CornerRadius="4" Padding="8" Margin="0,12,0,0">
-            <DockPanel>
-                <TextBlock DockPanel.Dock="Top" Text="Resultados" FontWeight="Bold" Margin="0,0,0,4" />
-                <TextBlock x:Name="ResultsText" FontFamily="Consolas" FontSize="11" TextWrapping="Wrap" />
-            </DockPanel>
-        </Border>
+        <!-- Área de resultados: desplazable para no ocultar informes de rollback. -->
+        <ScrollViewer Grid.Row="2" MaxHeight="240" Margin="0,12,0,0"
+                      VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <Border BorderThickness="1" BorderBrush="#CCCCCC" CornerRadius="4" Padding="8">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Resultados" FontWeight="Bold" Margin="0,0,0,4" />
+                    <TextBlock x:Name="ResultsText" FontFamily="Consolas" FontSize="11" TextWrapping="Wrap" />
+                </DockPanel>
+            </Border>
+        </ScrollViewer>
     </Grid>
 </Window>

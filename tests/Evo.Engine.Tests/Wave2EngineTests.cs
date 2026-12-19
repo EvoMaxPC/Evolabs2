@@ -115,7 +115,17 @@ public sealed class Wave2EngineTests
             var summary = await harness.Coordinator.ExecuteAsync(
                 Plan(id), ExecutionMode.DryRun, harness.Context(ExecutionMode.DryRun));
 
-            Assert.True(summary.Succeeded > 0, $"{id}: {summary.BlockedReason}");
+            if (id == "explorer.extract-context-menu.add")
+            {
+                // Los cuatro valores están ausentes en el fake: DryRun debe
+                // reflejar los mismos no-op que produciría Execute.
+                Assert.Equal(0, summary.Succeeded);
+                Assert.Equal(Definition(id).Actions.Count, summary.Skipped);
+            }
+            else
+            {
+                Assert.True(summary.Succeeded > 0, $"{id}: {summary.BlockedReason}");
+            }
             Assert.Equal(0, summary.Failed);
             Assert.False(summary.Mutated);
             Assert.Empty(summary.UndoJournalEntry);

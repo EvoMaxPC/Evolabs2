@@ -14,12 +14,14 @@ public sealed class RegistryActionExecutorTests
 {
     private const string KeyPath = @"SOFTWARE\Evo\RegistryDelete";
 
-    [Fact]
-    public async Task DeleteMissingValue_ReturnsSkippedWithoutMutationOrUndoEntry()
+    [Theory]
+    [InlineData(ExecutionMode.Execute)]
+    [InlineData(ExecutionMode.DryRun)]
+    public async Task DeleteMissingValue_ReturnsSkippedWithoutMutationOrUndoEntry(ExecutionMode mode)
     {
         var harness = TestHarness.Create();
         var journal = new UndoJournal();
-        var context = harness.Context(ExecutionMode.Execute) with { Journal = journal };
+        var context = harness.Context(mode) with { Journal = journal };
         var mutationsBefore = harness.Registry.MutationCount;
 
         var result = await new RegistryActionExecutor().ExecuteAsync(DeleteAction(), context);

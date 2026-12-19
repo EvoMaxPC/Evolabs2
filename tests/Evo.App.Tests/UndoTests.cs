@@ -9,6 +9,7 @@ using Evo.Detection;
 using Evo.Detection.Model;
 using Evo.Testing;
 using Microsoft.Win32;
+using System.Threading;
 using System.Threading.Tasks;
 using Xunit;
 
@@ -75,7 +76,8 @@ public class UndoTests
         IReadOnlyList<CapabilityDefinition> capabilities,
         FakeRegistryAccessor registry,
         IConfirmationProvider? confirmations = null,
-        IRestorePointService? restorePoints = null) =>
+        IRestorePointService? restorePoints = null,
+        IServiceAccessor? services = null) =>
         MainViewModel.CreateForTest(
             ClientEnv(),
             SupportedResult(),
@@ -83,7 +85,8 @@ public class UndoTests
             confirmations ?? new FakeConfirmationProvider { Approve = true },
             restorePoints ?? new FakeRestorePointService { Available = true },
             new FakeCommandRunner(),
-            registry);
+            registry,
+            services);
 
     private static CapabilityViewModel CapacidadDe(
         MainViewModel vm, string id) =>
@@ -305,6 +308,64 @@ public class UndoTests
         Assert.Contains("Se deshizo: 1 cambio(s) de cap.x", undone.ResultsText);
         Assert.DoesNotContain("DryRun", undone.ResultsText);
         Assert.Null(registry.GetValue(RegistryHive.CurrentUser, @"Software\Evo\X", "ValorX"));
+    }
+
+    [Fact]
+    public async Task UndoAsync_TokenCanceladoAntes_NoDeshace()
+    {
+        var registry = new FakeRegistryAccessor();
+        var caps = new List<CapabilityDefinition>
+        {
+            SafeCapability("cap.cancel.undo", "ValorCancelUndo", 42),
+        };
+        var vm = CreateVmConRegistro(caps, registry);
+        var cap = CapacidadDe(vm, "cap.cancel.undo");
+        await vm.ApplyAsync(cap);
+        Assert.Equal(42, LeeDWord(registry, "ValorCancelUndo"));
+
+        using var cts = new CancellationTokenSource();
+        cts.Cancel();
+        var canceled = await vm.UndoAsync(cap.Id, cts.Token);
+
+        Assert.Contains("Operación cancelada", canceled.ResultsText);
+        Assert.Equal(42, LeeDWord(registry, "ValorCancelUndo"));
+
+        await vm.UndoAsync(cap.Id);
+        Assert.Null(LeeDWord(registry, "ValorCancelUndo"));
+    }
+
+    [Fact]
+    public async Task UndoAsync_Servicio_UsaElAccessorInyectado()
+    {
+        const string serviceName = "EvoFakeUndoService";
+        var services = new FakeServiceAccessor();
+        services.Seed(serviceName, ServiceStatus.Running, ServiceStartupType.Automatic);
+        var capability = SafeCapability("cap.service.undo", "Unused", 0) with
+        {
+            Actions = new List<CapabilityAction>
+            {
+                new ServiceAction
+                {
+                    Order = 1,
+                    Description = "Detener servicio fake",
+                    ServiceName = serviceName,
+                    Operation = ServiceOperation.Stop,
+                },
+            },
+        };
+        var vm = CreateVmConRegistro(
+            new List<CapabilityDefinition> { capability },
+            new FakeRegistryAccessor(),
+            services: services);
+        var cap = CapacidadDe(vm, capability.Id);
+
+        await vm.ApplyAsync(cap);
+        Assert.Equal(ServiceStatus.Stopped, services.GetStatus(serviceName));
+
+        var undone = await vm.UndoAsync(cap.Id);
+
+        Assert.Contains("Se deshizo: 1 cambio(s)", undone.ResultsText);
+        Assert.Equal(ServiceStatus.Running, services.GetStatus(serviceName));
     }
 
     #endregion

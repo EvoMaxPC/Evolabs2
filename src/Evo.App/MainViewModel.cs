@@ -417,16 +417,23 @@ public sealed class MainViewModel
         {
             try
             {
+                // Cancelar antes de iniciar el deshacer no debe mutar nada. Una
+                // vez iniciado, el rollback se completa: interrumpirlo a mitad
+                // podría dejar el sistema en un estado intermedio.
+                cancellationToken.ThrowIfCancellationRequested();
+
                 var context = new UndoContext(
                     _registry ?? new WindowsRegistryAccessor(),
-                    new WindowsServiceAccessor(),
+                    _services ?? new WindowsServiceAccessor(),
                     new UnavailableTaskAccessor(),
                     new WindowsProcessAccessor(),
                     _commands,
                     dryRun: false,
                     bcd: _bcd);
 
-                var report = await Task.Run(async () => await journal.RollbackAsync(context));
+                var report = await Task.Run(
+                    async () => await journal.RollbackAsync(context),
+                    cancellationToken);
 
                 var lines = new List<string>();
                 if (report.Restored.Count > 0)
@@ -446,7 +453,7 @@ public sealed class MainViewModel
                 lines.Add(string.Empty);
                 AppendResult(string.Join(Environment.NewLine, lines));
             }
-            catch (OperationCanceledException)
+            catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
             {
                 AppendResult("Operación cancelada.");
             }

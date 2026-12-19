@@ -1,0 +1,376 @@
+{
+   "metadata": {
+      "version": "1.0.0",
+      "schemaVersion": 1,
+      "provenance": "Etapa 19, sección 11 (RED Y CONECTIVIDAD). Fuentes: winutil@70c23c80641d7370532af2f619b2842658600842, atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f. Los literales y referencias se leen del pin con tools/ledger_extract/build_section11_catalog.py; ninguno se escribe a mano.",
+      "generatedBy": "etapa 19 (sección 11)"
+   },
+   "capabilities": [
+      {
+         "id": "network.dns.servers",
+         "name": "Servidores DNS",
+         "description": "Cambia los servidores DNS de los adaptadores de red activos a un proveedor predefinido o los devuelve a la asignación automática.",
+         "sectionId": 11,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1990 (WPFchangedns), functions/private/Set-WinUtilDNS.ps1 y config/dns.json. ledger_refs: winutil:tweak:WPFchangedns. Línea 370 inventario sección 11. Valores tomados de config/dns.json y Set-WinUtilDNS.ps1.",
+         "technicalNote": "Origen: winutil@70c23c8:config/tweaks.json (WPFchangedns), functions/private/Set-WinUtilDNS.ps1 y config/dns.json. El ítem descubre los adaptadores en estado Up, aplica los servidores con Set-DnsClientServerAddress, registra DoH con Add-DnsClientDohServerAddress y vuelve a DHCP con netsh. Requiere descubrir adaptadores en ejecución, por lo que no se expresa con valores fijos (R1). Proveedores del pin: Default, DHCP, Fastest, Google, Cloudflare, Cloudflare_Malware, Cloudflare_Malware_Adult, Open_DNS, Quad9, AdGuard_Ads_Trackers, AdGuard_Ads_Trackers_Malware_Adult. Línea 370 inventario sección 11.",
+         "actions": []
+      },
+      {
+         "id": "network.file-sharing",
+         "name": "Uso compartido de archivos",
+         "description": "Activa o desactiva el uso compartido de archivos e impresoras, incluidos los servicios de red asociados y las reglas de firewall.",
+         "sectionId": 11,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/FileSharing.psd1:2 y Scripts/Modules/Atlas.Network/Domain/FileSharing.ps1. ledger_refs: atlas:toggle:FileSharing. Línea 387 inventario sección 11. Dos estados disable/enable con MachineAction Set-AtlasFileSharingMachineState.",
+         "technicalNote": "Origen: atlas@ec3c405:package/Executables/AtlasModules/Toggles/General/FileSharing.psd1 y Scripts/Modules/Atlas.Network/Domain/FileSharing.ps1. Dos estados (deshabilitar y habilitar). Modifica los bindings de cada adaptador (ms_msclient, ms_server, ms_lltdio, ms_rspndr), NetBIOS sobre NetBT por interfaz, reglas de firewall por grupo y perfil, y el menú contextual Compartir. Descubre adaptadores e interfaces en ejecución, por lo que no se expresa con valores fijos (R1). Línea 387 inventario sección 11.",
+         "actions": []
+      },
+      {
+         "id": "network.ipv6.disable",
+         "name": "Deshabilitar IPv6",
+         "description": "Deshabilita IPv6 en el equipo mediante el valor DisabledComponents y el desenlace del protocolo en los adaptadores.",
+         "sectionId": 11,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "WinUtil"
+         ],
+         "conflictsWith": [
+            "network.ipv6.prefer-ipv4",
+            "network.teredo.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1266 (WPFTweaksDisableIPv6). ledger_refs: winutil:tweak:WPFTweaksDisableIPv6. Línea 373 inventario sección 11. Valores tomados: DisabledComponents=255 (HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters).",
+         "technicalNote": "Origen: winutil@70c23c8:config/tweaks.json (WPFTweaksDisableIPv6). Escribe DisabledComponents=255 y ejecuta Disable-NetAdapterBinding -ComponentID ms_tcpip6 (deshacer: Enable-NetAdapterBinding). El desenlace del protocolo por adaptador no se expresa con las acciones actuales del motor (R1). Comparte el mismo valor con network.ipv6.prefer-ipv4 y network.teredo.disable. Línea 373 inventario sección 11.",
+         "actions": []
+      },
+      {
+         "id": "network.ipv6.prefer-ipv4",
+         "name": "Preferir IPv4 sobre IPv6",
+         "description": "Configura Windows para preferir IPv4 sobre IPv6 sin deshabilitar IPv6.",
+         "sectionId": 11,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "WinUtil"
+         ],
+         "conflictsWith": [
+            "network.ipv6.disable",
+            "network.teredo.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1208 (WPFTweaksIPv46). ledger_refs: winutil:tweak:WPFTweaksIPv46. Línea 372 inventario sección 11. Valores tomados: DisabledComponents=32 (HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters).",
+         "technicalNote": "Origen: winutil@70c23c8:config/tweaks.json (WPFTweaksIPv46). Escribe HKLM\\SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters\\DisabledComponents=32 (valor original 0). Comparte el mismo valor con network.ipv6.disable y network.teredo.disable. Línea 372 inventario sección 11.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Preferir IPv4 sobre IPv6",
+               "hive": "LocalMachine",
+               "keyPath": "SYSTEM\\CurrentControlSet\\Services\\Tcpip6\\Parameters",
+               "valueName": "DisabledComponents",
+               "valueType": "DWord",
+               "operation": "Set",
+               "value": "32"
+            }
+         ]
+      },
+      {
+         "id": "network.llmnr.disable",
+         "name": "Deshabilitar LLMNR",
+         "description": "Deshabilita la resolución de nombres por multidifusión (LLMNR) en el equipo. Por que mejora la seguridad: MEJORA la seguridad al eliminar LLMNR, un vector de suplantación de nombres sin autenticación en la red local.",
+         "sectionId": 11,
+         "risk": "Low",
+         "securityImpact": "Improves",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/networking/disable-llmnr.psd1:6. ledger_refs: atlas:manifest:networking/disable-llmnr. Línea 383 inventario sección 11. Valores tomados: EnableMulticast=0 (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient).",
+         "technicalNote": "Origen: atlas@ec3c405:package/Executables/AtlasModules/Scripts/Tweaks/networking/disable-llmnr.psd1. Escribe HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient\\EnableMulticast=0. El proyecto de origen no lo aplica en su instalación porque las redes domésticas usan LLMNR para resolver nombres; aplicarlo puede impedir la resolución por nombre de equipos de la red local. Justificacion R2: LLMNR no autentica las respuestas y es un vector conocido de suplantación de nombres en la red local; deshabilitarlo elimina ese vector. Línea 383 inventario sección 11.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Deshabilitar LLMNR",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows NT\\DNSClient",
+               "valueName": "EnableMulticast",
+               "valueType": "DWord",
+               "operation": "Set",
+               "value": "0"
+            }
+         ]
+      },
+      {
+         "id": "network.panel.connections",
+         "name": "Conexiones de red",
+         "description": "Abre el panel de conexiones de red de Windows.",
+         "sectionId": 11,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:215 (WPFPanelNetwork). ledger_refs: winutil:feature:WPFPanelNetwork. Línea 379 inventario sección 11. Valores tomados: ncpa.cpl en WPFPanelNetwork.",
+         "technicalNote": "Origen: winutil@70c23c8:config/feature.json (WPFPanelNetwork). Abre ncpa.cpl. No modifica el sistema; queda especificada a la espera de la acción de apertura de paneles. Línea 379 inventario sección 11.",
+         "actions": []
+      },
+      {
+         "id": "network.smb.anonymous-access.restrict",
+         "name": "Restringir el acceso anónimo a recursos compartidos",
+         "description": "Impide que las sesiones anónimas accedan a los recursos compartidos del equipo. Por que mejora la seguridad: MEJORA la seguridad al bloquear el acceso de sesiones nulas a recursos compartidos sin credenciales.",
+         "sectionId": 11,
+         "risk": "Low",
+         "securityImpact": "Improves",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/restrict-anonymous-access.psd1:6. ledger_refs: atlas:manifest:networking/shares/restrict-anonymous-access. Línea 385 inventario sección 11. Valores tomados: RestrictNullSessAccess=1 (HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters).",
+         "technicalNote": "Origen: atlas@ec3c405:package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/restrict-anonymous-access.psd1. Escribe HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters\\RestrictNullSessAccess=1. Justificacion R2: bloquea el acceso de sesiones nulas a los recursos compartidos, una vía conocida de acceso sin credenciales. Línea 385 inventario sección 11.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Restringir acceso anónimo a recursos compartidos",
+               "hive": "LocalMachine",
+               "keyPath": "SYSTEM\\CurrentControlSet\\Services\\LanManServer\\Parameters",
+               "valueName": "RestrictNullSessAccess",
+               "valueType": "DWord",
+               "operation": "Set",
+               "value": "1"
+            }
+         ]
+      },
+      {
+         "id": "network.smb.anonymous-enumeration.restrict",
+         "name": "Restringir la enumeración anónima de recursos compartidos",
+         "description": "Impide que usuarios anónimos listen los recursos compartidos del equipo. Por que mejora la seguridad: MEJORA la seguridad al impedir la enumeración anónima de recursos compartidos sin credenciales.",
+         "sectionId": 11,
+         "risk": "Low",
+         "securityImpact": "Improves",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/restrict-anonymous-enumeration.psd1:6 (referencia STIG V-220930). ledger_refs: atlas:manifest:networking/shares/restrict-anonymous-enumeration. Línea 386 inventario sección 11. Valores tomados: RestrictAnonymous=1 (HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa).",
+         "technicalNote": "Origen: atlas@ec3c405:package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/restrict-anonymous-enumeration.psd1 (referencia STIG V-220930). Escribe HKLM\\SYSTEM\\CurrentControlSet\\Control\\Lsa\\RestrictAnonymous=1. Justificacion R2: impide la enumeración anónima de recursos compartidos sin credenciales. Línea 386 inventario sección 11.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Restringir enumeración anónima de recursos compartidos",
+               "hive": "LocalMachine",
+               "keyPath": "SYSTEM\\CurrentControlSet\\Control\\Lsa",
+               "valueName": "RestrictAnonymous",
+               "valueType": "DWord",
+               "operation": "Set",
+               "value": "1"
+            }
+         ]
+      },
+      {
+         "id": "network.smb.bandwidth-throttling.disable",
+         "name": "Deshabilitar la limitación de ancho de banda de SMB",
+         "description": "Deshabilita la limitación de ancho de banda del cliente SMB.",
+         "sectionId": 11,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/disable-smb-bandwidth-throttling.psd1:6. ledger_refs: atlas:manifest:networking/shares/disable-smb-bandwidth-throttling. Línea 384 inventario sección 11. Valores tomados: DisableBandwidthThrottling=1 (HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters).",
+         "technicalNote": "Origen: atlas@ec3c405:package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/disable-smb-bandwidth-throttling.psd1. Escribe HKLM\\SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters\\DisableBandwidthThrottling=1. Línea 384 inventario sección 11.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Deshabilitar limitación de ancho de banda de SMB",
+               "hive": "LocalMachine",
+               "keyPath": "SYSTEM\\CurrentControlSet\\Services\\LanmanWorkstation\\Parameters",
+               "valueName": "DisableBandwidthThrottling",
+               "valueType": "DWord",
+               "operation": "Set",
+               "value": "1"
+            }
+         ]
+      },
+      {
+         "id": "network.ssh-server.enable",
+         "name": "Habilitar servidor OpenSSH",
+         "description": "Instala y habilita el servidor OpenSSH, inicia sus servicios y abre el puerto 22 para conexiones entrantes.",
+         "sectionId": 11,
+         "risk": "High",
+         "securityImpact": "Reduces",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:354 (WPFWinUtilSSHServer) y functions/private/Invoke-WinUtilSSHServer.ps1. ledger_refs: winutil:feature:WPFWinUtilSSHServer. Línea 380 inventario sección 11. NO VERIFICADO: instalación de capacidad de Windows y regla de firewall no expresables (R1).",
+         "technicalNote": "Origen: winutil@70c23c8:config/feature.json (WPFWinUtilSSHServer) y functions/private/Invoke-WinUtilSSHServer.ps1. Instala la capacidad OpenSSH.Server, deja sshd y ssh-agent en inicio automático, crea la regla de firewall sshd (TCP 22 entrante) y prepara las claves de administradores en ProgramData. El inicio de sesión SSH de un miembro de Administradores obtiene un token completo sin UAC, por lo que habilitarlo amplía la superficie de acceso remoto. Requiere instalar una capacidad de Windows y crear reglas de firewall, que no se expresan con las acciones actuales (R1). Línea 380 inventario sección 11.",
+         "actions": []
+      },
+      {
+         "id": "network.teredo.disable",
+         "name": "Deshabilitar Teredo",
+         "description": "Deshabilita el túnel Teredo de IPv6.",
+         "sectionId": 11,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "WinUtil"
+         ],
+         "conflictsWith": [
+            "network.ipv6.disable",
+            "network.ipv6.prefer-ipv4"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1224 (WPFTweaksTeredo). ledger_refs: winutil:tweak:WPFTweaksTeredo. Línea 374 inventario sección 11. Valores tomados: DisabledComponents=1 y netsh interface teredo set state disabled.",
+         "technicalNote": "Origen: winutil@70c23c8:config/tweaks.json (WPFTweaksTeredo). Escribe DisabledComponents=1 y ejecuta netsh interface teredo set state disabled (deshacer: netsh interface teredo set state default). El cambio de estado de Teredo por netsh no tiene reversión automática verificable en el motor (R1). Comparte el mismo valor con las capacidades de IPv6 de esta sección. Línea 374 inventario sección 11.",
+         "actions": []
+      }
+   ]
+}

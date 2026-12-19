@@ -1,0 +1,1433 @@
+{
+   "metadata": {
+      "version": "1.0.0",
+      "schemaVersion": 1,
+      "provenance": "Etapa 20, sección 5 (OPTIMIZACIÓN DE CPU Y RENDIMIENTO). Fuentes: winutil@70c23c80641d7370532af2f619b2842658600842, atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f. Los literales y referencias se leen del pin con tools/ledger_extract/build_section5_catalog.py; ninguno se escribe a mano.",
+      "generatedBy": "etapa 20 (sección 5)"
+   },
+   "capabilities": [
+      {
+         "id": "graphics.mpo.disable-compat",
+         "name": "Desactivar MPO (modo compatible)",
+         "description": "Desactiva la composición por capas usando el método compatible. Solo conviene si notas parpadeos o fallos gráficos con esa tarjeta y su controlador; en otros equipos no aporta nada y puede cambiar cómo se ve la pantalla.",
+         "sectionId": 5,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [
+            "graphics.mpo.enable",
+            "graphics.mpo.disable-full"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1589 (WPFMultiplaneOverlay, estado Disabled Compatibility). ledger_refs: winutil:tweak:WPFMultiplaneOverlay. Línea 152 inventario sección 5. Valores tomados: OverlayTestMode=5; DisableOverlays borrado (WPFMultiplaneOverlay Disabled Compatibility).",
+         "technicalNote": "Línea 152 inventario sección 5. Origen: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1589 (WPFMultiplaneOverlay, estado Disabled Compatibility). Escribe los valores: HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm OverlayTestMode=5 DWord y borra HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers DisableOverlays (DWord, Operation Delete). Valores tomados del bloque registry del pin: OverlayTestMode=5; DisableOverlays=<RemoveEntry>. Condición de hardware/versión: depende de la GPU y su driver.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "OverlayTestMode en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+               "valueName": "OverlayTestMode",
+               "value": "5",
+               "valueType": "DWord",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "Borrar DisableOverlays en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+               "valueName": "DisableOverlays",
+               "valueType": "DWord",
+               "operation": "Delete",
+               "value": ""
+            }
+         ]
+      },
+      {
+         "id": "graphics.mpo.disable-full",
+         "name": "Desactivar MPO por completo",
+         "description": "Desactiva por completo la composición por capas. Solo conviene si hay parpadeos o fallos gráficos persistentes con esa tarjeta; deja de usar la aceleración por capas del sistema.",
+         "sectionId": 5,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [
+            "graphics.mpo.enable",
+            "graphics.mpo.disable-compat"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1589 (WPFMultiplaneOverlay, estado Fully Disabled). ledger_refs: winutil:tweak:WPFMultiplaneOverlay. Línea 152 inventario sección 5. Valores tomados: OverlayTestMode=5; DisableOverlays=1 (WPFMultiplaneOverlay Fully Disabled).",
+         "technicalNote": "Línea 152 inventario sección 5. Origen: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1589 (WPFMultiplaneOverlay, estado Fully Disabled). Escribe los valores: HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm OverlayTestMode=5 DWord y HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers DisableOverlays=1 DWord. Valores tomados del bloque registry del pin: OverlayTestMode=5; DisableOverlays=1. Condición de hardware/versión: depende de la GPU y su driver.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "OverlayTestMode en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+               "valueName": "OverlayTestMode",
+               "value": "5",
+               "valueType": "DWord",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "DisableOverlays en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+               "valueName": "DisableOverlays",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set"
+            }
+         ]
+      },
+      {
+         "id": "graphics.mpo.enable",
+         "name": "Restaurar la composición de capas de video (MPO)",
+         "description": "Vuelve a activar la composición por capas de la tarjeta gráfica. La imagen vuelve al comportamiento normal de Windows; si antes había parpadeos relacionados con esta función, pueden reaparecer. Solo conviene si había parpadeos o fallas gráficas con esa tarjeta.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [
+            "graphics.mpo.disable-compat",
+            "graphics.mpo.disable-full"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1589 (WPFMultiplaneOverlay, estado Enabled). ledger_refs: winutil:tweak:WPFMultiplaneOverlay. Línea 152 inventario sección 5. Valores tomados: OverlayTestMode borrado; DisableOverlays borrado (WPFMultiplaneOverlay Enabled).",
+         "technicalNote": "Línea 152 inventario sección 5. Origen: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1589 (WPFMultiplaneOverlay, estado Enabled). Escribe los valores: borra HKLM\\SOFTWARE\\Microsoft\\Windows\\Dwm OverlayTestMode (DWord, Operation Delete) y borra HKLM\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers DisableOverlays (DWord, Operation Delete). Valores tomados del bloque registry del pin: OverlayTestMode=<RemoveEntry>; DisableOverlays=<RemoveEntry>. Condición de hardware/versión: depende de la GPU y su driver.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Borrar OverlayTestMode en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\Dwm",
+               "valueName": "OverlayTestMode",
+               "valueType": "DWord",
+               "operation": "Delete",
+               "value": ""
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "Borrar DisableOverlays en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+               "valueName": "DisableOverlays",
+               "valueType": "DWord",
+               "operation": "Delete",
+               "value": ""
+            }
+         ]
+      },
+      {
+         "id": "performance.background-apps.disable",
+         "name": "Desactivar las aplicaciones en segundo plano",
+         "description": "Impide que las aplicaciones de la tienda sigan funcionando en segundo plano. Dejan de llegar sus avisos y actualizaciones hasta que las vuelvas a activar; tendrás que habilitarlas una por una si cambias de opinión.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "performance.background-apps.enable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-background-apps.psd1:8 y package/Executables/AtlasModules/Toggles/General/BackgroundApps.psd1:8 (estado Disable). ledger_refs: atlas:manifest:performance/disable-background-apps. Línea 168 inventario sección 5. Valores tomados: GlobalUserDisabled=1; BackgroundAppGlobalToggle=0 (disable-background-apps Disable).",
+         "technicalNote": "Línea 168 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-background-apps.psd1:8 y Toggles/General/BackgroundApps.psd1:8 (estado Disable). Escribe HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications GlobalUserDisabled=1 DWord y HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search BackgroundAppGlobalToggle=0 DWord. Valores tomados del bloque Registry del pin: GlobalUserDisabled=1; BackgroundAppGlobalToggle=0. Condición de hardware/versión: ninguna declarada por el origen.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "GlobalUserDisabled en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+               "valueName": "GlobalUserDisabled",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "BackgroundAppGlobalToggle en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+               "valueName": "BackgroundAppGlobalToggle",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set"
+            }
+         ]
+      },
+      {
+         "id": "performance.background-apps.disable-winutil",
+         "name": "Desactivar apps en segundo plano (método alternativo)",
+         "description": "Desactiva las aplicaciones en segundo plano con un método alternativo. Su efecto es el mismo: dejan de ejecutarse cuando no las ves; puedes volver a activarlas desde la configuración.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [
+            "performance.background-apps.enable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1288 (WPFTweaksDisableBGapps). ledger_refs: winutil:tweak:WPFTweaksDisableBGapps. Línea 168 inventario sección 5. Valores tomados: GlobalUserDisabled=1 (WPFTweaksDisableBGapps).",
+         "technicalNote": "Línea 168 inventario sección 5. Origen: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1288 (WPFTweaksDisableBGapps). Escribe HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications GlobalUserDisabled=1 DWord. Valor tomado del bloque registry del pin: GlobalUserDisabled=1. Condición de hardware/versión: ninguna declarada por el origen. Nota: el pin de WinUtil solo escribe un valor; el de Atlas escribe dos, por eso se crea esta capacidad alternativa.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "GlobalUserDisabled en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+               "valueName": "GlobalUserDisabled",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set"
+            }
+         ]
+      },
+      {
+         "id": "performance.background-apps.enable",
+         "name": "Permitir las aplicaciones en segundo plano",
+         "description": "Permite de nuevo que las aplicaciones de la tienda funcionen en segundo plano. Vuelven sus avisos y tareas periódicas. En Windows 11 la pantalla de configuración solo permite reactivarlas una por una.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "performance.background-apps.disable",
+            "performance.background-apps.disable-winutil"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/BackgroundApps.psd1:18 (estado Enable). ledger_refs: atlas:toggle:BackgroundApps. Línea 168 inventario sección 5. Valores tomados: borra GlobalUserDisabled y BackgroundAppGlobalToggle (BackgroundApps Enable).",
+         "technicalNote": "Línea 168 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/BackgroundApps.psd1:18 (estado Enable). Borra HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications GlobalUserDisabled y HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search BackgroundAppGlobalToggle (ambos Operation Delete). Valores tomados del bloque Registry del pin: ambos con Operation Delete. Condición de hardware/versión: ninguna declarada por el origen. Nota: en Windows 11 la pantalla de Configuración solo permite reactivarlas una por una.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Borrar GlobalUserDisabled en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications",
+               "valueName": "GlobalUserDisabled",
+               "operation": "Delete"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "Borrar BackgroundAppGlobalToggle en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Search",
+               "valueName": "BackgroundAppGlobalToggle",
+               "operation": "Delete"
+            }
+         ]
+      },
+      {
+         "id": "performance.cpu-idle.context-menu-add",
+         "name": "Agregar el acceso de CPU Idle al menú del escritorio",
+         "description": "Agrega una entrada de CPU Idle al menú del escritorio para cambiar el reposo del procesador sin buscar los archivos. No cambia el reposo por sí misma.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "performance.cpu-idle.context-menu-remove"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/CpuIdleContextMenu.psd1:2 (estado Enable). ledger_refs: atlas:toggle:CpuIdleContextMenu. Línea 157 inventario sección 5. Valores tomados: HKCR DesktopBackground Shell CpuIdle y subclaves (CpuIdleContextMenu Enable).",
+         "technicalNote": "Línea 157 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/CpuIdleContextMenu.psd1:2 (estado Enable, StateValue 1, Launcher Add Idle Toggle in Desktop Context Menu.cmd). Escribe claves HKCR\\DesktopBackground\\Shell\\CpuIdle y subclaves: Icon=powercpl.dll, SubCommands='', Position=Bottom, MUIVerb=CPU Idle, Shell\\Disable Idle MUIVerb=Disable Idle con HasLUAShield y Command cmd /c \"%windir%\\AtlasDesktop\\...\\Disable Idle.cmd\" y Shell\\Enable Idle análogo. Los comandos del origen ejecutan lanzadores .cmd propios del origen que EVO no trae, por eso hace falta un lanzador propio de EVO. Condición de hardware/versión: ninguna declarada por el origen.",
+         "actions": []
+      },
+      {
+         "id": "performance.cpu-idle.context-menu-remove",
+         "name": "Quitar el acceso de CPU Idle del menú del escritorio",
+         "description": "Quita la entrada de CPU Idle del menú del escritorio. Los ajustes de reposo siguen donde estaban.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "performance.cpu-idle.context-menu-add"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/CpuIdleContextMenu.psd1:2 (estado Disable: borrar clave HKCR DesktopBackground Shell CpuIdle). ledger_refs: atlas:toggle:CpuIdleContextMenu. Línea 157 inventario sección 5. Valores tomados: DeleteKey HKCR DesktopBackground Shell CpuIdle (CpuIdleContextMenu Disable).",
+         "technicalNote": "Línea 157 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/CpuIdleContextMenu.psd1:2 (estado Disable, StateValue 0, Launcher Remove Idle Toggle... , Registry Operation DeleteKey HKCR\\DesktopBackground\\Shell\\CpuIdle). Condición de hardware/versión: ninguna declarada por el origen.",
+         "actions": []
+      },
+      {
+         "id": "performance.cpu-idle.disable",
+         "name": "Desactivar los estados de reposo del procesador",
+         "description": "Desactiva los estados de reposo del procesador mientras el equipo está enchufado. El equipo consume más y se calienta más; deshacerlo vuelve a la normalidad.",
+         "sectionId": 5,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "performance.cpu-idle.enable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/CpuIdle.psd1:2 y CpuIdle.ps1 (Disable-AtlasCpuIdle). ledger_refs: atlas:toggle:CpuIdle. Línea 157 inventario sección 5. Valores tomados: powercfg sub_processor 5d76a2ca-e8c0-402f-a133-2158492d58ad 1 y Test-AtlasCpuIdleDisableSupported (CpuIdle Disable).",
+         "technicalNote": "Línea 157 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/CpuIdle.psd1:2 (estado Disable, StateValue 0, Launcher Disable Idle.cmd, MachineAction Disable-AtlasCpuIdle) y CpuIdle.ps1: powercfg /setacvalueindex scheme_current sub_processor 5d76a2ca-e8c0-402f-a133-2158492d58ad 1 y /setactive scheme_current; Test-AtlasCpuIdleDisableSupported rechaza si NumberOfLogicalProcessors > NumberOfCores (Hyper-Threading/SMT) y el origen dice que empeora el rendimiento, sube consumo y calor, solo en corriente alterna, muestra aviso con Task Manager engañoso. Condición de hardware/versión: hardware sin SMT/Hyper-Threading; el origen rechaza aplicarlo si el procesador tiene más lógicos que núcleos. NO VERIFICADO: comportamiento exacto con todos los modelos de CPU.",
+         "actions": []
+      },
+      {
+         "id": "performance.cpu-idle.enable",
+         "name": "Restaurar los estados de reposo del procesador",
+         "description": "Vuelve a activar los estados de reposo del procesador. El equipo vuelve a ahorrar energía cuando no hace nada.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "performance.cpu-idle.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/CpuIdle.psd1:2 (estado Enable, valor 0). ledger_refs: atlas:toggle:CpuIdle. Línea 157 inventario sección 5. Valores tomados: powercfg sub_processor 5d76a2ca-e8c0-402f-a133-2158492d58ad 0 (CpuIdle Enable).",
+         "technicalNote": "Línea 157 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/CpuIdle.psd1:2 (estado Enable, StateValue 1, MachineAction Enable-AtlasCpuIdle) y CpuIdle.ps1: powercfg /setacvalueindex scheme_current sub_processor 5d76a2ca-e8c0-402f-a133-2158492d58ad 0. Condición de hardware/versión: ninguna declarada por el origen.",
+         "actions": []
+      },
+      {
+         "id": "performance.folder-discovery.disable",
+         "name": "Desactivar la detección automática del tipo de carpeta",
+         "description": "Deja de analizar cada carpeta para adivinar si es de imágenes, vídeos o música. Las carpetas grandes tardan menos en abrirse, pero pierdes las vistas guardadas y se crean de nuevo con el ajuste por defecto.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-auto-folder-discovery.psd1:5-5. ledger_refs: atlas:manifest:performance/disable-auto-folder-discovery. Línea 173 inventario sección 5. Valores tomados: DeleteKey Bags (recursive true) y FolderType=NotSpecified.",
+         "technicalNote": "Línea 173 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-auto-folder-discovery.psd1:5 y :5. Ejecuta registryDeleteKey HKCU\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags (recursive true) y escribe HKCU\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags\\AllFolders\\Shell FolderType=NotSpecified String. Valores tomados del bloque Registry del pin: DeleteKey Bags recursive true; FolderType=NotSpecified. Condición de hardware/versión: ninguna declarada por el origen. El ejecutor RegistryDeleteKey soporta recursive=true con instantánea previa y deshacer exacto (ADR-0005, RegistrySnapshotLimits). Nota del origen: reinicia las vistas guardadas de carpetas.",
+         "actions": [
+            {
+               "type": "registryDeleteKey",
+               "order": 1,
+               "description": "Borrar la clave HKCU\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags",
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags",
+               "recursive": true
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "FolderType en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\Shell\\Bags\\AllFolders\\Shell",
+               "valueName": "FolderType",
+               "value": "NotSpecified",
+               "valueType": "String",
+               "operation": "Set"
+            }
+         ]
+      },
+      {
+         "id": "performance.fso-game-bar.disable",
+         "name": "Desactivar optimizaciones de pantalla completa y Game Bar",
+         "description": "Desactiva las optimizaciones de pantalla completa junto con la barra de juegos. Sin esto no funcionan los atajos de la barra ni la grabación de pantalla.",
+         "sectionId": 5,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "TrustedInstaller",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "performance.fso-game-bar.enable",
+            "performance.game-bar.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/FSOGameBar.psd1:2 (Disable). ledger_refs: atlas:toggle:FSOGameBar. Línea 170 inventario sección 5. Valores tomados: 15 valores de registro + Remove-AppxPackage xboxgamingoverlay (FSOGameBar Disable).",
+         "technicalNote": "Línea 170 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/FSOGameBar.psd1:2 (Disable, StateValue 0, Launcher Disable FSO and Game Bar Support.cmd, Elevation TrustedInstaller, Warning cambia servicios y paquetes). Escribe todos los valores del estado Disable: HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment __COMPAT_LAYER='~ DISABLEDXMAXIMIZEDWINDOWEDMODE' String; HKLM\\SOFTWARE\\Microsoft\\WindowsRuntime\\ActivatableClassId\\Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter ActivationType=0 DWord; HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR AllowGameDVR=0 DWord; HKLM\\SOFTWARE\\Microsoft\\PolicyManager\\default\\ApplicationManagement\\AllowGameDVR value=0 DWord; HKCU\\System\\GameConfigStore GameDVR_DSEBehavior=2 DWord, GameDVR_DXGIHonorFSEWindowsCompatible=1 DWord, GameDVR_EFSEFeatureFlags=0 DWord, GameDVR_FSEBehavior=2 DWord, GameDVR_FSEBehaviorMode=2 DWord, GameDVR_HonorUserFSEBehaviorMode=1 DWord; HKCU\\SOFTWARE\\Microsoft\\GameBar GamePanelStartupTipIndex=3 DWord, ShowStartupPanel=0 DWord, UseNexusForGameBarEnabled=0 DWord; HKCU\\System\\GameConfigStore GameDVR_Enabled=0 DWord; HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GameDVR AppCaptureEnabled=0 DWord; y MachineAction Remove-AtlasGameBarOverlayPackage que ejecuta Get-AppxPackage -AllUsers '*xboxgamingoverlay*' | Remove-AppxPackage -AllUsers como TrustedInstaller. El origen avisa que sin esto no hay accesos directos de Game Bar, grabación ni optimizaciones de pantalla completa. Condición de hardware/versión: ninguna declarada por el origen.",
+         "actions": []
+      },
+      {
+         "id": "performance.fso-game-bar.enable",
+         "name": "Activar optimizaciones de pantalla completa y Game Bar",
+         "description": "Vuelve a activar las optimizaciones de pantalla completa y la barra de juegos. La grabación y los atajos vuelven a funcionar.",
+         "sectionId": 5,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "performance.fso-game-bar.disable",
+            "performance.game-bar.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/FSOGameBar.psd1:2 (Enable). ledger_refs: atlas:toggle:FSOGameBar. Línea 170 inventario sección 5. Valores tomados: valores de registro Enable + Install-AtlasGameBarPackage (FSOGameBar Enable).",
+         "technicalNote": "Línea 170 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/FSOGameBar.psd1:2 (Enable, StateValue 1, Launcher Enable FSO and Game Bar Support (default).cmd). Escribe valores del estado Enable: HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Environment __COMPAT_LAYER Operation Delete; HKLM\\SOFTWARE\\Microsoft\\WindowsRuntime\\ActivatableClassId\\Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter ActivationType=1 DWord; HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR Operation DeleteKey; HKLM\\SOFTWARE\\Microsoft\\PolicyManager\\default\\ApplicationManagement\\AllowGameDVR value=1 DWord; HKCU\\System\\GameConfigStore GameDVR_DSEBehavior Operation Delete, GameDVR_DXGIHonorFSEWindowsCompatible=0 DWord, GameDVR_EFSEFeatureFlags=0 DWord, GameDVR_FSEBehavior Operation Delete, GameDVR_FSEBehaviorMode=2 DWord, GameDVR_HonorUserFSEBehaviorMode=0 DWord; HKCU\\SOFTWARE\\Microsoft\\GameBar GamePanelStartupTipIndex Operation Delete, ShowStartupPanel Operation Delete, UseNexusForGameBarEnabled Operation Delete; HKCU\\System\\GameConfigStore GameDVR_Enabled=1 DWord; HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GameDVR AppCaptureEnabled Operation Delete; y UserAction Install-AtlasGameBarPackage que reinstala el paquete de Game Bar para una cuenta. Condición de hardware/versión: ninguna declarada por el origen.",
+         "actions": []
+      },
+      {
+         "id": "performance.game-bar.disable",
+         "name": "Desactivar Xbox Game Bar y la grabación de juegos",
+         "description": "Apaga la barra de juegos y su grabación. Ya no podrás abrir la superposición de juego ni grabar clips con esa función.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "performance.fso-game-bar.disable",
+            "performance.fso-game-bar.enable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-game-bar.psd1:6. ledger_refs: atlas:manifest:performance/disable-game-bar. Línea 169 inventario sección 5. Valores tomados: 8 valores DWord (disable-game-bar). Manifiesto tweaks.manifest.psd1:262 lo excluye en Disabled con motivo Game Bar.",
+         "technicalNote": "Línea 169 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-game-bar.psd1:6. Escribe los 8 valores del archivo: HKCU\\System\\GameConfigStore GameDVR_Enabled=0 DWord; HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GameDVR AppCaptureEnabled=0 DWord; HKCU\\SOFTWARE\\Microsoft\\GameBar GamePanelStartupTipIndex=3 DWord; HKCU\\SOFTWARE\\Microsoft\\GameBar ShowStartupPanel=0 DWord; HKCU\\SOFTWARE\\Microsoft\\GameBar UseNexusForGameBarEnabled=0 DWord; HKLM\\SOFTWARE\\Microsoft\\WindowsRuntime\\ActivatableClassId\\Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter ActivationType=0 DWord; HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR AllowGameDVR=0 DWord; HKLM\\SOFTWARE\\Microsoft\\PolicyManager\\default\\ApplicationManagement\\AllowGameDVR value=0 DWord. Valores tomados del bloque Registry del pin. Condición de hardware/versión: ninguna declarada por el origen. El manifiesto en tweaks.manifest.psd1:262 excluye este ajuste en el modo Fresh porque la captura y superposiciones siguen compatibles, incluidas dependencias de la app Xbox (Reason: 'Game Bar capture and overlays remain supported, including Xbox app dependencies.').",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "GameDVR_Enabled en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "System\\GameConfigStore",
+               "valueName": "GameDVR_Enabled",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "AppCaptureEnabled en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\GameDVR",
+               "valueName": "AppCaptureEnabled",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 3,
+               "description": "GamePanelStartupTipIndex en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\GameBar",
+               "valueName": "GamePanelStartupTipIndex",
+               "value": "3",
+               "valueType": "DWord",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 4,
+               "description": "ShowStartupPanel en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\GameBar",
+               "valueName": "ShowStartupPanel",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 5,
+               "description": "UseNexusForGameBarEnabled en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\GameBar",
+               "valueName": "UseNexusForGameBarEnabled",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 6,
+               "description": "ActivationType en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\WindowsRuntime\\ActivatableClassId\\Windows.Gaming.GameBar.PresenceServer.Internal.PresenceWriter",
+               "valueName": "ActivationType",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 7,
+               "description": "AllowGameDVR en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR",
+               "valueName": "AllowGameDVR",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 8,
+               "description": "value en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\PolicyManager\\default\\ApplicationManagement\\AllowGameDVR",
+               "valueName": "value",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set"
+            }
+         ]
+      },
+      {
+         "id": "performance.maintenance.no-wake",
+         "name": "Impedir que el mantenimiento automático active el equipo",
+         "description": "Evita que el mantenimiento automático encienda el equipo por sí solo. El mantenimiento sigue funcionando cuando el equipo está encendido.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/config-automatic-maintenance.psd1:6. ledger_refs: atlas:manifest:performance/config-automatic-maintenance. Línea 163 inventario sección 5. Valores tomados: WakeUp=0 (HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Task Scheduler\\Maintenance).",
+         "technicalNote": "Línea 163 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/config-automatic-maintenance.psd1:6. Escribe HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Task Scheduler\\Maintenance WakeUp=0 DWord. Valor tomado del bloque Registry del pin: WakeUp=0. Condición de hardware/versión: ninguna declarada por el origen. El mantenimiento sigue activo.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "WakeUp en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Task Scheduler\\Maintenance",
+               "valueName": "WakeUp",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set"
+            }
+         ]
+      },
+      {
+         "id": "performance.mmcss.responsiveness",
+         "name": "Reservar menos CPU para tareas de fondo",
+         "description": "Reserva menos procesador para las tareas de segundo plano y deja más disponible para juegos, audio y vídeo. En equipos con poca carga no se nota diferencia.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/config-mmcss.psd1:9. ledger_refs: atlas:manifest:performance/config-mmcss. Línea 159 inventario sección 5. Valores tomados: SystemResponsiveness=10 (HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile).",
+         "technicalNote": "Línea 159 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/config-mmcss.psd1:9. Escribe HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile SystemResponsiveness=10 DWord. Valor tomado del bloque Registry del pin: SystemResponsiveness=10. Condición de hardware/versión: ninguna declarada por el origen. Valor 10 es el mínimo que Windows respeta; por debajo lo limita a 20.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "SystemResponsiveness en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile",
+               "valueName": "SystemResponsiveness",
+               "value": "10",
+               "valueType": "DWord",
+               "operation": "Set"
+            }
+         ]
+      },
+      {
+         "id": "performance.ntfs.optimize",
+         "name": "Reducir escrituras de NTFS en disco",
+         "description": "Deja de anotar cada vez que se abre un archivo y no crea nombres cortos, así el disco escribe menos. Algunos programas de copia pueden necesitar esos datos.",
+         "sectionId": 5,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/system/optimize-ntfs.psd1:2. ledger_refs: atlas:manifest:performance/system/optimize-ntfs. Línea 162 inventario sección 5. Valores tomados: fsutil disablelastaccess 1 y 8dot3name 1 (optimize-ntfs).",
+         "technicalNote": "Línea 162 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/system/optimize-ntfs.psd1:2. Ejecuta fsutil behavior set disablelastaccess 1 y fsutil 8dot3name set 1; el origen avisa que software de respaldo que usa la fecha de último acceso puede verse afectado; la allowlist no permite fsutil. Condición de hardware/versión: depende del tipo de disco y del software instalado. NO VERIFICADO: el valor anterior se lee con fsutil behavior query (no figura en el origen) y la lectura no está expresada en el pin.",
+         "actions": []
+      },
+      {
+         "id": "performance.priority-separation.foreground",
+         "name": "Dar prioridad a la aplicación en primer plano",
+         "description": "Da algo más de prioridad al programa que tienes en primer plano. Usa el valor habitual de Windows para equipos de escritorio y hace que la ventana activa responda mejor.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/system/win32-priority-separation.psd1:3. ledger_refs: atlas:manifest:performance/system/win32-priority-separation. Línea 160 inventario sección 5. Valores tomados: Win32PrioritySeparation=38 (HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl).",
+         "technicalNote": "Línea 160 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/system/win32-priority-separation.psd1:3. Escribe HKLM\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl Win32PrioritySeparation=38 DWord (0x26). Valor tomado del bloque Registry del pin: Win32PrioritySeparation=38. Condición de hardware/versión: ninguna declarada por el origen. Nota: 0x26 es el valor por defecto de Windows cliente según el origen; los valores tipo servidor (0x28, 0x18) no aplican.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Win32PrioritySeparation en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "SYSTEM\\CurrentControlSet\\Control\\PriorityControl",
+               "valueName": "Win32PrioritySeparation",
+               "value": "38",
+               "valueType": "DWord",
+               "operation": "Set"
+            }
+         ]
+      },
+      {
+         "id": "performance.run-with-priority.add",
+         "name": "Agregar &quot;Ejecutar con prioridad&quot; al menú de los programas",
+         "description": "Agrega un submenú para iniciar programas con una prioridad elegida. La prioridad alta puede hacer que el sistema se sienta lento si se usa mal.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "performance.run-with-priority.remove"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/RunWithPriority.psd1:2 (Enable) y Scripts/Operations/Invoke-AtlasPriorityLaunch.ps1. ledger_refs: atlas:toggle:RunWithPriority. Línea 167 inventario sección 5. Valores tomados: HKLM exefile Shell Priority con 6 entradas y comandos Invoke-AtlasPriorityLaunch.ps1 (RunWithPriority Enable).",
+         "technicalNote": "Línea 167 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/RunWithPriority.psd1:2 (Enable, StateValue 1, Launcher Add Run With Priority In Context Menu.cmd, MachineAction Add-AtlasRunWithPriorityContextMenu) y RunWithPriority.ps1: submenú en HKLM SOFTWARE\\Classes\\exefile\\Shell\\Priority con seis entradas (Realtime, High, Above normal, Normal, Below normal, Low) cada una con comando powershell.exe -NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File \"%SystemRoot%\\AtlasModules\\Scripts\\Operations\\Invoke-AtlasPriorityLaunch.ps1\" -Priority {0} -TargetPath \"%1\" (ExpandString). Cada una ejecuta un script del origen que crea el programa suspendido, fija la clase de prioridad y lo reanuda; Realtime y programas que piden administrador pasan por UAC; EVO necesita su propio lanzador; avisar que Tiempo real puede dejar el equipo sin respuesta. Condición de hardware/versión: ninguna declarada por el origen.",
+         "actions": []
+      },
+      {
+         "id": "performance.run-with-priority.remove",
+         "name": "Quitar &quot;Ejecutar con prioridad&quot; del menú de los programas",
+         "description": "Quita el submenú que permite iniciar programas con prioridad. Los programas vuelven a iniciarse de forma normal.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "performance.run-with-priority.add"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/RunWithPriority.psd1:2 (Disable: borrar HKLM SOFTWARE\\Classes\\exefile\\Shell\\Priority). ledger_refs: atlas:toggle:RunWithPriority. Línea 167 inventario sección 5. Valores tomados: DeleteKey HKLM exefile Shell Priority (RunWithPriority Disable).",
+         "technicalNote": "Línea 167 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/RunWithPriority.psd1:2 (Disable, StateValue 0, Launcher Remove Run With Priority In Context Menu (default).cmd, Registry Operation DeleteKey HKLM:\\SOFTWARE\\Classes\\exefile\\Shell\\Priority). Specified porque el borrado es de un subárbol (no se declara acción). Condición de hardware/versión: ninguna declarada por el origen.",
+         "actions": []
+      },
+      {
+         "id": "performance.search-power-modes.respect",
+         "name": "Indexación de búsqueda según el modo de energía",
+         "description": "Hace que la indexación de búsqueda respete el modo de energía. En equipos con batería consume menos cuando está en ahorro de energía.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/respect-power-modes-search.psd1:5. ledger_refs: atlas:manifest:performance/respect-power-modes-search. Línea 172 inventario sección 5. Valores tomados: RespectPowerModes=1 (HKLM\\Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex).",
+         "technicalNote": "Línea 172 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/respect-power-modes-search.psd1:5. Escribe HKLM\\Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex RespectPowerModes=1 DWord. Valor tomado del bloque Registry del pin: RespectPowerModes=1. Condición de hardware/versión: útil en portátiles con batería.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "RespectPowerModes en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex",
+               "valueName": "RespectPowerModes",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set"
+            }
+         ]
+      },
+      {
+         "id": "performance.svchost-split.disable",
+         "name": "Agrupar servicios en menos procesos de servicio",
+         "description": "Agrupa servicios en menos procesos para que haya menos programas del sistema en ejecución. Si un servicio falla, puede arrastrar a los que comparten su proceso.",
+         "sectionId": 5,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/system/disable-service-host-split.psd1:2 y disable-service-host-split.ps1. ledger_refs: atlas:manifest:performance/system/disable-service-host-split. Línea 161 inventario sección 5. Valores tomados: SvcHostSplitDisable=1 en servicios con svchost.exe excepto Xbl/Xbox (disable-service-host-split).",
+         "technicalNote": "Línea 161 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/system/disable-service-host-split.psd1:2 y .ps1. Marca SvcHostSplitDisable=1 DWord en cada servicio de HKLM:\\SYSTEM\\CurrentControlSet\\Services cuyo ImagePath contiene svchost.exe, excepto nombres con Xbl o Xbox; recorrido dinámico de servicios; el origen dice que baja de unos 70 a unos 20 procesos y que un servicio que falla puede arrastrar a los de su proceso. Registrá la contradicción entre orígenes: el origen de WinUtil recomienda este ajuste para equipos con 12 GB de RAM o menos; el de Atlas lo describe para equipos con mucha memoria; EVO no resuelve eso. Relacionada pero distinta de services.winutil.svchostsplit (otro mecanismo: umbral en KB). Condición de hardware/versión: depende de servicios presentes; necesita reinicio. NO VERIFICADO: lista exacta de servicios que el recorrido encuentra en cada equipo; el origen no la fija.",
+         "actions": []
+      },
+      {
+         "id": "performance.timer-resolution.disable",
+         "name": "Volver a la resolución de temporizador por defecto",
+         "description": "Quita la tarea que fuerza el temporizador y deja el valor por defecto del sistema.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "performance.timer-resolution.enable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/TimerResolution.psd1:2 (Disable: borrar valor y eliminar tarea). ledger_refs: atlas:toggle:TimerResolution. Línea 166 inventario sección 5. Valores tomados: borrar GlobalTimerResolutionRequests y eliminar tarea (TimerResolution Disable).",
+         "technicalNote": "Línea 166 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/TimerResolution.psd1:2 (Disable, Registry Operation Delete GlobalTimerResolutionRequests, MachineAction Unregister-AtlasTimerResolutionTask). Condición de hardware/versión: ninguna declarada por el origen; supportedBuilds igual a la anterior [22631, 26100, 26200] y NO VERIFICADO si 19045 aplica.",
+         "actions": []
+      },
+      {
+         "id": "performance.timer-resolution.enable",
+         "name": "Forzar una resolución de temporizador alta",
+         "description": "Pide al sistema un temporizador más preciso para que los juegos y programas de ritmo funcionen con menos tirones. Gasta más batería y el efecto depende de cada equipo.",
+         "sectionId": 5,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "performance.timer-resolution.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/TimerResolution.psd1:2 y Other/Force Timer Resolution.xml (UTF-16). ledger_refs: atlas:toggle:TimerResolution. Línea 166 inventario sección 5. Valores tomados: GlobalTimerResolutionRequests=1 y tarea Force Timer Resolution (TimerResolution Enable).",
+         "technicalNote": "Línea 166 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/TimerResolution.psd1:2 (Enable, Reboot Recommend, Registry HKLM SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel GlobalTimerResolutionRequests=1 DWord, MachineAction Register-AtlasTimerResolutionTask) y TimerResolution.ps1 y Other/Force Timer Resolution.xml (UTF-16, Task 'Force Timer Resolution' en raíz, disparador LogonTrigger, usuario S-1-5-18, RunLevel HighestAvailable, sin límite PT0S, Priority 7, que ejecuta SetTimerResolution.exe --resolution 5060 --no-console (0,506 ms)). Esa herramienta es del origen y no está en EVO; EVO necesitaría una herramienta propia o de fuente oficial, NO VERIFICADO su licencia; el origen avisa que sube el consumo y que el beneficio de latencia depende de la carga; pide reinicio. Condición de hardware/versión: supportedBuilds [22631, 26100, 26200] y NO VERIFICADO si 19045 respeta GlobalTimerResolutionRequests.",
+         "actions": []
+      },
+      {
+         "id": "performance.visual-effects.best-performance",
+         "name": "Efectos visuales: máximo rendimiento",
+         "description": "Aplica el ajuste de efectos visuales para máximo rendimiento. Reduce animaciones del menú, la barra de tareas y las miniaturas y desactiva detalles como la vista previa al pasar el ratón; el cambio se nota por completo al volver a iniciar sesión.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [
+            "ui.visual-effects.minimal"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:795 (WPFTweaksDisplay). ledger_refs: winutil:tweak:WPFTweaksDisplay. Línea 153 inventario sección 5. Valores tomados del bloque registry e InvokeScript del pin: 10 claves + UserPreferencesMask binary kBIDgBAAAAA=.",
+         "technicalNote": "Línea 153 inventario sección 5. Origen: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:795 (WPFTweaksDisplay). Escribe los valores: HKCU\\Control Panel\\Desktop DragFullWindows=0 String; HKCU\\Control Panel\\Desktop MenuShowDelay=200 String; HKCU\\Control Panel\\Desktop\\WindowMetrics MinAnimate=0 String; HKCU\\Control Panel\\Keyboard KeyboardDelay=0 String; HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced ListviewAlphaSelect=0 DWord; HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced ListviewShadow=0 DWord; HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced TaskbarAnimations=0 DWord; HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects VisualFXSetting=3 DWord; HKCU\\SOFTWARE\\Microsoft\\Windows\\DWM EnableAeroPeek=0 DWord; HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced TaskbarMn=0 DWord; HKCU\\Control Panel\\Desktop UserPreferencesMask=144,18,3,128,16,0,0,0 Binary (base64 kBIDgBAAAAA=). Incluye UserPreferencesMask binario base64 kBIDgBAAAAA= (bytes 144,18,3,128,16,0,0,0) tomado de InvokeScript. Valores tomados del bloque registry e InvokeScript del pin. Condición de hardware/versión: ninguna declarada por el origen. Nota: se aplica del todo al volver a iniciar sesión.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "DragFullWindows en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "Control Panel\\Desktop",
+               "valueName": "DragFullWindows",
+               "value": "0",
+               "valueType": "String",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "MenuShowDelay en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "Control Panel\\Desktop",
+               "valueName": "MenuShowDelay",
+               "value": "200",
+               "valueType": "String",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 3,
+               "description": "MinAnimate en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "Control Panel\\Desktop\\WindowMetrics",
+               "valueName": "MinAnimate",
+               "value": "0",
+               "valueType": "String",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 4,
+               "description": "KeyboardDelay en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "Control Panel\\Keyboard",
+               "valueName": "KeyboardDelay",
+               "value": "0",
+               "valueType": "String",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 5,
+               "description": "ListviewAlphaSelect en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "ListviewAlphaSelect",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 6,
+               "description": "ListviewShadow en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "ListviewShadow",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 7,
+               "description": "TaskbarAnimations en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "TaskbarAnimations",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 8,
+               "description": "VisualFXSetting en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+               "valueName": "VisualFXSetting",
+               "value": "3",
+               "valueType": "DWord",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 9,
+               "description": "EnableAeroPeek en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\DWM",
+               "valueName": "EnableAeroPeek",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 10,
+               "description": "TaskbarMn en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "TaskbarMn",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set"
+            },
+            {
+               "type": "registry",
+               "order": 11,
+               "description": "UserPreferencesMask en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "Control Panel\\Desktop",
+               "valueName": "UserPreferencesMask",
+               "value": "kBIDgBAAAAA=",
+               "valueType": "Binary",
+               "operation": "Set"
+            }
+         ]
+      },
+      {
+         "id": "power.fast-startup.disable",
+         "name": "Desactivar el inicio rápido",
+         "description": "Desactiva el inicio rápido. El equipo tarda un poco más en arrancar, pero evita los problemas que este modo puede causar al reiniciar.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/scripts/set-power-settings.psd1:6. ledger_refs: atlas:manifest:scripts/set-power-settings. Línea 171 inventario sección 5. Valores tomados: HiberbootEnabled=0 (HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power).",
+         "technicalNote": "Línea 171 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/scripts/set-power-settings.psd1:6. Escribe HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power HiberbootEnabled=0 DWord. Valor tomado del bloque Registry del pin: HiberbootEnabled=0. Condición de hardware/versión: ninguna declarada por el origen. Nota: la parte del script de ese manifiesto depende de opciones de instalación (disable-power-saving, disable-hibernation) y está en power.saving.* y power.hibernation.* (se agregan en P20-2).",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "HiberbootEnabled en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power",
+               "valueName": "HiberbootEnabled",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set"
+            }
+         ]
+      },
+      {
+         "id": "power.hibernation.disable",
+         "name": "Desactivar la hibernación",
+         "description": "Desactiva la hibernación del equipo. El archivo de hibernación desaparece y ya no se puede hibernar hasta volver a activarla.",
+         "sectionId": 5,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "power.hibernation.enable",
+            "system.hibernation.hide"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:32 (WPFTweaksHiber) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Hibernation.psd1:2 (estado Disable). ledger_refs: winutil:tweak:WPFTweaksHiber. Línea 149 inventario sección 5. Valores tomados: HibernateEnabled=0 y ShowHibernateOption=0; powercfg /hibernate off (WPFTweaksHiber + Hibernation Disable).",
+         "technicalNote": "Línea 149 inventario sección 5. Origen: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:32 (WPFTweaksHiber) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Hibernation.psd1:2 (estado Disable) y Hibernation.ps1. Escribe los valores: HKLM\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power HibernateEnabled=0 DWord y HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\FlyoutMenuSettings ShowHibernateOption=0 DWord; comando powercfg.exe /hibernate off (WinUtil InvokeScript) y MachineAction Set-AtlasHibernationPowerState que ejecuta powercfg /h off (Atlas Hibernation.ps1). El origen avisa que apagar la hibernación también deja el disco accesible fuera de Windows (Atlas Manager Your choices). Condición de hardware/versión: portátiles necesitan hibernar; el origen recomienda mantenerla en portátiles. NO VERIFICADO: estado exacto de hiberfil.sys tras el cambio sin reinicio.",
+         "actions": []
+      },
+      {
+         "id": "power.hibernation.enable",
+         "name": "Activar la hibernación",
+         "description": "Vuelve a activar la hibernación. El equipo puede guardar lo que hay en memoria y apagarse del todo para retomar después.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "power.hibernation.disable",
+            "system.hibernation.hide"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:32 (WPFTweaksHiber Undo) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Hibernation.psd1:2 (estado Enable). ledger_refs: winutil:tweak:WPFTweaksHiber. Línea 149 inventario sección 5. Valores tomados: ShowHibernateOption=1 y powercfg /hibernate on (WPFTweaksHiber + Hibernation Enable).",
+         "technicalNote": "Línea 149 inventario sección 5. Origen: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:32 (WPFTweaksHiber UndoScript powercfg.exe /hibernate on) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Hibernation.psd1:2 (estado Enable, ShowHibernateOption=1, MachineAction Set-AtlasHibernationPowerState powercfg /h on). Condición de hardware/versión: ninguna declarada por el origen.",
+         "actions": []
+      },
+      {
+         "id": "power.panel.power-options",
+         "name": "Abrir las opciones de energía",
+         "description": "Abre las opciones de energía de Windows. No cambia nada por sí misma; solo lleva a la pantalla donde se eligen los planes de energía.",
+         "sectionId": 5,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:226 (WPFPanelPower). ledger_refs: winutil:feature:WPFPanelPower. Línea 154 inventario sección 5. Valores tomados: powercfg.cpl en WPFPanelPower.",
+         "technicalNote": "Línea 154 inventario sección 5. Origen: winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:226 (WPFPanelPower). Abre powercfg.cpl. No modifica el sistema; queda especificada a la espera de la acción de apertura de paneles. Valores del pin: Content='Power Panel', category='Legacy Windows Panels', panel='2', Type='Button', ButtonWidth='300', InvokeScript=['powercfg.cpl'], link winutil.christitus.com/code-reference/features/legacy-windows-panels/power. Condición de hardware/versión: ninguna declarada por el origen.",
+         "actions": []
+      },
+      {
+         "id": "power.plan-file-association.add",
+         "name": "Permitir importar planes de energía abriendo el archivo .pow",
+         "description": "Permite importar un plan de energía haciendo doble clic en un archivo .pow. Pide permiso de administrador para cargarlo.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/explorer/import-power-plan.psd1:2. ledger_refs: atlas:manifest:qol/explorer/import-power-plan. Línea 171 inventario sección 5. Valores tomados: HKCR .pow y powerscheme con verbo open y escudo (import-power-plan).",
+         "technicalNote": "Línea 171 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/explorer/import-power-plan.psd1:2. Escribe claves HKCR\\.pow (predeterminado=powerscheme String, FriendlyTypeName=Power Scheme String) y HKCR\\powerscheme\\DefaultIcon (predeterminado=%windir%\\System32\\powercpl.dll,1 String), HKCR\\powerscheme\\Shell\\open HasLUAShield String (vacío, muestra escudo UAC) y HKCR\\powerscheme\\Shell\\open\\command (predeterminado ExpandString \"%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe\" -NoLogo -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"%SystemRoot%\\AtlasModules\\Scripts\\Entry\\Import-PowerPlanFile.ps1\" -PowerPlanPath \"%1\"). El comando ejecuta un script del origen (Entry\\Import-PowerPlanFile.ps1) que valida un único .pow absoluto y eleva solo powercfg; ese script no está en EVO. Condición de hardware/versión: ninguna declarada por el origen.",
+         "actions": []
+      },
+      {
+         "id": "power.saving.disable",
+         "name": "Aplicar el plan de energía de alto rendimiento en corriente alterna",
+         "description": "Aplica un plan de energía que prioriza el rendimiento cuando el equipo está enchufado. Gasta más batería y genera más calor; al deshacerlo vuelve al plan anterior.",
+         "sectionId": 5,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "power.saving.enable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/PowerSaving.psd1:2 y Modules/Atlas.Hardware/Domain/Power.ps1:346 y docs/power-saving-policy.md. ledger_refs: atlas:toggle:PowerSaving. Línea 158 inventario sección 5. Valores tomados: GUID 11111111-1111-1111-1111-111111111111 y 4 valores AC (PowerSaving Disable).",
+         "technicalNote": "Línea 158 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/PowerSaving.psd1:2 (estado Disable, StateValue 0, MachineAction Invoke-AtlasPowerSavingToggle -> Set-AtlasPowerSavingState Mode Atlas) y Power.ps1:346 function Set-AtlasPowerSavingState y docs/power-saving-policy.md. Copia del plan Equilibrado con GUID 11111111-1111-1111-1111-111111111111 y 4 valores en corriente alterna: NVMe NOPPME (subgrupo 0012ee47-9041-4b5d-9b77-535fba8b1442, ajuste fc7372b6-ab2d-43ee-8797-15e9841f2cca)=0; Allow Throttle States (54533251-82be-4824-96c1-47b60b740d00, 3b04d4fd-1cc7-4f23-ab1c-d1337819c4bb)=0; apagar pantalla (7516b95f-f776-4464-8c53-06167f40cc99, 3c0bc021-c8a8-4e07-a973-6b14cbcb2b7e)=0; intervalo de chequeo de rendimiento (54533251-82be-4824-96c1-47b60b740d00, 4d2b0152-7d5c-498b-88e2-34345392a2c5)=200; valores de batería sin tocar; aplica de nuevo las elecciones registradas de CPU Idle y Sleep. El origen dice que su comportamiento depende del hardware y que puede subir consumo y calor. Condición de hardware/versión: depende del hardware, firmware y controladores; solo corriente alterna; batería queda como Equilibrado.",
+         "actions": []
+      },
+      {
+         "id": "power.saving.enable",
+         "name": "Restaurar el plan de energía anterior",
+         "description": "Vuelve al plan de energía que había antes. Si no había uno guardado, deja el Equilibrado y borra el plan copiado.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "power.saving.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/PowerSaving.psd1:2 (estado Enable). ledger_refs: atlas:toggle:PowerSaving. Línea 158 inventario sección 5. Valores tomados: restaura plan anterior o Equilibrado 381b4222-... y elimina plan copiado (PowerSaving Enable).",
+         "technicalNote": "Línea 158 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/PowerSaving.psd1:2 (estado Enable, StateValue 1, Launcher Default Power-saving) y Power.ps1: restaura el plan anterior o Equilibrado (381b4222-f694-41f0-9685-ff5bb260df2e) si no había uno guardado y elimina el plan copiado; nunca usa /restoredefaultschemes; verifica que el plan activo sea el esperado. Condición de hardware/versión: ninguna declarada por el origen.",
+         "actions": []
+      },
+      {
+         "id": "power.sleep-study.disable",
+         "name": "Desactivar los registros de diagnóstico de suspensión",
+         "description": "Apaga los registros que analizan cómo duerme el equipo y la tarea que los recoge. Deja de acumular datos de diagnóstico de reposo.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "power.sleep-study.enable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-sleep-study.psd1:2 y package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1:2 (Disable). ledger_refs: atlas:manifest:performance/disable-sleep-study, atlas:toggle:SleepStudy. Línea 165 inventario sección 5. Valores tomados: tarea AnalyzeSystem deshabilitada y wevtutil /e:false en 3 canales (disable-sleep-study Disable).",
+         "technicalNote": "Línea 165 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-sleep-study.psd1:2 (ScheduledTasks Disable \\Microsoft\\Windows\\Power Efficiency Diagnostics\\AnalyzeSystem puede no existir, wevtutil set-log /e:false para Microsoft-Windows-SleepStudy/Diagnostic, Microsoft-Windows-Kernel-Processor-Power/Diagnostic, Microsoft-Windows-UserModePowerService/Diagnostic omite canales ausentes) y Toggles/General/SleepStudy.psd1:2 (Disable, ScheduledTasks Disable, MachineAction Set-AtlasSleepStudyEventLogState con wevtutil sl y /e:false). Condición de hardware/versión: ninguna declarada por el origen; la tarea puede no existir según el equipo.",
+         "actions": []
+      },
+      {
+         "id": "power.sleep-study.enable",
+         "name": "Activar los registros de diagnóstico de suspensión",
+         "description": "Vuelve a activar los registros que analizan la suspensión y la tarea que los recoge.",
+         "sectionId": 5,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "power.sleep-study.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1:2 (Enable: /e:true y tarea habilitada). ledger_refs: atlas:manifest:performance/disable-sleep-study, atlas:toggle:SleepStudy. Línea 165 inventario sección 5. Valores tomados: wevtutil /e:true y tarea habilitada (SleepStudy Enable).",
+         "technicalNote": "Línea 165 inventario sección 5. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1:2 (Enable, StateValue 1, Launcher Enable Sleep Study, ScheduledTasks Enable, MachineAction Set-AtlasSleepStudyEventLogState /e:true). Condición de hardware/versión: ninguna declarada por el origen.",
+         "actions": []
+      }
+   ]
+}

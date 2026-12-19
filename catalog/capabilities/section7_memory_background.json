@@ -1,0 +1,462 @@
+{
+   "metadata": {
+      "version": "1.0.0",
+      "schemaVersion": 1,
+      "provenance": "Etapa 21, sección 7 (MEMORIA Y APLICACIONES EN SEGUNDO PLANO). Fuentes: winutil@70c23c80641d7370532af2f619b2842658600842, atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f. Los literales y referencias se leen del pin; ninguno se escribe a mano.",
+      "generatedBy": "etapa 21 (sección 7)"
+   },
+   "capabilities": [
+      {
+         "id": "background.search-indexing.disable",
+         "name": "Desactivar la indexación de búsqueda",
+         "description": "Detiene el servicio de búsqueda y oculta su página de configuración. Las búsquedas dejan de usar el índice.",
+         "sectionId": 7,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "TrustedInstaller",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "background.search-indexing.minimal",
+            "background.search-indexing.full"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:10 (estado Disable) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Indexing.ps1:8 (Disable-AtlasSearchIndexing) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Search/Domain/MachineState.ps1:4 (Set-AtlasIndexingMachineState Disable). ledger_refs: atlas:toggle:Indexing. Línea 223 inventario sección 7. Valores tomados: Set-AtlasIndexingMachineState Disable (Stop: oculta página y detiene WSearch).",
+         "technicalNote": "Línea 223 inventario sección 7. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:10 (estado Disable, StateValue 0, Elevation TrustedInstaller, MachineAction Disable-AtlasSearchIndexing) y Toggles/General/Indexing.ps1:8 (Disable-AtlasSearchIndexing: Import-AtlasModule Atlas.Search; Set-AtlasIndexingMachineState -State Disable) y Scripts/Modules/Atlas.Search/Domain/MachineState.ps1:4 (Set-AtlasIndexingMachineState Disable: Set-AtlasIndexConfiguration -Operation Stop que ejecuta Set-AtlasIndexSettingsVisibility -Hidden true (oculta página cortana-windowssearch vía Atlas.Shell) y Set-AtlasSearchServiceState -State Stopped que pone WSearch en disabled y lo detiene). No es idéntico a system.search-indexing.disable de WinUtil que solo pone WSearch en Disabled y lo detiene sin ocultar página; por eso se crea capacidad propia y se declara conflicto simétrico. Condición de hardware/versión: ninguna declarada por el origen.",
+         "actions": []
+      },
+      {
+         "id": "background.search-indexing.full",
+         "name": "Indexación de búsqueda completa",
+         "description": "Indexa la carpeta de usuarios excluyendo datos de aplicaciones y copias de seguridad del navegador, según el modo de energía elegido.",
+         "sectionId": 7,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "TrustedInstaller",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "background.search-indexing.disable",
+            "background.search-indexing.minimal",
+            "system.search-indexing.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:24 (estado Enable) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Indexing.ps1:34 (Select-AtlasFullIndexingState) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Search/Domain/MachineState.ps1:4 (Full). ledger_refs: atlas:toggle:Indexing. Línea 223 inventario sección 7. Valores tomados: Set-AtlasIndexingMachineState Full con RespectPowerModes variable (Enable + internos).",
+         "technicalNote": "Línea 223 inventario sección 7. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:24 (estado Enable, StateValue 2, Elevation TrustedInstaller, MachineAction Enable-AtlasSearchIndexing y estados internos EnableRespectPowerModes/EnableIgnorePowerModes con MachineAction Set-AtlasSelectedFullIndexing) y Indexing.ps1:34 (Select-AtlasFullIndexingState pregunta si pausar en batería/gaming y devuelve EnableRespectPowerModes o EnableIgnorePowerModes) y Indexing.ps1:44 (Set-AtlasSelectedFullIndexing: switch RespectPowerModes 1/0 y Set-AtlasIndexingMachineState -State Full -RespectPowerModes). MachineState Full hace: Stop, CleanPolicies, Include ProgramsPath, AtlasDesktopPath y UsersPath, excluye AppData y MicrosoftEdgeBackups por perfil si existen, RespectPowerModes según elección, Start. Condición de hardware/versión: ninguna declarada.",
+         "actions": []
+      },
+      {
+         "id": "background.search-indexing.minimal",
+         "name": "Indexación de búsqueda mínima",
+         "description": "Reinicia las directivas de indexación, indexa la carpeta de programas del menú Inicio común a todos los usuarios, excluye la carpeta Usuarios y activa el valor RespectPowerModes de la búsqueda de Windows.",
+         "sectionId": 7,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "TrustedInstaller",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "background.search-indexing.disable",
+            "background.search-indexing.full",
+            "system.search-indexing.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:17 (estado Minimal) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Search/Domain/MachineState.ps1:4 (Minimal). ledger_refs: atlas:toggle:Indexing. Línea 223 inventario sección 7. Valores tomados: Set-AtlasIndexingMachineState Minimal (CleanPolicies, Include Programs/AtlasDesktop, Exclude Users, RespectPowerModes 1).",
+         "technicalNote": "Línea 223 inventario sección 7. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/Indexing.psd1:17 (estado Minimal, StateValue 1, Elevation TrustedInstaller, MachineAction Set-AtlasMinimalSearchIndexing) y MachineState.ps1:4 (Minimal: Stop, CleanPolicies, Include ProgramsPath y AtlasDesktopPath, Exclude UsersPath, RespectPowerModes=1, Start). Efectos del pin (MachineState.ps1:65-94, estado Minimal): detiene la indexación, ejecuta CleanPolicies, incluye %ProgramData%\\Microsoft\\Windows\\Start Menu\\Programs y <Windows>\\AtlasDesktop (carpeta de accesos del propio pin; EVO CLEAN no la crea, su equivalente queda NO VERIFICADO), excluye <raíz>\\Users, inicia la indexación y escribe RespectPowerModes=1 DWord en HKLM\\Software\\Microsoft\\Windows Search\\Gather\\Windows\\SystemIndex (mismo valor que respect-power-modes-search.psd1:5). Qué hace Windows con ese valor NO VERIFICADO. Condición de hardware/versión: ninguna declarada.",
+         "actions": []
+      },
+      {
+         "id": "background.store-archiving.disable",
+         "name": "Desactivar el archivado automático de apps de la Tienda",
+         "description": "Evita que Windows archive de forma automática las apps de la Tienda que casi no se usan.",
+         "sectionId": 7,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "background.store-archiving.enable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/AppStoreArchiving.psd1:12 (estado Disable). ledger_refs: atlas:toggle:AppStoreArchiving. Línea 221 inventario sección 7. Valores tomados: AllowAutomaticAppArchiving=0 (AppStoreArchiving Disable).",
+         "technicalNote": "Línea 221 inventario sección 7. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/AppStoreArchiving.psd1:12 (estado Disable, StateValue 0). Escribe HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Appx AllowAutomaticAppArchiving=0 DWord. Valor tomado del bloque Registry del pin: AllowAutomaticAppArchiving=0. Condición de hardware/versión: ninguna declarada por el origen.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "AllowAutomaticAppArchiving en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Appx",
+               "valueName": "AllowAutomaticAppArchiving",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set"
+            }
+         ]
+      },
+      {
+         "id": "background.store-archiving.enable",
+         "name": "Activar el archivado automático de apps de la Tienda",
+         "description": "Permite que Windows archive de forma automática las apps de la Tienda que casi no se usan, para liberar espacio.",
+         "sectionId": 7,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [
+            "background.store-archiving.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/AppStoreArchiving.psd1:21 (estado Enable). ledger_refs: atlas:toggle:AppStoreArchiving. Línea 221 inventario sección 7. Valores tomados: AllowAutomaticAppArchiving=1 (AppStoreArchiving Enable).",
+         "technicalNote": "Línea 221 inventario sección 7. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/General/AppStoreArchiving.psd1:21 (estado Enable, StateValue 1). Escribe HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\Appx AllowAutomaticAppArchiving=1 DWord. Valor tomado del bloque Registry del pin: AllowAutomaticAppArchiving=1. Condición de hardware/versión: ninguna declarada por el origen.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "AllowAutomaticAppArchiving en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Appx",
+               "valueName": "AllowAutomaticAppArchiving",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set"
+            }
+         ]
+      },
+      {
+         "id": "debloat.widgets.remove",
+         "name": "Quitar los widgets",
+         "description": "Desinstala el panel de widgets de la barra de tareas y sus componentes para todos los usuarios, y reinicia el Explorador de archivos.",
+         "sectionId": 7,
+         "risk": "High",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "Irreversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:61 (WPFTweaksWidget). ledger_refs: winutil:tweak:WPFTweaksWidget. Línea 211 inventario sección 7. Valores tomados: detención de procesos Widget y eliminación de 2 paquetes Appx (WPFTweaksWidget).",
+         "technicalNote": "Línea 211 inventario sección 7. Origen: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:61 (WPFTweaksWidget). Efectos del script del pin (tweaks.json WPFTweaksWidget InvokeScript): 1) Get-Process *Widget* | Stop-Process detiene procesos cuyo nombre contiene Widget; 2) Get-AppxPackage Microsoft.WidgetsPlatformRuntime -AllUsers | Remove-AppxPackage -AllUsers quita el paquete de widgets; 3) Get-AppxPackage MicrosoftWindows.Client.WebExperience -AllUsers | Remove-AppxPackage -AllUsers quita la experiencia web; 4) Invoke-WinUtilExplorerUpdate -action \"restart\" reinicia el Explorador. El pin no declara condición de versión; presencia de los paquetes en 19045 NO VERIFICADO. Clasificación copiada de debloat.copilot.remove (Specified High SummaryAndRestorePoint None Irreversible Admin Neutral) por ser eliminación de Paquetes Appx para todos los usuarios.",
+         "actions": []
+      },
+      {
+         "id": "memory.background-apps.manage",
+         "name": "Administrar aplicaciones en segundo plano",
+         "description": "Permite pausar o cerrar de forma temporal aplicaciones que corren en segundo plano y reanudarlas después. No desinstala nada.",
+         "sectionId": 7,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 234 inventario sección 7.",
+         "technicalNote": "Línea 234 inventario sección 7: Gestión de aplicaciones en segundo plano.. Requisito propio de EVO sin origen en los pines. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta. cerrar un proceso no recupera su estado interno; por eso es Medium con resumen previo.",
+         "actions": []
+      },
+      {
+         "id": "memory.processes.detect-resident",
+         "name": "Detectar aplicaciones residentes",
+         "description": "Encuentra programas que quedan cargados en segundo plano aunque no se estén usando, como los de la bandeja, los servicios propios o el inicio automático. Solo informa.",
+         "sectionId": 7,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 232 inventario sección 7.",
+         "technicalNote": "Línea 232 inventario sección 7: Detección de aplicaciones residentes.. Requisito propio de EVO sin origen en los pines. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta.",
+         "actions": []
+      },
+      {
+         "id": "memory.processes.detect-unneeded",
+         "name": "Detectar procesos innecesarios",
+         "description": "Señala procesos que parecen no hacer falta en este momento, con el motivo de cada uno. No cierra ninguno por sí sola: la decisión es del usuario.",
+         "sectionId": 7,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 231 inventario sección 7.",
+         "technicalNote": "Línea 231 inventario sección 7: Detección de procesos innecesarios.. Requisito propio de EVO sin origen en los pines. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta. la lista de procesos protegidos del sistema nunca se propone para cerrar (criterio de diseño, ADR-0012).",
+         "actions": []
+      },
+      {
+         "id": "memory.ram.gaming-prepare",
+         "name": "Preparar la memoria para jugar",
+         "description": "Libera memoria y pausa de forma temporal aplicaciones secundarias antes de jugar. Todo se puede deshacer al terminar.",
+         "sectionId": 7,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [
+            "memory.ram.release",
+            "memory.background-apps.manage"
+         ],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 236 inventario sección 7.",
+         "technicalNote": "Línea 236 inventario sección 7: Preparación de RAM para gaming.. Requisito propio de EVO sin origen en los pines. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta. compone 235 y 234; se deshace con 237.",
+         "actions": []
+      },
+      {
+         "id": "memory.ram.ranking",
+         "name": "Ranking de aplicaciones por memoria",
+         "description": "Ordena las aplicaciones abiertas según la memoria que usan, de mayor a menor, para ver cuáles pesan más. Solo muestra información.",
+         "sectionId": 7,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 230 inventario sección 7.",
+         "technicalNote": "Línea 230 inventario sección 7: Ranking de aplicaciones por memoria.. Requisito propio de EVO sin origen en los pines. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta.",
+         "actions": []
+      },
+      {
+         "id": "memory.ram.release",
+         "name": "Liberar memoria",
+         "description": "Libera memoria que los programas no están usando de forma activa, con mecanismos que ofrece Windows. No cierra programas; después, algunos pueden tardar un poco más en responder.",
+         "sectionId": 7,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 235 inventario sección 7.",
+         "technicalNote": "Línea 235 inventario sección 7: Liberación de memoria mediante mecanismos apropiados.. Requisito propio de EVO sin origen en los pines. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta.",
+         "actions": []
+      },
+      {
+         "id": "memory.ram.scan",
+         "name": "Escanear el consumo de memoria",
+         "description": "Mide cuánta memoria usa el equipo y cuánta usa cada proceso. Solo lee datos: no cierra ni cambia nada.",
+         "sectionId": 7,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 229 inventario sección 7.",
+         "technicalNote": "Línea 229 inventario sección 7: Escaneo de consumo de RAM.. Requisito propio de EVO sin origen en los pines. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta.",
+         "actions": []
+      },
+      {
+         "id": "memory.session.restore",
+         "name": "Restaurar procesos y ajustes temporales",
+         "description": "Devuelve el equipo al estado anterior: reanuda lo que se pausó o cerró de forma temporal y recupera los ajustes que se cambiaron.",
+         "sectionId": 7,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 237 inventario sección 7.",
+         "technicalNote": "Línea 237 inventario sección 7: Restauración de procesos y configuraciones temporales.. Requisito propio de EVO sin origen en los pines. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta.",
+         "actions": []
+      },
+      {
+         "id": "memory.startup-apps.manage",
+         "name": "Administrar aplicaciones de inicio",
+         "description": "Permite activar o desactivar los programas que arrancan con Windows y volver atrás. No desinstala nada.",
+         "sectionId": 7,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 233 inventario sección 7.",
+         "technicalNote": "Línea 233 inventario sección 7: Gestión de aplicaciones de inicio.. Requisito propio de EVO sin origen en los pines. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta.",
+         "actions": []
+      }
+   ]
+}

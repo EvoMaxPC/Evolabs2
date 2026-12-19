@@ -1,0 +1,589 @@
+seccion	linea	fuente_declarada	texto	status	mapped_ids	confidence	rationale
+1	4	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+1	5	winutil	Disk Cleanup — limpieza de disco.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	6	winutil	Temporary Files — eliminación de archivos temporales.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	7	winutil	Microsoft OneDrive — eliminación.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	8	winutil	Microsoft Edge — eliminación.	Mapped	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:0	media	regla R3 del paso 4e: coincide con el ledger
+1	9	winutil	Widgets — eliminación.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	10	winutil	Windows AI — desactivación y eliminación.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	11	winutil	Consumer Features — desactivación.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	12	winutil	Reserved Storage — desactivación.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	13	winutil	Storage Sense — configuración.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	14	winutil	AppX Removal — eliminación de aplicaciones provisionadas.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	15	winutil	AppX Removal — desinstalación de aplicaciones para usuarios.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	16	winutil	Limpieza de restos de OneDrive.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	17	winutil	Limpieza y gestión de paquetes redundantes.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	18	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+1	19	atlas	Remove Edge.	Mapped	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:0	media	regla R3 del paso 4e: coincide con el ledger
+1	20	atlas	Remove Edge Current User Data.	Mapped	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:0	media	regla R3 del paso 4e: coincide con el ledger
+1	21	atlas	Remove OneDrive Current User Data.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	22	atlas	Remove Copilot App.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	23	atlas	Remove Microsoft Store.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	24	atlas	Remove Atlas Legacy Elevation Artifacts.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	25	atlas	Disable Reserved Storage.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	26	atlas	Configure Storage Sense.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	27	atlas	Disable Store App Archiving.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	28	atlas	Disable Content Delivery.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	29	atlas	Disable Scheduled Tasks seleccionadas.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	30	atlas	Hide Unused Security Pages.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	31	atlas	Remove Python Store Prompt.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+1	32	evo	Capacidad EVO a desarrollar: limpieza por categorías, detección de componentes, eliminación selectiva, limpieza residual y restauración cuando sea técnicamente posible.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio
+2	34	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+2	35	winutil	Activity History.	Mapped	winutil:tweak:WPFTweaksActivity	alta	regla R2 del paso 4e: coincide con el ledger
+2	36	winutil	Consumer Features.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	37	winutil	Windows Telemetry.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	38	winutil	Widgets.	Mapped	atlas:toggle:Widgets	alta	regla R1 del paso 4e: coincide con el ledger
+2	39	winutil	Windows AI.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	40	winutil	OneDrive.	Mapped	winutil:catalog-entry:onedrive	alta	regla R1 del paso 4e: coincide con el ledger
+2	41	winutil	Microsoft Edge.	Mapped	winutil:tweak:WPFTweaksEdgeDebloat|winutil:tweak:WPFTweaksRemoveEdge	media	regla R2 del paso 4e: coincide con el ledger
+2	42	winutil	Location Tracking.	Mapped	winutil:tweak:WPFTweaksLocation	alta	regla R2 del paso 4e: coincide con el ledger
+2	43	winutil	Background Apps.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	44	winutil	File Explorer Home and Gallery.	Mapped	winutil:tweak:WPFTweaksRemoveHomeAndGallery	alta	regla R2 del paso 4e: coincide con el ledger
+2	45	winutil	Start Menu Recommendations.	Mapped	winutil:tweak:WPFToggleStartMenuRecommendations	alta	regla R1 del paso 4e: coincide con el ledger
+2	46	winutil	Store Recommended Search Results.	Mapped	winutil:tweak:WPFTweaksDisableStoreSearch	alta	regla R2 del paso 4e: coincide con el ledger
+2	47	winutil	Automatic Folder Discovery.	Mapped	winutil:tweak:WPFTweaksDisableExplorerAutoDiscovery	alta	regla R2 del paso 4e: coincide con el ledger
+2	48	winutil	WPBT.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	49	winutil	Prevent Device Companion Apps.	Mapped	winutil:tweak:WPFTweaksPreventDeviceMetadataFromNetwork	alta	regla R1 del paso 4e: coincide con el ledger
+2	50	winutil	Razer Software Auto-Install.	Mapped	winutil:tweak:WPFTweaksRazerBlock	alta	regla R2 del paso 4e: coincide con el ledger
+2	51	winutil	Logitech Download Assistant Auto-Install.	Mapped	winutil:tweak:WPFTweaksLogiBlock	alta	regla R2 del paso 4e: coincide con el ledger
+2	52	winutil	Adobe URL Block List.	Mapped	winutil:tweak:WPFTweaksBlockAdobeNet	alta	regla R2 del paso 4e: coincide con el ledger
+2	53	winutil	Brave Browser Debloat.	Mapped	winutil:tweak:WPFTweaksBraveDebloat	alta	regla R1 del paso 4e: coincide con el ledger
+2	54	winutil	Edge Debloat.	Mapped	winutil:tweak:WPFTweaksEdgeDebloat	alta	regla R2 del paso 4e: coincide con el ledger
+2	55	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+2	56	atlas	Disable Activity Feed.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	57	atlas	Disable App Launch Tracking.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	58	atlas	Disable Windows Consumer Content.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	59	atlas	Disable Windows Tips.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	60	atlas	Disable Windows Suggestions.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	61	atlas	Disable Advertising Information.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	62	atlas	Disable Tailored Experiences.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	63	atlas	Disable Copilot.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	64	atlas	Disable Recall.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	65	atlas	Disable Click To Do.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	66	atlas	Disable Widgets.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	67	atlas	Disable News and Interests.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	68	atlas	Disable Spotlight.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	69	atlas	Disable Windows Feedback.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	70	atlas	Disable Automatic App Archiving.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	71	atlas	Disable Background Apps.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	72	atlas	Disable Cloud Optimized Content.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	73	atlas	Disable App Recommendations.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+2	74	atlas	Configure Start Menu.	Mapped	atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Shell/Domain/Start.ps1::Set-AtlasStartLayout#0	media	regla R3 del paso 4e: coincide con el ledger
+2	75	atlas	Configure Windows Explorer.	Mapped	winutil:tweak-op:WPFToggleHideSettingsHome:registry:0	media	regla R3 del paso 4e: coincide con el ledger
+3	77	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+3	78	winutil	Telemetry — desactivación.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	79	winutil	Activity History — desactivación.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	80	winutil	Location Tracking — desactivación.	Mapped	winutil:tweak-op:WPFTweaksLocation:registry:0	media	regla R3 del paso 4e: coincide con el ledger
+3	81	winutil	Consumer Features — desactivación.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	82	winutil	Delivery Optimization — desactivación.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	83	winutil	Edge Telemetry.	Mapped	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:0	media	regla R3 del paso 4e: coincide con el ledger
+3	84	winutil	Brave Telemetry.	Mapped	winutil:tweak-op:WPFTweaksBraveDebloat:registry:0	media	regla R3 del paso 4e: coincide con el ledger
+3	85	winutil	Windows AI.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	86	winutil	Adobe URL Block List.	Mapped	winutil:tweak:WPFTweaksBlockAdobeNet	alta	regla R2 del paso 4e: coincide con el ledger
+3	87	winutil	O&O ShutUp10++ — integración.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	88	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+3	89	atlas	Disable Activation Telemetry.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	90	atlas	Disable CEIP.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	91	atlas	Disable Diagnostic Tracing.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	92	atlas	Disable .NET CLI Telemetry.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	93	atlas	Disable Input Telemetry.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	94	atlas	Disable MSRT Telemetry.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	95	atlas	Disable User Tracking.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	96	atlas	Disable Device Monitoring.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	97	atlas	Disable Performance Tracking.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	98	atlas	Disable Privacy Experience.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	99	atlas	Disable Activity Feed.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	100	atlas	Disable User Activity Upload.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	101	atlas	Disable Settings Agent.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	102	atlas	Disable Speech Auto Updates.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	103	atlas	Disable Online Speech Recognition.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	104	atlas	Disable Windows Error Reporting.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	105	atlas	Disable Diagnostic Data Collection.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	106	atlas	Disable NVIDIA Telemetry.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	107	atlas	Disable Office Telemetry.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	108	atlas	Disable Notepad AI.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	109	atlas	Disable Paint AI.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	110	atlas	Disable Advertising Information.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	111	atlas	Disable Sync Provider Notifications.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	112	atlas	Disable Setting Sync.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	113	atlas	Disable Clipboard Cloud Sync.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	114	atlas	Disable Message Cloud Sync.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	115	atlas	Disable Find My Device.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	116	atlas	Configure Application Permissions.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+3	117	atlas	Configure Privacy Defaults.	Mapped	winutil:tweak-op:WPFTweaksTelemetry:registry:1	media	regla R3 del paso 4e: coincide con el ledger
+3	118	atlas	Configure Windows Search Privacy.	Mapped	winutil:tweak-op:WPFToggleBingSearch:registry:0|winutil:tweak-op:WPFTweaksTelemetry:registry:1	media	regla R3 del paso 4e: coincide con el ledger
+4	120	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+4	121	winutil	Services — configuración de inicio Manual.	Mapped	winutil:tweak:WPFTweaksServices	alta	medido en el paso 7: WPFTweaksServices se expresa en el pin (config/tweaks.json:146) y las capacidades services.winutil.cscservice, diagtrack, mapsbroker, sharedaccess y storsvc declaran winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:WPFTweaksServices; la linea 121 describe esa configuracion de inicio de servicios de WinUtil.
+4	122	winutil	DiagTrack.	Mapped	winutil:tweak-op:WPFTweaksServices:service:1	alta	nombre de servicio presente en las operaciones del ledger
+4	123	winutil	MapsBroker.	Mapped	winutil:tweak-op:WPFTweaksServices:service:2	alta	nombre de servicio presente en las operaciones del ledger
+4	124	winutil	StorSvc.	Mapped	winutil:tweak-op:WPFTweaksServices:service:3	alta	nombre de servicio presente en las operaciones del ledger
+4	125	winutil	SharedAccess.	Mapped	winutil:tweak-op:WPFTweaksServices:service:4	alta	nombre de servicio presente en las operaciones del ledger
+4	126	winutil	CscService.	Mapped	winutil:tweak-op:WPFTweaksServices:service:0	alta	nombre de servicio presente en las operaciones del ledger
+4	127	winutil	Service Host Splitting.	Mapped	winutil:tweak:WPFTweaksSvcHostSplitting	alta	el pin implementa Service Host Splitting en WPFTweaksSvcHostSplitting (config/tweaks.json:180): escribe SvcHostSplitThresholdInKB en HKLM\\SYSTEM\\CurrentControlSet\\Control. El valor depende de la memoria fisica (no es literal fijo), por eso la capacidad queda en State=Specified.
+4	128	winutil	Configuración de servicios mediante Set-WinUtilService.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+4	129	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+4	130	atlas	Bluetooth.	Mapped	atlas:toggle:Bluetooth	alta	regla R1 del paso 4e: coincide con el ledger
+4	131	atlas	Lanman Workstation.	Mapped	atlas:toggle:LanmanWorkstation	alta	el pin implementa Lanman Workstation en Toggles/Services/LanmanWorkstation.psd1 (estado Disable): KSecPkg, LanmanServer, LanmanWorkstation, mrxsmb, mrxsmb20, rdbss y srv2 a StartupType Disabled/Manual. La MachineAction Set-AtlasSmbDirectFeature no se declara (R1), por eso State=Specified.
+4	132	atlas	Network Discovery.	Mapped	atlas:toggle:NetworkDiscovery	alta	el pin implementa Network Discovery en Toggles/Services/NetworkDiscovery.psd1 (estado Disable): fdPHost, FDResPub, lmhosts y SSDPSRV a StartupType Disabled. Estado Disable sin MachineAction, expresable completo.
+4	133	atlas	NVIDIA Display Container.	Mapped	atlas:toggle:NVidiaDisplayContainer	alta	el pin implementa NVIDIA Display Container en Toggles/Services/NVidiaDisplayContainer.psd1 (estado Disable): solo declara MachineAction Set-AtlasNVidiaDisplayContainerState, sin registro ni tipo de servicio expresables. No cabe en acciones del motor: State=Specified.
+4	134	atlas	Printing.	Mapped	atlas:toggle:Printing	alta	el pin implementa Printing en Toggles/Services/Printing.psd1 (estado Disable): solo declara MachineAction Set-AtlasPrintingMachineState y ContextAction, sin registro ni tipo de servicio expresables. No cabe en acciones del motor: State=Specified.
+4	135	atlas	SuperFetch / SysMain.	Mapped	atlas:toggle:SuperFetch	alta	el pin implementa SuperFetch/SysMain en Toggles/Services/SuperFetch.psd1 (estado Disable): solo declara MachineAction Set-AtlasSuperFetchMachineState, sin registro ni tipo de servicio expresables. No cabe en acciones del motor: State=Specified.
+4	136	atlas	Windows Update Services.	Mapped	updates.windows-update.mode	alta	medido en el paso 9C v6: la línea 136 del inventario es el encabezado 'Windows Update Services.' y se asigna a updates.windows-update.mode, que administra wuauserv, UsoSvc, BITS y WaaSMedicSvc con estados Default/Security/Disable. No es el reset de componentes updates.windows-update.reset ni el toggle independiente updates.no-auto-reboot.
+4	137	atlas	Servicios relacionados con Game Bar.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+4	138	atlas	Servicios de indexación.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+4	139	atlas	Servicios de localización.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+4	140	atlas	Servicios de compartición de archivos.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+4	141	atlas	Configuración de servicios predeterminados.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+4	142	atlas	Backup Services.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+4	143	atlas	Restore Atlas Service Defaults.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+4	144	atlas	Reset Services.	Absent-At-Pin		alta	medido en el paso 7: el pin tiene Defaults.ps1 en Atlas.Network/Domain (Invoke-AtlasWindowsNetworkDefault) pero es un script de restablecimiento de red, no un toggle de servicios con el efecto que anuncia la linea. El mapped_id que puso el paso 4e (regla R3 contra tests de Atlas) no es producto. (REQ-002)
+4	145	general	Atlas dispone de operaciones para respaldar y restablecer configuraciones de servicios, además de sus controles individuales.	Informative-Header		alta	nota metodologica (regla d del conteo)
+5	147	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+5	148	winutil	Service Host Splitting.	Mapped	services.winutil.svchostsplit	alta	sección 5 optimización de CPU y rendimiento: WPFTweaksSvcHostSplitting (config/tweaks.json:180) escribe SvcHostSplitThresholdInKB; capacidad services.winutil.svchostsplit (sección 4, reutilizada, Specified).
+5	149	winutil	Ultimate Performance Profile — activar.	Mapped	power.ultimate-performance.enable	alta	sección 5 optimización de CPU y rendimiento: WPFAddUltPerf agrega plan Ultimate Performance; capacidad power.ultimate-performance.enable (sección 8, reutilizada).
+5	150	winutil	Ultimate Performance Profile — desactivar.	Mapped	power.ultimate-performance.disable	alta	sección 5 optimización de CPU y rendimiento: WPFRemoveUltPerf quita plan Ultimate Performance; capacidad power.ultimate-performance.disable (sección 8, reutilizada).
+5	151	winutil	Game Mode.	Mapped	system.game-mode.enable	alta	sección 5 optimización de CPU y rendimiento: WPFToggleGameMode (config/tweaks.json) activa modo juego; capacidad system.game-mode.enable (sección 9, reutilizada).
+5	152	winutil	Multiplane Overlay (MPO).	Mapped	graphics.mpo.enable|graphics.mpo.disable-compat|graphics.mpo.disable-full	alta	sección 5 optimización de CPU y rendimiento: WPFMultiplaneOverlay en config/tweaks.json con 3 estados (Enabled, Disabled Compatibility, Fully Disabled); capacidades graphics.mpo.* (Implemented, sección 5).
+5	153	winutil	Visual Effects — Best Performance.	Mapped	performance.visual-effects.best-performance	alta	sección 5 optimización de CPU y rendimiento: WPFTweaksDisplay (config/tweaks.json) aplica 10 valores + UserPreferencesMask binario; capacidad performance.visual-effects.best-performance (Implemented, sección 5).
+5	154	winutil	Power Settings.	Mapped	power.panel.power-options|power.hibernation.disable|power.hibernation.enable	alta	sección 5 optimización de CPU y rendimiento: WPFPanelPower abre powercfg.cpl y WPFTweaksHiber/Hibernation.psd1 gestionan hibernación; capacidades power.panel.power-options, power.hibernation.* (Specified, sección 5).
+5	155	winutil	End Task With Right Click.	Mapped	ui.taskbar.end-task	alta	sección 5 optimización de CPU y rendimiento: WPFTweaksEndTaskOnTaskbar activa finalizar tarea con clic derecho; capacidad ui.taskbar.end-task (sección 10, reutilizada).
+5	156	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+5	157	atlas	CPU Idle — activar/desactivar.	Mapped	performance.cpu-idle.disable|performance.cpu-idle.enable|performance.cpu-idle.context-menu-add|performance.cpu-idle.context-menu-remove	alta	sección 5 optimización de CPU y rendimiento: CpuIdle.psd1/CpuIdle.ps1 con powercfg sub_processor 5d76a2ca-e8c0-402f-a133-2158492d58ad y CpuIdleContextMenu.psd1; capacidades performance.cpu-idle.* (Specified, sección 5, corrige falso positivo del paso 4e).
+5	158	atlas	Power Saving — configuración.	Mapped	power.saving.disable|power.saving.enable	alta	sección 5 optimización de CPU y rendimiento: PowerSaving.psd1/PowerSaving.ps1 con Set-AtlasPowerSavingState y docs/power-saving-policy.md; capacidades power.saving.* (Specified, sección 5, corrige falso positivo del paso 4e).
+5	159	atlas	MMCSS Configuration.	Mapped	performance.mmcss.responsiveness	alta	sección 5 optimización de CPU y rendimiento: config-mmcss.psd1 escribe SystemResponsiveness=10; capacidad performance.mmcss.responsiveness (Implemented, sección 5).
+5	160	atlas	Win32 Priority Separation.	Mapped	performance.priority-separation.foreground	alta	sección 5 optimización de CPU y rendimiento: win32-priority-separation.psd1 escribe Win32PrioritySeparation=38; capacidad performance.priority-separation.foreground (Implemented, sección 5).
+5	161	atlas	Service Host Split — configuración.	Mapped	performance.svchost-split.disable	alta	sección 5 optimización de CPU y rendimiento: disable-service-host-split.psd1/.ps1 marca SvcHostSplitDisable=1 en servicios svchost; capacidad performance.svchost-split.disable (Specified, sección 5).
+5	162	atlas	NTFS Optimization.	Mapped	performance.ntfs.optimize	alta	sección 5 optimización de CPU y rendimiento: optimize-ntfs.psd1 ejecuta fsutil disablelastaccess 1 y 8dot3name 1; capacidad performance.ntfs.optimize (Specified, sección 5).
+5	163	atlas	Automatic Maintenance Configuration.	Mapped	performance.maintenance.no-wake	alta	sección 5 optimización de CPU y rendimiento: config-automatic-maintenance.psd1 escribe WakeUp=0; capacidad performance.maintenance.no-wake (Implemented, sección 5).
+5	164	atlas	Disable Fault Tolerant Heap.	Mapped	security.fth.disable|security.fth.enable	alta	sección 5 optimización de CPU y rendimiento: Disable Fault Tolerant Heap en Atlas; capacidades security.fth.* (sección 13, reutilizadas).
+5	165	atlas	Disable Sleep Study.	Mapped	power.sleep-study.disable|power.sleep-study.enable	alta	sección 5 optimización de CPU y rendimiento: disable-sleep-study.psd1 y SleepStudy.psd1/.ps1 con wevtutil y tarea AnalyzeSystem; capacidades power.sleep-study.* (Specified, sección 5).
+5	166	atlas	Timer Resolution.	Mapped	performance.timer-resolution.enable|performance.timer-resolution.disable	alta	sección 5 optimización de CPU y rendimiento: TimerResolution.psd1/.ps1 con GlobalTimerResolutionRequests y tarea Force Timer Resolution; capacidades performance.timer-resolution.* (Specified, sección 5).
+5	167	atlas	Process Priority Launcher.	Mapped	performance.run-with-priority.add|performance.run-with-priority.remove	alta	sección 5 optimización de CPU y rendimiento: RunWithPriority.psd1/.ps1 con submenú exefile Shell Priority; capacidades performance.run-with-priority.* (Specified, sección 5).
+5	168	atlas	Disable Background Apps.	Mapped	performance.background-apps.disable|performance.background-apps.enable|performance.background-apps.disable-winutil	alta	sección 5 optimización de CPU y rendimiento: disable-background-apps.psd1 y BackgroundApps.psd1 con GlobalUserDisabled y BackgroundAppGlobalToggle; capacidades performance.background-apps.* (Implemented, sección 5).
+5	169	atlas	Disable Game Bar.	Mapped	performance.game-bar.disable	alta	sección 5 optimización de CPU y rendimiento: disable-game-bar.psd1 con 8 valores GameDVR; capacidad performance.game-bar.disable (Implemented, sección 5).
+5	170	atlas	Fullscreen Optimizations / Game Bar Configuration.	Mapped	performance.fso-game-bar.disable|performance.fso-game-bar.enable	alta	sección 5 optimización de CPU y rendimiento: FSOGameBar.psd1/.ps1 con 15 registros y Appx xboxgamingoverlay; capacidades performance.fso-game-bar.* (Specified, sección 5).
+5	171	atlas	Power Plan Configuration.	Mapped	power.fast-startup.disable|power.plan-file-association.add	alta	sección 5 optimización de CPU y rendimiento: set-power-settings.psd1 con HiberbootEnabled=0 e import-power-plan.psd1 con .pow; capacidades power.fast-startup.disable, power.plan-file-association.add (Implemented/Specified, sección 5, corrige falso positivo del paso 4e).
+5	172	atlas	Power Mode Search Configuration.	Mapped	performance.search-power-modes.respect	alta	sección 5 optimización de CPU y rendimiento: respect-power-modes-search.psd1 escribe RespectPowerModes=1; capacidad performance.search-power-modes.respect (Implemented, sección 5, corrige falso positivo del paso 4e).
+5	173	atlas	Disable Automatic Folder Discovery.	Mapped	performance.folder-discovery.disable	alta	sección 5 optimización de CPU y rendimiento: disable-auto-folder-discovery.psd1 con DeleteKey Bags y FolderType NotSpecified; capacidad performance.folder-discovery.disable (Implemented, sección 5, corrige falso positivo del paso 4e).
+5	174	general	Importante: algunas de estas modificaciones son dependientes del hardware y de la versión de Windows. No se deben aplicar indiscriminadamente.	Informative-Header		alta	nota metodologica (regla d del conteo)
+6	176	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+6	177	winutil	Game Mode.	Mapped	winutil:tweak:WPFToggleGameMode	alta	regla R1 del paso 4e: coincide con el ledger
+6	178	winutil	MPO.	Mapped	winutil:tweak:WPFMultiplaneOverlay	alta	línea 178 MPO del bloque WinUtil: winutil:tweak:WPFMultiplaneOverlay en config/tweaks.json con 3 estados (Enabled, Disabled Compatibility, Fully Disabled); capacidades graphics.mpo.disable-compat, graphics.mpo.disable-full, graphics.mpo.enable (Implemented, sección 5)
+6	179	winutil	Ultimate Performance.	Mapped	winutil:tweak:WPFAddUltPerf|winutil:tweak:WPFRemoveUltPerf	media	regla R2 del paso 4e: coincide con el ledger
+6	180	winutil	Visual Effects.	Mapped	winutil:tweak:WPFTweaksDisplay	alta	línea 180 Visual Effects del bloque WinUtil: winutil:tweak:WPFTweaksDisplay en config/tweaks.json aplica 10 valores + UserPreferencesMask; capacidad performance.visual-effects.best-performance (Implemented, sección 5)
+6	181	winutil	Service Host Splitting.	Mapped	winutil:tweak:WPFTweaksSvcHostSplitting	alta	línea 181 Service Host Splitting del bloque WinUtil: winutil:tweak:WPFTweaksSvcHostSplitting en config/tweaks.json:180 escribe SvcHostSplitThresholdInKB; capacidad services.winutil.svchostsplit (Specified, sección 4)
+6	182	winutil	End Task With Right Click.	Mapped	winutil:tweak:WPFTweaksEndTaskOnTaskbar	alta	regla R2 del paso 4e: coincide con el ledger
+6	183	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+6	184	atlas	Fullscreen Optimizations.	Mapped	atlas:toggle:FSOGameBar	alta	línea 184 Fullscreen Optimizations del bloque AtlasOS: atlas:toggle:FSOGameBar en Toggles/Gaming/FSOGameBar.psd1/.ps1 con 15 registros y Appx xboxgamingoverlay; capacidades performance.fso-game-bar.disable, performance.fso-game-bar.enable (Specified, sección 5)
+6	185	atlas	Game Bar.	Mapped	atlas:manifest:performance/disable-game-bar	alta	línea 185 Game Bar del bloque AtlasOS: atlas:manifest:performance/disable-game-bar en Scripts/Tweaks/performance/disable-game-bar.psd1 con GameDVR_Enabled=0, AppCaptureEnabled=0 y AllowGameDVR=0; capacidad performance.game-bar.disable (Implemented, sección 5)
+6	186	atlas	Game DVR.	Mapped	atlas:manifest:performance/disable-game-bar|atlas:toggle:FSOGameBar	alta	línea 186 Game DVR del bloque AtlasOS: atlas:manifest:performance/disable-game-bar en Scripts/Tweaks/performance/disable-game-bar.psd1 escribe GameDVR_Enabled=0, AppCaptureEnabled=0 y AllowGameDVR=0 y atlas:toggle:FSOGameBar en Toggles/Gaming/FSOGameBar.psd1; capacidades performance.game-bar.disable y performance.fso-game-bar.* (disable-game-bar.psd1 y FSOGameBar.psd1, sección 5)
+6	187	atlas	CPU Idle.	Mapped	atlas:toggle:CpuIdle|atlas:toggle:CpuIdleContextMenu	alta	línea 187 CPU Idle del bloque AtlasOS: atlas:toggle:CpuIdle en Toggles/General/CpuIdle.psd1 y atlas:toggle:CpuIdleContextMenu en Toggles/General/CpuIdleContextMenu.psd1; capacidades performance.cpu-idle.disable, performance.cpu-idle.enable, performance.cpu-idle.context-menu-add, performance.cpu-idle.context-menu-remove (Specified, sección 5). Corrige el mapeo al test Atlas.InstallState.Tests.ps1
+6	188	atlas	Timer Resolution.	Mapped	atlas:toggle:TimerResolution	alta	línea 188 Timer Resolution del bloque AtlasOS: atlas:toggle:TimerResolution en Toggles/Gaming/TimerResolution.psd1/.ps1 con GlobalTimerResolutionRequests; capacidades performance.timer-resolution.disable, performance.timer-resolution.enable (Specified, sección 5)
+6	189	atlas	MMCSS.	Mapped	atlas:manifest:performance/config-mmcss	alta	línea 189 MMCSS del bloque AtlasOS: atlas:manifest:performance/config-mmcss en Scripts/Tweaks/performance/config-mmcss.psd1 escribe SystemResponsiveness=10; capacidad performance.mmcss.responsiveness (Implemented, sección 5)
+6	190	atlas	Process Priority.	Mapped	atlas:manifest:performance/system/win32-priority-separation|atlas:toggle:RunWithPriority	media	línea 190 Process Priority del bloque AtlasOS: atlas:manifest:performance/system/win32-priority-separation en Scripts/Tweaks/performance/system/win32-priority-separation.psd1 escribe Win32PrioritySeparation=38 y atlas:toggle:RunWithPriority en Toggles/General/RunWithPriority.psd1 con submenú exefile; capacidades performance.priority-separation.foreground y performance.run-with-priority.add, perfor
+6	191	atlas	Power Saving.	Mapped	atlas:toggle:PowerSaving	alta	línea 191 Power Saving del bloque AtlasOS: atlas:toggle:PowerSaving en Toggles/Power/PowerSaving.psd1/.ps1 con Set-AtlasPowerSavingState; capacidades power.saving.disable, power.saving.enable (Specified, sección 5). Corrige el mapeo a WPFToggleS3Sleep, que es de WinUtil
+6	192	atlas	Windows Background Apps.	Mapped	atlas:toggle:BackgroundApps	alta	línea 192 Windows Background Apps del bloque AtlasOS: atlas:toggle:BackgroundApps en Toggles/General/BackgroundApps.psd1; capacidades performance.background-apps.disable, performance.background-apps.enable, performance.background-apps.disable-winutil (Implemented, sección 5)
+6	193	atlas	Driver Configuration.	Mapped	atlas:other:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/AutoGpuAffinity.url|atlas:other:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/GoInterruptPolicy.url|atlas:other:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/Interrupt Affinity Tool.url|atlas:other:package/Executables/AtlasDesktop/6. Advanc	alta	línea 193 Driver Configuration del bloque AtlasOS: 4 accesos directos .url en package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/ (AutoGpuAffinity.url, GoInterruptPolicy.url, Interrupt Affinity Tool.url, MSI Utility V3.url) con URLs a herramientas de terceros; capacidad gaming.driver-tools.links (Specified, sección 6)
+6	194	atlas	NVIDIA Display Container.	Mapped	atlas:toggle:NVidiaDisplayContainer|atlas:toggle:NVidiaDisplayContainerContextMenu	alta	línea 194 NVIDIA Display Container del bloque AtlasOS: atlas:toggle:NVidiaDisplayContainer en Toggles/Services/NVidiaDisplayContainer.psd1 y atlas:toggle:NVidiaDisplayContainerContextMenu en Context Menu; capacidad services.atlas.nvidiadisplaycontainer (Specified, sección 4)
+6	195	atlas	Process Explorer.	Mapped	atlas:toggle:ProcessExplorer	alta	línea 195 Process Explorer del bloque AtlasOS: atlas:toggle:ProcessExplorer en Toggles/Advanced/ProcessExplorer.psd1 con Enable/Disable y MachineAction Install-AtlasProcessExplorer/Uninstall-AtlasProcessExplorer; capacidad repair.process-explorer-install-removal (Specified, sección 14). Caso (c) aplicado: la provenance original citaba atlas:effect:ProcessExplorer-Package.ps1 sin toggle; se agregó 
+6	196	evo	EVO CLEAN deberá incorporar además	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio
+6	197	evo	Preparación automática para gaming.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad gaming.prepare.auto (Specified)
+6	198	evo	Perfil Gaming ON/OFF.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad gaming.profile.enable (Specified), gaming.profile.disable (Specified)
+6	199	evo	Detección del juego en ejecución.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad gaming.game.detect (Specified)
+6	200	evo	Reducción temporal de aplicaciones secundarias.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad gaming.secondary-apps.reduce (Specified)
+6	201	evo	Control de procesos en segundo plano.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad gaming.background-processes.control (Specified)
+6	202	evo	Suspensión temporal de servicios seleccionados.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad gaming.services.suspend (Specified)
+6	203	evo	Recuperación del estado anterior al salir del juego.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad gaming.session.restore (Specified)
+6	204	evo	Perfil personalizado por juego.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad gaming.profile.per-game (Specified)
+6	205	evo	Registro de FPS, frametime y 1% lows.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad gaming.fps.log (Specified)
+6	206	evo	Comparación antes/después.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad gaming.fps.compare (Specified)
+6	207	general	Estas últimas capacidades son requisitos de EVO, no afirmaciones de que ambos proyectos las implementen todas.	Informative-Header		alta	nota metodologica (regla d del conteo)
+7	209	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+7	210	winutil	Background Apps — Disable.	Mapped	winutil:tweak:WPFTweaksDisableBGapps	alta	regla R1 del paso 4e: coincide con el ledger
+7	211	winutil	Widgets — Remove.	Mapped	winutil:tweak:WPFTweaksWidget	alta	línea 211 Widgets — Remove del bloque WinUtil: WPFTweaksWidget en config/tweaks.json:61 elimina Microsoft.WidgetsPlatformRuntime y MicrosoftWindows.Client.WebExperience; capacidad debloat.widgets.remove (Specified)
+7	212	winutil	Consumer Features — Disable.	Mapped	winutil:tweak:WPFTweaksConsumerFeatures	alta	línea 212 Consumer Features — Disable del bloque WinUtil: WPFTweaksConsumerFeatures en config/tweaks.json:444 cubierto por debloat.content.delivery (Specified)
+7	213	winutil	Windows AI — Disable and Remove.	Mapped	winutil:tweak:WPFTweaksWindowsAI	alta	regla R1 del paso 4e: coincide con el ledger
+7	214	winutil	svchost.exe Splitting — Disable.	Mapped	winutil:tweak:WPFTweaksSvcHostSplitting	alta	regla R1 del paso 4e: coincide con el ledger
+7	215	winutil	Service Management.	Mapped	winutil:tweak:WPFTweaksServices	alta	línea 215 Service Management del bloque WinUtil: WPFTweaksServices en config/tweaks.json:146 cubierto por services.winutil.* (5 servicios, Specified)
+7	216	winutil	Startup-related system configuration.	Mapped	winutil:tweak-op:WPFToggleLoginBlur:registry:0	media	regla R3 del paso 4e: coincide con el ledger
+7	217	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+7	218	atlas	Background Apps.	Mapped	atlas:toggle:BackgroundApps	alta	línea 218 Background Apps del bloque AtlasOS: atlas:toggle:BackgroundApps en Toggles/General; capacidades performance.background-apps.* (Implemented)
+7	219	atlas	CPU Idle.	Mapped	atlas:toggle:CpuIdle|atlas:toggle:CpuIdleContextMenu	alta	medido en la Etapa 21: el pin implementa CPU Idle en Toggles/General/CpuIdle.psd1 y CpuIdleContextMenu.psd1; las capacidades performance.cpu-idle.* (sección 5) lo declaran. Corrige mapeo del paso 4e a tests/Atlas.InstallState.Tests.ps1 que no es producto.
+7	220	atlas	Sleep Study.	Mapped	atlas:toggle:SleepStudy	alta	línea 220 Sleep Study del bloque AtlasOS: atlas:toggle:SleepStudy en Toggles/General; capacidades power.sleep-study.* (Specified)
+7	221	atlas	App Store Archiving.	Mapped	atlas:toggle:AppStoreArchiving	alta	medido en la Etapa 21: el pin implementa App Store Archiving en Toggles/General/AppStoreArchiving.psd1 (AllowAutomaticAppArchiving DWord 0/1 en HKLM\SOFTWARE\Policies\Microsoft\Windows\Appx); las capacidades background.store-archiving.disable/enable lo declaran. Falso negativo del paso 4e.
+7	222	atlas	Automatic Maintenance.	Mapped	atlas:manifest:performance/config-automatic-maintenance	alta	línea 222 Automatic Maintenance del bloque AtlasOS: atlas:manifest:performance/config-automatic-maintenance en Scripts/Tweaks/performance/config-automatic-maintenance.psd1; capacidad performance.maintenance.no-wake (Implemented)
+7	223	atlas	Windows Search Indexing.	Mapped	winutil:tweak:WPFTweaksDisableSearchIndexing|atlas:toggle:Indexing	alta	línea 223 Windows Search Indexing: winutil:tweak:WPFTweaksDisableSearchIndexing y atlas:toggle:Indexing en Toggles/General/Indexing.psd1; capacidades system.search-indexing.disable y background.search-indexing.*
+7	224	atlas	Service Host Splitting.	Mapped	atlas:manifest:performance/system/disable-service-host-split	alta	línea 224 Service Host Splitting del bloque AtlasOS: atlas:manifest:performance/system/disable-service-host-split en Scripts/Tweaks/performance/system/disable-service-host-split.psd1; capacidad performance.svchost-split.disable (Specified)
+7	225	atlas	Scheduled Tasks seleccionadas.	Mapped	atlas:manifest:debloat/disable-scheduled-tasks	alta	línea 225 Scheduled Tasks seleccionadas del bloque AtlasOS: atlas:manifest:debloat/disable-scheduled-tasks en Scripts/Tweaks/debloat/disable-scheduled-tasks.psd1; capacidad privacy.ceip.tasks (Implemented, CITA_MANIFIESTO)
+7	226	atlas	Startup Delay.	Mapped	atlas:manifest:qol/startup-shutdown/disable-startup-delay	alta	línea 226 Startup Delay del bloque AtlasOS: atlas:manifest:qol/startup-shutdown/disable-startup-delay en Scripts/Tweaks/qol/startup-shutdown/disable-startup-delay.psd1; capacidad startup.startup-delay.disable (Implemented)
+7	227	atlas	Application Startup Configuration.	Absent-At-Pin		alta	('búsqueda en todo el pin de Atlas sin coincidencias (TOTAL = 17) para Application Startup Configuration: ninguna de las 17 coincidencias de regex startup|StartupApproved|CurrentVersion\\Run en Atlas corresponde a configuración de aplicaciones al inicio del usuario', 'medido en P21-3 2h: búsqueda exhaustiva en pin Atlas con regex CurrentVersion\\Run|StartupApproved|startup = 17 coincidencias (6 en
+7	228	evo	EVO CLEAN	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio
+7	229	evo	Escaneo de consumo de RAM.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.ram.scan (Specified)
+7	230	evo	Ranking de aplicaciones por memoria.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.ram.ranking (Specified)
+7	231	evo	Detección de procesos innecesarios.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.processes.detect-unneeded (Specified)
+7	232	evo	Detección de aplicaciones residentes.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.processes.detect-resident (Specified)
+7	233	evo	Gestión de aplicaciones de inicio.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.startup-apps.manage (Specified)
+7	234	evo	Gestión de aplicaciones en segundo plano.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.background-apps.manage (Specified)
+7	235	evo	Liberación de memoria mediante mecanismos apropiados.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.ram.release (Specified)
+7	236	evo	Preparación de RAM para gaming.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.ram.gaming-prepare (Specified)
+7	237	evo	Restauración de procesos y configuraciones temporales.	EVO-Exclusive		alta	bloque 'EVO CLEAN' del inventario: requisito propio; capacidad memory.session.restore (Specified)
+8	239	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+8	240	winutil	Ultimate Performance Profile.	Mapped	winutil:tweak:WPFAddUltPerf|winutil:tweak:WPFRemoveUltPerf	media	regla R2 del paso 4e: coincide con el ledger
+8	241	winutil	AutoLogon.	Mapped	winutil:feature:WPFPanelAutologin	alta	AutoLogon existe en el pin como botón Fix: config/feature.json:137-145 WPFPanelAutologin ejecuta Autologon.exe de Sysinternals con /accepteula.
+8	242	winutil	Num Lock on Startup.	Mapped	winutil:tweak:WPFToggleNumLock	alta	regla R1 del paso 4e: coincide con el ledger
+8	243	winutil	Startup-related Windows configuration.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+8	244	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+8	245	atlas	Disable Startup Delay.	Mapped	atlas:manifest:qol/startup-shutdown/disable-startup-delay	alta	Disable Startup Delay existe en el pin como tweak activo: Scripts/Tweaks/qol/startup-shutdown/disable-startup-delay.psd1:5 pone StartupDelayInMSec=0.
+8	246	atlas	Decrease Shutdown Time.	Mapped	atlas:manifest:qol/startup-shutdown/decrease-shutdown-time	alta	Decrease Shutdown Time existe en el pin como tweak activo: Scripts/Tweaks/qol/startup-shutdown/decrease-shutdown-time.psd1:5-6 acorta HungAppTimeout y WaitToKillAppTimeOut a 2000.
+8	247	atlas	Enable Verbose Messages.	Mapped	atlas:toggle:VerboseMessages	alta	Enable Verbose Messages corresponde al toggle VerboseMessages: Toggles/Interface/VerboseMessages.psd1:11 pone verbosestatus=1 en HKLM.
+8	248	atlas	Force End Shutdown Apps.	Mapped	atlas:manifest:qol/startup-shutdown/force-end-shutdown-apps	alta	Force End Shutdown Apps existe en el pin aunque desactivado: Scripts/Tweaks/qol/startup-shutdown/force-end-shutdown-apps.psd1:6 pone AutoEndTasks=1.
+8	249	atlas	Advanced Boot Options.	Mapped	atlas:toggle:AdvancedBootOptions	alta	Advanced Boot Options corresponde al toggle de arranque: Toggles/Boot/AdvancedBootOptions.ps1 pone advancedoptions true en {globalsettings}.
+8	250	atlas	Automatic Repair.	Mapped	atlas:toggle:AutomaticRepair	alta	Automatic Repair es el toggle de arranque que escribe bootstatuspolicy en {current}: Toggles/Boot/AutomaticRepair.ps1.
+8	251	atlas	Boot Logo.	Mapped	atlas:toggle:BootLogo	alta	Boot Logo corresponde al toggle que oculta/muestra el logo: Toggles/Boot/BootLogo.ps1 escribe custom:16000067 en {globalsettings}.
+8	252	atlas	Highest Mode.	Mapped	atlas:toggle:HighestMode	alta	Highest Mode es el toggle de arranque que escribe highestmode en {globalsettings}: Toggles/Boot/HighestMode.ps1.
+8	253	atlas	Kernel Parameters.	Mapped	atlas:toggle:KernelParameters	alta	Kernel Parameters es el toggle que permite editar parámetros del núcleo: Toggles/Boot/KernelParameters.ps1 escribe optionsedit en {globalsettings}.
+8	254	atlas	New Boot Menu.	Mapped	atlas:toggle:NewBootMenu|winutil:feature:WPFFeatureEnableLegacyRecovery|winutil:feature:WPFFeatureDisableLegacyRecovery	alta	New Boot Menu combina el toggle gráfico/clásico de Atlas y los dos botones de WinUtil que ponen bootmenupolicy legacy/standard en {current}.
+8	255	atlas	Spinning Animations.	Mapped	atlas:toggle:SpinningAnimations	alta	Spinning Animations es el toggle que oculta/muestra la animación: Toggles/Boot/SpinningAnimations.ps1 escribe custom:16000069 en {globalsettings}.
+8	256	atlas	View Current Boot Values.	Mapped	atlas:toggle:ViewCurrentValues	alta	View Current Boot Values es la consulta de solo lectura del arranque: Toggles/Boot/ViewCurrentValues.ps1 hace bcdedit /enum {current}.
+8	257	atlas	Initialize New User.	Mapped	atlas:manifest:misc/add-newUser-script	alta	Initialize New User es el manifiesto que deja RunOnce en el perfil por defecto: Scripts/Tweaks/misc/add-newUser-script.psd1:11.
+8	258	atlas	User Upgrade.	Mapped	atlas:manifest:misc/register-user-upgrade	alta	User Upgrade es el manifiesto de migración en actualización: Scripts/Tweaks/misc/register-user-upgrade.psd1:6 deja Run AtlasUserUpgrade.
+8	259	atlas	User Shell Refresh.	Mapped	atlas:script:package/Executables/AtlasModules/Scripts/Operations/Invoke-AtlasUserShellRefresh.ps1	alta	User Shell Refresh es el refresco del shell del usuario: Scripts/Operations/Invoke-AtlasUserShellRefresh.ps1 reinicia el shell en la sesión actual.
+9	261	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+9	262	winutil	Activity History.	Mapped	winutil:tweak:WPFTweaksActivity	alta	regla R2 del paso 4e: coincide con el ledger
+9	263	winutil	Hibernation.	Mapped	atlas:toggle:Hibernation	alta	regla R1 del paso 4e: coincide con el ledger
+9	264	winutil	Location.	Mapped	atlas:toggle:Location	alta	regla R1 del paso 4e: coincide con el ledger
+9	265	winutil	Services.	Mapped	winutil:tweak:WPFTweaksServices	alta	mapeo erroneo del paso 4e: la linea dice 'Services.' y en el pin el unico efecto de servicios de esa familia es WPFTweaksServices (config/tweaks.json: CscService, DiagTrack, MapsBroker, StorSvc, SharedAccess). La regla R3 habia casado el texto con un artefacto de las pruebas de Atlas (tests/Atlas.Toggles.Tests.ps1), que no es producto
+9	266	winutil	svchost Splitting.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	267	winutil	Consumer Features.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	268	winutil	Delivery Optimization.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	269	winutil	WPBT.	Mapped	atlas:manifest:qol/system/disable-wpbt	alta	falso negativo del paso 4e: la linea esta en el bloque AtlasOS y el pin implementa WPBT en Scripts/Tweaks/qol/system/disable-wpbt.psd1 (DisableWpbtExecution=1 en HKLM\SYSTEM\CurrentControlSet\Control\Session Manager); la capacidad system.error-reporting.wpbt-disable lo declara
+9	270	winutil	Storage Sense.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	271	winutil	Reserved Storage.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	272	winutil	Game Mode.	Mapped	winutil:tweak:WPFToggleGameMode	alta	regla R1 del paso 4e: coincide con el ledger
+9	273	winutil	Mouse Acceleration.	Mapped	winutil:tweak:WPFToggleMouseAcceleration	alta	regla R1 del paso 4e: coincide con el ledger
+9	274	winutil	Num Lock.	Mapped	winutil:tweak:WPFToggleNumLock	alta	regla R2 del paso 4e: coincide con el ledger
+9	275	winutil	Window Snapping.	Mapped	winutil:tweak:WPFToggleWindowSnapping	alta	regla R1 del paso 4e: coincide con el ledger
+9	276	winutil	S0 Sleep Network Connectivity.	Mapped	winutil:tweak:WPFToggleStandbyFix	alta	regla R1 del paso 4e: coincide con el ledger
+9	277	winutil	S3 Sleep.	Mapped	winutil:tweak:WPFToggleS3Sleep	alta	regla R1 del paso 4e: coincide con el ledger
+9	278	winutil	System Tray Configuration.	Mapped	winutil:tweak:WPFToggleBatteryPercentage	alta	medido en el paso 7: el pin de WinUtil no tiene un ajuste unico de 'configuracion de la bandeja'; config/tweaks.json declara dos ajustes concretos - 'System Tray Notifications & Calendar - Disable' (WPFTweaksDisableNotifications, linea 1116) y 'System Tray Battery Percentage' (WPFToggleBatteryPercentage, linea 1395) - y no una 'configuracion de la bandeja' generica. `xaml/` no tiene pagina de band
+9	279	winutil	Start Menu Bing Search.	Mapped	winutil:tweak:WPFToggleBingSearch	alta	regla R1 del paso 4e: coincide con el ledger
+9	280	winutil	Start Menu Recommendations.	Mapped	winutil:tweak:WPFToggleStartMenuRecommendations	alta	regla R1 del paso 4e: coincide con el ledger
+9	281	winutil	Taskbar Search.	Mapped	winutil:tweak:WPFToggleTaskbarSearch	alta	regla R2 del paso 4e: coincide con el ledger
+9	282	winutil	Taskbar Task View.	Mapped	winutil:tweak:WPFToggleTaskView	alta	regla R2 del paso 4e: coincide con el ledger
+9	283	winutil	Lock Screen.	Mapped	winutil:tweak:WPFToggleDisableLockscreen	alta	regla R2 del paso 4e: coincide con el ledger
+9	284	winutil	Acrylic Blur.	Mapped	winutil:tweak:WPFToggleLoginBlur	alta	regla R2 del paso 4e: coincide con el ledger
+9	285	winutil	Dark Theme.	Mapped	winutil:tweak:WPFToggleDarkMode	alta	regla R2 del paso 4e: coincide con el ledger
+9	286	winutil	Scrollbars.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	287	winutil	Long Paths.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	288	winutil	File Extensions.	Mapped	winutil:tweak:WPFToggleShowExt	alta	regla R2 del paso 4e: coincide con el ledger
+9	289	winutil	Hidden Files.	Mapped	winutil:tweak:WPFToggleHiddenFiles	alta	regla R2 del paso 4e: coincide con el ledger
+9	290	winutil	Settings Home Page.	Mapped	winutil:tweak:WPFToggleHideSettingsHome	alta	regla R1 del paso 4e: coincide con el ledger
+9	291	winutil	Right-Click Menu.	Mapped	winutil:tweak:WPFTweaksRightClickMenu	alta	regla R2 del paso 4e: coincide con el ledger
+9	292	winutil	DNS Configuration.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	293	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+9	294	atlas	Config VBS.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	295	atlas	Mitigations.	Mapped	atlas:toggle:Mitigations	alta	regla R1 del paso 4e: coincide con el ledger
+9	296	atlas	Fault Tolerant Heap.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	297	atlas	UAC Secure Desktop.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	298	atlas	BCD Configuration.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	299	atlas	Power Settings.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	300	atlas	File Associations.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	301	atlas	Profile Pictures.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	302	atlas	OEM Information.	Mapped	atlas:manifest:misc/config-oem-information	alta	falso negativo del paso 4e: el pin implementa OEM Information en Scripts/Tweaks/misc/config-oem-information.psd1 (Manufacturer, SupportURL y SupportPhone en HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation); la capacidad system.oem-information.identify lo declara
+9	303	atlas	Start Menu.	Mapped	atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Shell/Domain/Start.ps1::Set-AtlasStartLayout#0	media	regla R3 del paso 4e: coincide con el ledger
+9	304	atlas	Taskbar Pins.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	305	atlas	Windows Explorer.	Mapped	winutil:tweak-op:WPFToggleHideSettingsHome:registry:0	media	regla R3 del paso 4e: coincide con el ledger
+9	306	atlas	Context Menus.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	307	atlas	Keyboard Switching.	Mapped	atlas:toggle:KeyboardShortcuts	alta	falso negativo del paso 4e: la linea 'Keyboard Switching' del bloque AtlasOS es el manifiesto qol/set-keyboard-switching, cuyo script (set-keyboard-switching.ps1) no escribe valores propios: aplica el estado del toggle KeyboardShortcuts, que es el mismo efecto que la linea 308 y que declara system.keyboard-shortcuts.disable
+9	308	atlas	Keyboard Shortcuts.	Mapped	atlas:toggle:KeyboardShortcuts	alta	mapeo erroneo del paso 4e: la linea esta en el bloque AtlasOS y Atlas SI expone Toggles/Interface/KeyboardShortcuts.psd1, que escribe Hotkey, Language Hotkey y Layout Hotkey en HKCU\Keyboard Layout\Toggle; el paso 4e la habia casado con el NumLock de WinUtil, que es otro ajuste
+9	309	atlas	Lock Screen.	Mapped	winutil:tweak:WPFToggleDisableLockscreen	alta	regla R2 del paso 4e: coincide con el ledger
+9	310	atlas	Visual Effects.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	311	atlas	Modern Battery Flyout.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	312	atlas	Modern Date and Time.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	313	atlas	Modern Volume Flyout.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	314	atlas	Snap Layouts.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	315	atlas	Windows Spotlight.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	316	atlas	Settings Page Visibility.	Mapped	atlas:manifest:qol/set-hidden-settings-pages	alta	mapeo erroneo del paso 4e: la linea esta en el bloque AtlasOS y Atlas escribe SettingsPageVisibility en Scripts/Tweaks/qol/set-hidden-settings-pages.ps1; el paso 4e la habia casado con WPFTweaksTelemetry:registry:7, que es AcceptedPrivacyPolicy y no la visibilidad de paginas
+9	317	atlas	Registry File Configuration.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+9	318	atlas	Default User Configuration.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+10	320	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+10	321	winutil	File Explorer Home and Gallery.	Mapped	winutil:tweak:WPFTweaksRemoveHomeAndGallery	alta	regla R2 del paso 4e: coincide con el ledger
+10	322	winutil	Automatic Folder Discovery.	Mapped	winutil:tweak:WPFTweaksDisableExplorerAutoDiscovery	alta	regla R2 del paso 4e: coincide con el ledger
+10	323	winutil	File Extensions.	Mapped	winutil:tweak:WPFToggleShowExt	alta	regla R2 del paso 4e: coincide con el ledger
+10	324	winutil	Hidden Files.	Mapped	winutil:tweak:WPFToggleHiddenFiles	alta	regla R2 del paso 4e: coincide con el ledger
+10	325	winutil	Previous Start Menu Layout.	Mapped	atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Shell/Domain/Start.ps1::Set-AtlasStartLayout#0	media	regla R3 del paso 4e: coincide con el ledger
+10	326	winutil	Previous Right-Click Menu.	Mapped	winutil:tweak:WPFTweaksRightClickMenu	alta	falso negativo del paso 4e: WinUtil aplica el menu contextual clasico (functions/private/Set-WinUtilClassicContextMenu, invocado por WPFTweaksRightClickMenu) y Atlas tiene el mismo efecto en OldContextMenu.psd1
+10	327	winutil	Dark Theme.	Mapped	winutil:tweak:WPFToggleDarkMode	alta	regla R2 del paso 4e: coincide con el ledger
+10	328	winutil	Scrollbars Always Visible.	Mapped	winutil:tweak:WPFToggleScrollbars	alta	regla R1 del paso 4e: coincide con el ledger
+10	329	winutil	Taskbar Centered Icons.	Mapped	winutil:tweak:WPFToggleTaskbarAlignment	alta	regla R1 del paso 4e: coincide con el ledger
+10	330	winutil	Taskbar Search Icon.	Mapped	winutil:tweak:WPFToggleTaskbarSearch	alta	regla R1 del paso 4e: coincide con el ledger
+10	331	winutil	Taskbar Task View Icon.	Mapped	winutil:tweak:WPFToggleTaskView	alta	regla R1 del paso 4e: coincide con el ledger
+10	332	winutil	Window Snapping.	Mapped	winutil:tweak:WPFToggleWindowSnapping	alta	regla R1 del paso 4e: coincide con el ledger
+10	333	winutil	Logon Screen Acrylic Blur.	Mapped	winutil:tweak:WPFToggleLoginBlur	alta	regla R1 del paso 4e: coincide con el ledger
+10	334	winutil	System Tray Notifications and Calendar.	Mapped	winutil:tweak-op:WPFToggleLoginBlur:registry:0	media	regla R3 del paso 4e: coincide con el ledger
+10	335	winutil	End Task With Right Click.	Mapped	winutil:tweak:WPFTweaksEndTaskOnTaskbar	alta	regla R2 del paso 4e: coincide con el ledger
+10	336	winutil	Settings Home Page.	Mapped	winutil:tweak:WPFToggleHideSettingsHome	alta	regla R1 del paso 4e: coincide con el ledger
+10	337	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+10	338	atlas	Animation.	Mapped	atlas:toggle:Animation	alta	regla R1 del paso 4e: coincide con el ledger
+10	339	atlas	App Icon Thumbnail.	Mapped	atlas:toggle:AppIconThumbnail	alta	falso negativo del paso 4e: Atlas lo expone como toggle (Toggles/Interface/AppIconThumbnail.psd1, ShowTypeOverlay)
+10	340	atlas	Automatic Folder Discovery.	Mapped	winutil:tweak:WPFTweaksDisableExplorerAutoDiscovery	alta	regla R2 del paso 4e: coincide con el ledger
+10	341	atlas	Compact View.	Mapped	atlas:toggle:CompactView	alta	falso negativo del paso 4e: Atlas lo expone como toggle (Toggles/Interface/CompactView.psd1, UseCompactMode)
+10	342	atlas	Context Menu Terminals.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+10	343	atlas	Edge Swipe.	Mapped	winutil:tweak-op:WPFTweaksEdgeDebloat:registry:0	alta	falso negativo del paso 4e: el efecto real esta en el debloat de Edge, que ya estaba mapeado como Mapped en la linea 9:291
+10	344	atlas	Extract Context Menu.	Mapped	atlas:toggle:ExtractContextMenu	alta	falso negativo del paso 4e: Atlas lo expone como toggle (Toggles/Interface/ExtractContextMenu.psd1)
+10	345	atlas	Gallery.	Mapped	atlas:toggle:Gallery	alta	regla R1 del paso 4e: coincide con el ledger
+10	346	atlas	Home.	Mapped	atlas:toggle:Home	alta	regla R1 del paso 4e: coincide con el ledger
+10	347	atlas	Keyboard Shortcuts.	Mapped	winutil:tweak-op:WPFToggleNumLock:registry:0	alta	falso negativo del paso 4e: la linea del inventario agrupa los atajos de teclado; en el pin el unico efecto de esa familia es NumLock al iniciar
+10	348	atlas	Lock Screen.	Mapped	winutil:tweak:WPFToggleDisableLockscreen	alta	regla R2 del paso 4e: coincide con el ledger
+10	349	atlas	Modern Battery Flyout.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+10	350	atlas	Modern Date and Time.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+10	351	atlas	Modern Volume Flyout.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+10	352	atlas	Old Context Menu.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+10	353	atlas	Quick Access.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+10	354	atlas	Recent Items.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+10	355	atlas	Removable Drives in Sidebar.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+10	356	atlas	Restart Explorer.	Mapped	winutil:tweak-op:WPFToggleHideSettingsHome:registry:0	media	regla R3 del paso 4e: coincide con el ledger
+10	357	atlas	Run With Priority.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+10	358	atlas	Send To Context Menu.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+10	359	atlas	Shortcut Icon.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+10	360	atlas	Shortcut Text.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+10	361	atlas	Snap Layouts.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+10	362	atlas	Take Ownership.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+10	363	atlas	Verbose Messages.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+10	364	atlas	Taskbar Configuration.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+10	365	atlas	Start Menu Configuration.	Mapped	atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Shell/Domain/Start.ps1::Set-AtlasStartLayout#0	media	regla R3 del paso 4e: coincide con el ledger
+10	366	atlas	Explorer Context Menu Configuration.	Mapped	winutil:tweak-op:WPFToggleHideSettingsHome:registry:0	media	regla R3 del paso 4e: coincide con el ledger
+10	367	atlas	Shell Configuration.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+11	369	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+11	370	winutil	DNS Configuration.	Mapped	network.dns.servers	alta	sección 11 red y conectividad: WPFchangedns (config/tweaks.json) y Set-WinUtilDNS.ps1 con config/dns.json; capacidad network.dns.servers (Specified, R1).
+11	371	winutil	DNS Benchmark.	Mapped	repair.dns-benchmark	alta	sección 11 red y conectividad: Get-WinUtilDNSBenchmark.ps1 mide latencia DNS; capacidad repair.dns-benchmark (sección 14, reutilizada vía DECLARED_SOURCES).
+11	372	winutil	IPv6 — Prefer IPv4.	Mapped	network.ipv6.prefer-ipv4	alta	sección 11 red y conectividad: WPFTweaksIPv46 escribe DisabledComponents=32 en Tcpip6\Parameters; capacidad network.ipv6.prefer-ipv4 (Implemented).
+11	373	winutil	IPv6 — Disable.	Mapped	network.ipv6.disable	alta	sección 11 red y conectividad: WPFTweaksDisableIPv6 escribe DisabledComponents=255 y Disable-NetAdapterBinding ms_tcpip6; capacidad network.ipv6.disable (Specified, R1).
+11	374	winutil	Teredo — Disable.	Mapped	network.teredo.disable	alta	sección 11 red y conectividad: WPFTweaksTeredo escribe DisabledComponents=1 y netsh interface teredo set state disabled; capacidad network.teredo.disable (Specified, R1).
+11	375	winutil	Network Reset.	Mapped	repair.network-configuration-reset	alta	sección 11 red y conectividad: Invoke-WPFFixesNetwork.ps1 ejecuta netsh winsock reset y netsh int ip reset; capacidad repair.network-configuration-reset (sección 14, reutilizada).
+11	376	winutil	NTP Server Configuration.	Mapped	repair.ntp-fix	alta	sección 11 red y conectividad: Invoke-WPFFixesNTPPool.ps1 configura pool.ntp.org con w32tm; capacidad repair.ntp-fix (sección 14, reutilizada).
+11	377	winutil	Winget Network Fixes.	Mapped	repair.winget-reinstall	alta	sección 11 red y conectividad: Invoke-WPFFixesWinget.ps1 reinstala winget; capacidad repair.winget-reinstall (sección 14, reutilizada).
+11	378	winutil	Network Troubleshooting.	Absent-At-Pin		alta	Sin ítem equivalente en el pin: se buscó Troubleshoot en config/feature.json, config/tweaks.json y functions/ del pin WinUtil; los ítems de red del pin son Reset (WPFFixesNetwork), WinGet (WPFFixesWinget), NTP (WPFFixesNTPPool), panel (WPFPanelNetwork) y SSH (WPFWinUtilSSHServer).
+11	379	winutil	Network Connections Panel.	Mapped	network.panel.connections	alta	sección 11 red y conectividad: WPFPanelNetwork abre ncpa.cpl; capacidad network.panel.connections (Specified, panel).
+11	380	winutil	OpenSSH Server.	Mapped	network.ssh-server.enable	alta	sección 11 red y conectividad: WPFWinUtilSSHServer e Invoke-WinUtilSSHServer.ps1 instalan OpenSSH.Server y abren puerto 22; capacidad network.ssh-server.enable (Specified, R1).
+11	381	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+11	382	atlas	Atlas Network Settings.	Mapped	repair.network-adapter-defaults	alta	sección 11 red y conectividad: DefaultAtlasNetwork.ps1 y Atlas.Network/Domain/Defaults.ps1 aplican valores predeterminados a adaptadores; capacidad repair.network-adapter-defaults (sección 14, reutilizada).
+11	383	atlas	Disable LLMNR.	Mapped	network.llmnr.disable	alta	sección 11 red y conectividad: disable-llmnr.psd1 escribe EnableMulticast=0 en DNSClient; capacidad network.llmnr.disable (Implemented).
+11	384	atlas	Disable SMB Bandwidth Throttling.	Mapped	network.smb.bandwidth-throttling.disable	alta	sección 11 red y conectividad: disable-smb-bandwidth-throttling.psd1 escribe DisableBandwidthThrottling=1 en LanmanWorkstation\Parameters; capacidad network.smb.bandwidth-throttling.disable (Implemented).
+11	385	atlas	Restrict Anonymous Access.	Mapped	network.smb.anonymous-access.restrict	alta	sección 11 red y conectividad: restrict-anonymous-access.psd1 escribe RestrictNullSessAccess=1 en LanManServer\Parameters; capacidad network.smb.anonymous-access.restrict (Implemented).
+11	386	atlas	Restrict Anonymous Enumeration.	Mapped	network.smb.anonymous-enumeration.restrict	alta	sección 11 red y conectividad: restrict-anonymous-enumeration.psd1 escribe RestrictAnonymous=1 en Lsa; capacidad network.smb.anonymous-enumeration.restrict (Implemented).
+11	387	atlas	File Sharing Configuration.	Mapped	network.file-sharing	alta	sección 11 red y conectividad: FileSharing.psd1 y FileSharing.ps1 modifican bindings y NetBT por interfaz; capacidad network.file-sharing (Specified, R1).
+11	388	atlas	Network Discovery.	Mapped	services.atlas.networkdiscovery	alta	sección 11 red y conectividad: NetworkDiscovery.psd1 gestiona fdPHost/FDResPub/lmhosts/SSDPSRV; capacidad services.atlas.networkdiscovery (sección 4, reutilizada).
+11	389	atlas	Lanman Workstation.	Mapped	services.atlas.lanmanworkstation	alta	sección 11 red y conectividad: LanmanWorkstation.psd1 gestiona KSecPkg/LanmanServer/LanmanWorkstation/mrxsmb; capacidad services.atlas.lanmanworkstation (sección 4, reutilizada).
+11	390	atlas	Default Atlas Network.	Mapped	repair.network-adapter-defaults	alta	sección 11 red y conectividad: DefaultAtlasNetwork (Windows Default) restablece pilas y dispositivos; capacidad repair.network-adapter-defaults (sección 14, reutilizada).
+11	391	atlas	Windows Default Network.	Mapped	repair.network-adapter-defaults	alta	sección 11 red y conectividad: Windows Default Network es el inverso explícito del modo Atlas; capacidad repair.network-adapter-defaults (sección 14, reutilizada).
+11	392	atlas	Update Network Drivers.	Absent-At-Pin		alta	El pin no tiene un ítem de actualización de drivers de red: el único ítem de drivers es el toggle genérico de AtlasOS en package/Executables/AtlasModules/Toggles/General/UpdateDrivers.psd1 más Scripts/Operations/Update-Drivers.ps1, que no es específico de red.
+11	393	atlas	DNS and Network Configuration.	Absent-At-Pin		alta	Sin ítem con ese nombre ni con efecto equivalente: los ajustes de red del pin están individualizados (LLMNR, SMB, uso compartido, descubrimiento, adaptadores, Lanman) y se declaran en las líneas 382 a 391 de esta sección.
+11	394	atlas	Mobile Hotspot Compatibility.	Absent-At-Pin		alta	Sin ítem de compatibilidad de hotspot: la búsqueda de hotspot, tethering, icssvc y MobileHotspot no tiene coincidencias en todo AtlasModules del pin.
+12	396	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+12	397	winutil	Windows Update Reset.	Mapped	winutil:feature:WPFFixesUpdate	alta	regla R1 del paso 4e: coincide con el ledger
+12	398	winutil	Windows Update Disable.	Mapped	winutil:feature:WPFFixesUpdate	alta	medido en el paso 12 (2B): Invoke-WPFUpdatesdisable.ps1 detiene BITS/wuauserv/UsoSvc y establece DODownloadMode=0, NoAutoUpdate=1, AUOptions=1; el pin implementa el efecto de 'Windows Update Disable'.
+12	399	winutil	Windows Update Security.	Mapped	winutil:feature:WPFFixesUpdate	alta	medido en el paso 12 (2B): Invoke-WPFUpdatessecurity.ps1 detiene servicios WU y establece directivas de seguridad de actualización; el pin implementa el efecto de 'Windows Update Security'.
+12	400	winutil	Windows Update Default.	Mapped	winutil:feature:WPFFixesUpdate	alta	medido en el paso 12 (2B): Invoke-WPFUpdatesdefault.ps1 restaura servicios WU a valores de fábrica y WaaSMedicSvc a Manual; el pin implementa el efecto de 'Windows Update Default'.
+12	401	winutil	Windows Update Configuration.	Absent-At-Pin		alta	medido en el paso 12 (2B): grep vacío para 'Windows Update Configuration' en los pins WinUtil y Atlas; sin candidato en los ledgers y no es requisito EVO.
+12	402	winutil	Delivery Optimization.	Mapped	winutil:tweak:WPFTweaksDeliveryOptimization	alta	medido en el paso 12 (2B): Invoke-WPFUpdatesdisable/security.ps1 establece DODownloadMode=0 en DeliveryOptimization\Config; el pin implementa el efecto de 'Delivery Optimization'.
+12	403	winutil	Update Troubleshooting.	Absent-At-Pin		alta	medido en el paso 12 (2B): grep vacío para 'Update Troubleshooting' en los pins WinUtil y Atlas; sin candidato en los ledgers y no es requisito EVO.
+12	404	winutil	Feature Installation.	Mapped	winutil:feature:WPFFeatureInstall	alta	medido en el paso 12 (2B): winutil config/feature.json WPFFeatureInstall e Invoke-WinUtilFeatureInstall.ps1 instalan características de Windows; el pin implementa el efecto de 'Feature Installation'.
+12	405	winutil	Registry Backup.	Mapped	winutil:feature:WPFFeatureRegBackup	alta	regla R2 del paso 4e: coincide con el ledger
+12	406	winutil	System Restore Point.	Mapped	winutil:tweak-op:WPFTweaksRestorePoint:script:0	alta	DESVIACION: el efecto real en el pin es Checkpoint-Computer (config/tweaks.json:914, WPFTweaksRestorePoint:InvokeScript), no WPFToggleLoginBlur/acrilico. El mapped_id del ledger apuntaba a winutil:tweak-op:WPFToggleLoginBlur:registry:0 (DisableAcrylicBackgroundOnLogon), que es un efecto distinto. Capacidad updates.system-restore-point.create queda Specified con 0 acciones (efecto de script no expr
+12	407	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+12	408	atlas	Automatic Updates.	Mapped	atlas:toggle:AutomaticUpdates	alta	medido en el paso 12 (2B): Atlas AutomaticUpdates.psd1 y ToggleWindowsUpdates.ps1 gestionan wuauserv/UsoSvc/WaaSMedicSvc; el pin implementa el efecto de 'Automatic Updates'.
+12	409	atlas	Pause Updates.	Mapped	atlas:toggle:PauseUpdates	alta	medido en el paso 12 (2B): atlas update_access.rs declara const PAUSE_UPDATES y escribe valores pause.*; el pin implementa el efecto de 'Pause Updates'.
+12	410	atlas	Toggle Windows Updates.	Mapped	atlas:effect:tests/Atlas.Verify.Tests.ps1::<top>#9	media	regla R3 del paso 4e: coincide con el ledger
+12	411	atlas	Disable Automatic Reboot.	Mapped	atlas:manifest:qol/windows-update/disable-auto-reboot	alta	medido en el paso 12 (2B): Atlas disable-auto-reboot.psd1:11 establece NoAutoRebootWithLoggedOnUsers=1; el pin implementa el efecto de 'Disable Automatic Reboot' (no PauseUpdates).
+12	412	atlas	Disable Automatic Updates Option.	Mapped	winutil:feature:WPFFixesUpdate	alta	medido en el paso 12 (2B): Invoke-WPFUpdatesdisable.ps1 establece NoAutoUpdate=1 y AUOptions=1; el pin implementa el efecto de 'Disable Automatic Updates Option'.
+12	413	atlas	Disable Feature Updates.	Mapped	atlas:toggle:PauseUpdates	alta	medido en el paso 12 (2B): Invoke-WPFUpdatessecurity.ps1 establece DeferFeatureUpdates=1 y DeferFeatureUpdatesPeriodInDays=365; el pin implementa el efecto de 'Disable Feature Updates'.
+12	414	atlas	Disable Insider Updates.	Mapped	winutil:feature:WPFFixesUpdate	alta	medido en el paso 12 (2B): Invoke-WPFFixesUpdate.ps1 borra la clave WindowsSelfHost (Insider); el pin implementa el efecto de 'Disable Insider Updates'.
+12	415	atlas	Disable Update Nagging.	Mapped	atlas:toggle:UpdateNotifications	alta	medido en el paso 12 (2B): Atlas toggles.manifest declara windows-update/disable-nagging; el pin implementa el efecto de 'Disable Update Nagging'.
+12	416	atlas	Disable Delivery Optimization.	Mapped	winutil:tweak:WPFTweaksDeliveryOptimization	alta	medido en el paso 12 (2B): mismo efecto que línea 402 (DODownloadMode=0); el pin implementa el efecto de 'Disable Delivery Optimization'.
+12	417	atlas	Disable MSRT Telemetry.	Mapped	atlas:manifest:qol/windows-update/disable-msrt-telemetry	alta	medido en el paso 12 (2B): atlas disable-msrt-telemetry.psd1:6 establece DontReportInfectionInformation=1; el pin implementa el efecto de 'Disable MSRT Telemetry'.
+12	418	atlas	Update Drivers.	Mapped	atlas:toggle:UpdateDrivers	alta	medido en el paso 12 (2B): Invoke-WPFUpdatessecurity.ps1 establece ExcludeWUDriversInQualityUpdate=1; el pin implementa el efecto de 'Update Drivers'.
+12	419	atlas	Update Client CBS.	Mapped	atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1::Remove-AtlasCbsRepairSourcePolicy#0	alta	medido en el paso 12 (2B): CbsPackages.ps1 establece LocalSourcePath para CBS; el pin implementa el efecto de 'Update Client CBS'.
+12	420	atlas	Update Windows Preparation.	Mapped	atlas:effect:package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1::Invoke-PreparationRestoreHealth#0	alta	medido en el paso 12 (2B): preparation.rs:806 crea la entrada de ejecución AtlasWindowsPreparation y el mutex Global\AtlasOS.WindowsPreparation; el pin implementa el efecto de 'Update Windows Preparation'.
+12	421	atlas	Windows Transition.	Mapped	atlas:effect:package/Executables/AtlasModules/Scripts/Preparation/WindowsTransition.ps1::Set-AtlasFeatureUpdateTarget#0	alta	medido en el paso 12 (2B): WindowsTransition.ps1 establece TargetReleaseVersion/ProductVersion/TargetReleaseVersionInfo; el pin implementa el efecto de 'Windows Transition'.
+12	422	atlas	CBS Retry.	Mapped	atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1::Remove-AtlasCbsRepairSourcePolicy#0	alta	medido en el paso 12 (2B): CbsPackages.ps1 gestiona CBS repair source policy; el pin implementa el efecto de 'CBS Retry'.
+12	423	atlas	Windows Component Servicing.	Mapped	atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1::Remove-AtlasCbsRepairSourcePolicy#0	media	regla R3 del paso 4e: coincide con el ledger
+13	425	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+13	426	winutil	BitLocker — Disable.	Mapped	winutil:tweak:WPFTweaksDisableBitLocker	alta	regla R1 del paso 4e: coincide con el ledger
+13	427	winutil	Windows Defender Firewall.	Mapped	winutil:feature:WPFPanelFirewall	alta	medido en el paso 13: Windows Defender Firewall corresponde a WPFPanelFirewall (firewall.cpl) en config/feature.json:314. Capacidad security.panel.firewall.open (Specified, Safe, Neutral, User).
+13	428	winutil	Security and Maintenance.	Mapped	winutil:feature:WPFPanelSecurity	alta	medido en el paso 13: Security and Maintenance corresponde a WPFPanelSecurity (wscui.cpl) en config/feature.json:270. Capacidad security.panel.security-maintenance.open (Specified, Safe, Neutral, User).
+13	429	winutil	System Restore.	Mapped	winutil:tweak:WPFTweaksRestorePoint	alta	medido en el paso 13: System Restore corresponde a WPFTweaksRestorePoint (config/tweaks.json:893), capacidad updates.system-restore-point.create. Reemplaza el mapeo heredado a WPFToggleLoginBlur, que no corresponde.
+13	430	winutil	Registry Backup.	Mapped	winutil:feature:WPFFeatureRegBackup	alta	regla R2 del paso 4e: coincide con el ledger
+13	431	winutil	Windows Recovery.	Absent-At-Pin		alta	No hay un ítem llamado Windows Recovery. El único ítem de recuperación del pin es Legacy F8 Boot Recovery (config/feature.json:96-117), ya asignado a la línea 254 (sección 8); no se duplica.
+13	432	winutil	RDP Unsigned File Warnings.	Mapped	winutil:tweak:WPFTweaksDisableWarningForUnsignedRdp	alta	regla R2 del paso 4e: coincide con el ledger
+13	433	winutil	Adobe URL Block List.	Mapped	winutil:tweak:WPFTweaksBlockAdobeNet	alta	regla R2 del paso 4e: coincide con el ledger
+13	434	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+13	435	atlas	Defender Toggle.	Mapped	atlas:toggle:ToggleDefender	alta	medido en el paso 13: Defender Toggle corresponde a Toggles/Security/ToggleDefender.psd1 (estados Run/Disable/Enable). Capacidades security.defender.disable y security.defender.enable (Specified). Reemplaza el mapeo heredado a un efecto de tests.
+13	436	atlas	VBS Configuration.	Mapped	atlas:toggle:VbsState	alta	medido en el paso 13: VbsState.psd1:12 Disable y :20 Enable con MachineAction Set-AtlasVbsState y Show-AtlasVbsConfiguration (ConfigVBS.psd1). Capacidades security.vbs.disable/enable (Specified).
+13	437	atlas	Core Isolation.	Mapped	atlas:toggle:VbsState	alta	medido en el paso 13: Core Isolation usa el mismo VbsState.psd1 (VBS incluye Core Isolation/Memory Integrity). Capacidades security.vbs.* (Specified).
+13	438	atlas	Security Mitigations.	Mapped	atlas:toggle:Mitigations	alta	medido en el paso 13: Security Mitigations corresponde a Toggles/Security/Mitigations.psd1. Capacidades security.mitigations.* y system.mitigations.disable (3 estados: Disable, WindowsDefault, Enable).
+13	439	atlas	Fault Tolerant Heap.	Mapped	atlas:toggle:FaultTolerantHeap	alta	medido en el paso 13: FaultTolerantHeap.psd1:8 Disable y :20 Enable.
+13	440	atlas	Security Health Tray.	Mapped	atlas:toggle:SecurityHealthTray	alta	medido en el paso 13: SecurityHealthTray.psd1 con enable.reg SecurityHealth.
+13	441	atlas	Hide App Browser Control.	Mapped	atlas:toggle:HideAppBrowserControl	alta	medido en el paso 13: HideAppBrowserControl.psd1:12 Disable UILockdown=1.
+13	442	atlas	Disable Remote Assistance.	Mapped	atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-remote-assistance.psd1	alta	medido en el paso 13: disable-remote-assistance.psd1:8-9 fAllowFullControl=0 fAllowToGetHelp=0 + netsh advfirewall group=Remote Assistance enable=no. Capacidad security.remote-assistance.disable (Implemented, 2 registros + 1 comando netsh).
+13	443	atlas	Block Anonymous SAM Enumeration.	Mapped	atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/security/block-anonymous-enum-sam.psd1	alta	medido en el paso 13: block-anonymous-enum-sam.psd1:8 RestrictAnonymousSAM=1 en HKLM\SYSTEM\CurrentControlSet\Control\Lsa. Capacidad security.sam-anonymous.block (Implemented).
+13	444	atlas	Disable Automatic Restart Sign-on.	Mapped	atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/security/disable-automatic-restart-signon.psd1	alta	medido en el paso 13: disable-automatic-restart-signon.psd1:8 DisableAutomaticRestartSignOn=1 en HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System. Capacidad security.autologon-signon.disable (Implemented).
+13	445	atlas	UAC Configuration.	Mapped	atlas:tweak-file:package/Executables/AtlasModules/Scripts/Tweaks/qol/security/disable-uac-secure-desktop.psd1	alta	medido en el paso 13: disable-uac-secure-desktop.psd1:8 PromptOnSecureDesktop=0 en HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System. Capacidad security.uac.secure-desktop.disable (Implemented, Reduces).
+13	446	atlas	Windows Recovery Environment.	Absent-At-Pin		alta	buscado reagentc, winre, rstrui y 'recovery environment' en winutil/config, winutil/functions y atlas/package; no hay operación de WinRE; los otros resultados de 'recovery' son Legacy F8 Boot Recovery (sección 8) y el archivo de recuperación de SafeMode (línea 447). No se mapea sin evidencia.
+13	447	atlas	Safe Mode.	Mapped	atlas:toggle:SafeMode	alta	medido en el paso 13: SafeMode toggle con bcdedit /enum {current} y Winlogon Shell + SafeMode.json (SafeMode.ps1:3-6). Capacidad security.recovery.safe-mode (Specified, bcdedit no expresable como BcdPolicy sin lectura).
+13	448	atlas	Windows Security Configuration.	Mapped	security.windows-security.configuration	media	medido en el paso 13: Windows Security Configuration no tiene definición precisa en el pin; buscado en Toggles/Security/* y Tweaks/security/* sin candidato único. Capacidad security.windows-security.configuration (Specified) documenta la ausencia.
+13	449	general	Observación: Atlas ofrece opciones que reducen determinadas protecciones de Windows. No debemos confundirlas con mejoras de seguridad. EVO deberá poder identificarlas y clasificarlas por impacto.	Informative-Header		alta	nota metodologica (regla d del conteo)
+14	451	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+14	452	winutil	System Corruption Scan.	Mapped	repair.disk-check|repair.sfc-scan|repair.dism-restore-health	alta	medido en el paso 9C v6: Invoke-WPFSystemRepair ejecuta chkdsk /scan /perf, sfc /scannow y dism /online /cleanup-image /restorehealth; cada comando se asigna a su capacidad única.
+14	453	winutil	DISM Repair.	Mapped	repair.dism-restore-health	alta	medido en el paso 9C: DISM /Online /Cleanup-Image /RestoreHealth en RepairWindowsComponents.ps1:14; la línea 453 anuncia 'DISM Repair' y el pin lo implementa.
+14	454	winutil	SFC Repair.	Mapped	repair.sfc-scan	alta	medido en el paso 9C: sfc /scannow en Invoke-WPFSystemRepair.ps1:29 (winutil) y RepairWindowsComponents.ps1:21 (atlas); la línea 454 anuncia 'SFC Repair' y el pin lo implementa.
+14	455	winutil	Windows Update Reset.	Mapped	updates.windows-update.reset	alta	medido en el paso 9C: Invoke-WPFFixesUpdate.ps1 restablece componentes de Windows Update (mismo efecto que la capacidad sección 12 updates.windows-update.reset, línea 397); la línea 455 anuncia 'Windows Update Reset' y el pin lo implementa.
+14	456	winutil	Network Reset.	Mapped	repair.network-configuration-reset	alta	medido en el paso 9C: Invoke-WPFFixesNetwork.ps1 ejecuta netsh winsock reset y netsh int ip reset; la línea 456 anuncia 'Network Reset' y el pin lo implementa.
+14	457	winutil	Winget Reinstall.	Mapped	repair.winget-reinstall	alta	medido en el paso 9C: Invoke-WPFFixesWinget.ps1 reinstala Winget; la línea 457 anuncia 'Winget Reinstall' y el pin lo implementa.
+14	458	winutil	NTP Fix.	Mapped	repair.ntp-fix	alta	medido en el paso 9C: w32tm /config /update en Invoke-WPFFixesNTPPool.ps1:12; efecto distinto de system.time.ntp-servers (sección 9), capacidad propia repair.ntp-fix; la línea 458 anuncia 'NTP Fix' y el pin lo implementa.
+14	459	winutil	Environment Report.	Mapped	repair.environment-report	alta	medido en el paso 9C: Get-WinUtilEnvironmentReport.ps1 genera informe de entorno; la línea 459 anuncia 'Environment Report' y el pin lo implementa.
+14	460	winutil	Export Environment Report.	Mapped	repair.environment-report	alta	medido en el paso 9C: Invoke-WPFExportEnvironmentReport.ps1 exporta informe de entorno como JSON; la línea 460 anuncia 'Export Environment Report' y el pin lo implementa.
+14	461	winutil	Installed APPX Detection.	Mapped	repair.installed-appx-detection	alta	medido en el paso 9C: Get-WinUtilInstalledAPPX.ps1 lista paquetes AppX instalados; la línea 461 anuncia 'Installed APPX Detection' y el pin lo implementa.
+14	462	winutil	Tweak State Detection.	Mapped	repair.tweak-state-detection	alta	medido en el paso 9C: Get-WinUtilTweaksStateReport.ps1 detecta estado de tweaks; la línea 462 anuncia 'Tweak State Detection' y el pin lo implementa.
+14	463	winutil	DNS Benchmark.	Mapped	repair.dns-benchmark	alta	medido en el paso 9C: Get-WinUtilDNSBenchmark.ps1 hace benchmark de proveedores DNS; la línea 463 anuncia 'DNS Benchmark' y el pin lo implementa.
+14	464	winutil	Package Log Summary.	Mapped	repair.package-log-summary	alta	medido en el paso 9C: Get-WinUtilPackageLogSummary construye el resumen de paquetes al instalar o desinstalar; la línea 464 anuncia 'Package Log Summary' y el pin incluye la función.
+14	465	winutil	Recent Logs.	Mapped	repair.recent-logs	alta	medido en el paso 9C: Get-WinUtilRecentLogs.ps1 concatena registros de sesión; la línea 465 anuncia 'Recent Logs' y el pin lo implementa.
+14	466	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+14	467	atlas	Atlas Health Check.	Mapped	repair.system-health-check	alta	medido en el paso 9C: Test-AtlasHealth.ps1 + AtlasHealth.ps1 reportan estado del sistema; la línea 467 anuncia 'Atlas Health Check' y el pin lo implementa.
+14	468	atlas	Default Atlas Network.	Mapped	repair.network-adapter-defaults	alta	medido en el paso 9C: Defaults.ps1 escribe '0' en propiedades de ahorro de energía gestionadas de las claves de clase de adaptadores; no ejecuta los comandos netsh de la línea 456 (atlas/package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/Domain/Defaults.ps1:163-186).
+14	469	atlas	Fix Errors 2502 and 2503.	Mapped	repair.windows-installer-errors	alta	medido en el paso 9C: Invoke-AtlasWindowsTempPermissionsRepair repara permisos de TEMP para errores 2502/2503 (Permissions.ps1); la línea 469 anuncia 'Fix Errors 2502 and 2503' y el pin lo implementa.
+14	470	atlas	Fix Explorer Runtime Error.	Mapped	repair.explorer-restart	alta	medido en el paso 9C: taskkill.exe /F /IM explorer.exe en Invoke-WinUtilExplorerUpdate.ps1:37; la línea 470 anuncia 'Fix Explorer Runtime Error' y el pin lo implementa.
+14	471	atlas	Fix Microsoft Store Issues.	Mapped	repair.microsoft-store-reset	alta	medido en el paso 9C: wsreset -i en Update-Windows.ps1:1601 vuelve a registrar frameworks de Store y actualiza la app de compras; la línea 471 anuncia 'Fix Microsoft Store Issues' y el pin lo implementa.
+14	472	atlas	Repair Windows Components.	Mapped	repair.dism-restore-health|repair.sfc-scan	alta	medido en el paso 9C v6: RepairWindowsComponents ejecuta DISM RestoreHealth seguido de sfc /scannow; cada comando se asigna a su capacidad única.
+14	473	atlas	Safe Mode.	Mapped	repair.safe-mode	alta	medido en el paso 9C: la operación SafeMode.ps1 cambia los valores de arranque con bcdedit; el toggle despacha esa operación (atlas/package/Executables/AtlasModules/Scripts/Operations/SafeMode.ps1:3-6).
+14	474	atlas	Telemetry Components.	Mapped	privacy.telemetry.no-telemetry-package	alta	medido en el paso 9C: el toggle Atlas TelemetryComponents elige Add o Remove para el paquete Atlas NoTelemetry (TelemetryComponents.psd1 y TelemetryComponents.ps1); no opera sobre DiagTrack ni equivale al tweak WPFTweaksTelemetry.
+14	475	atlas	Process Explorer Installation and Removal.	Mapped	repair.process-explorer-install-removal|atlas:effect:package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1::<top>#0	alta	medido en el paso 9C v6: repair.process-explorer-install-removal identifica la capacidad atómica; atlas:effect conserva la referencia exacta del pin. ProcessExplorer-Package.ps1 declara instalación, desinstalación y restauración de integración, por lo que la línea 475 queda cubierta sin descartar el ID fuente.
+14	476	atlas	Edge State Detection.	Mapped	repair.edge-state-detection	alta	medido en el paso 9C: Test-EdgeState.cmd invoca Remove-Edge.ps1 con InstallWebView e InstallEdge según el estado detectado (atlas/package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd:82-84).
+14	477	atlas	Winget Trust Verification.	Mapped	repair.winget-trust-verification	alta	medido en el paso 9C: Test-TrustedWinget.ps1 verifica fuente confiable de Winget; la línea 477 anuncia 'Winget Trust Verification' y el pin lo implementa.
+14	478	atlas	Service State Backup.	Mapped	repair.service-state-backup	alta	medido en el paso 9C: Export-AtlasServicesBackup en Invoke-ServicesPhase.ps1:23; la línea 478 anuncia 'Service State Backup' y el pin lo implementa.
+14	479	atlas	Service State Restoration.	Mapped	repair.service-state-restoration	alta	medido en el paso 9C: Invoke-AtlasResetServices envía la operación ResetServices al broker TrustedInstaller (atlas/package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:112).
+15	481	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+15	482	winutil	Instalación mediante WinGet.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	483	winutil	Instalación mediante Chocolatey.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	484	winutil	Actualización de aplicaciones.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	485	winutil	Actualización masiva.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	486	winutil	Desinstalación.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	487	winutil	Selección por categorías.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	488	winutil	Filtros de aplicaciones.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	489	winutil	Aplicaciones portables cuando el paquete lo admite.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	490	winutil	Instalación de aplicaciones APPX.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	491	winutil	Eliminación de aplicaciones APPX.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	492	winutil	Gestión de paquetes provisionados.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	493	winutil	Importación y exportación de selecciones.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	494	winutil	Instalación de herramientas de desarrollo.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	495	winutil	Instalación de utilidades.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	496	winutil	Instalación de navegadores.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	497	winutil	Instalación de herramientas de gaming.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	498	general	WinUtil contiene además un catálogo de aplicaciones muy amplio en applications.json. No lo estoy contando como si cada aplicación fuera una mejora de Windows.	Informative-Header		alta	nota metodologica (regla d del conteo)
+15	499	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+15	500	atlas	Install Software.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	501	atlas	Remove Edge.	Mapped-To-App	winutil:catalog-entry:edge	alta	entrada de applications.json (R3)
+15	502	atlas	Install OpenShell.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	503	atlas	Install OpenShell Theme.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	504	atlas	Install Process Explorer.	Mapped-To-App	winutil:catalog-entry:processexplorer	alta	entrada de applications.json (R3)
+15	505	atlas	Uninstall Process Explorer.	Mapped-To-App	winutil:catalog-entry:processexplorer	alta	entrada de applications.json (R3)
+15	506	atlas	Install Atlas Toolbox.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	507	atlas	Install NVCleanstall.	Mapped-To-App	winutil:catalog-entry:nvclean	alta	entrada de applications.json (R4)
+15	508	atlas	Install Microsoft Copilot cuando se habilita.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	509	atlas	Install Microsoft Store cuando se restaura.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	510	atlas	Winget Trust Verification.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+15	511	atlas	Initialize LibreWolf User.	Mapped-To-App	winutil:catalog-entry:librewolf	alta	entrada de applications.json (R4)
+15	512	atlas	Package Management.	Mapped	atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Appx/Domain/Removal.ps1::Invoke-AtlasAppxPerUserRemoval#0	media	regla R3 del paso 4e: coincide con el ledger
+16	514	winutil	WinUtil	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+16	515	winutil	Compilación de scripts mediante Compile.ps1.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	516	winutil	Inicialización de interfaz WPF.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	517	winutil	Ejecución de tareas en Runspaces.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	518	winutil	Gestión de trabajos en segundo plano.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	519	winutil	Control de ejecución concurrente.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	520	winutil	Aplicación de presets.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	521	winutil	Importación y exportación.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	522	winutil	Seguimiento de operaciones.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	523	winutil	Deshacer ajustes.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	524	winutil	Detección de cambios revertidos.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	525	winutil	Gestión de errores.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	526	winutil	Registro de ejecución.	Absent-At-Pin		media	sonda 'registro de ejecución': atlas=48, winutil=99, patron dudoso
+16	527	atlas	AtlasOS	Informative-Header		alta	encabezado de modo (WinUtil/AtlasOS) de la tabla aplanada
+16	528	atlas	Atlas Manager.	Absent-At-Pin		media	'atlas manager' no existe como codigo ejecutable en el pin
+16	529	atlas	Atlas Playbook.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	530	atlas	Instalación mediante AME Wizard.	Absent-At-Pin		media	'ame wizard' no existe como codigo ejecutable en el pin
+16	531	atlas	Instalación mediante TrustedInstaller.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	532	atlas	TrustedInstaller Broker.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	533	atlas	Install Plan.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	534	atlas	Install Session.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	535	atlas	Installation Phases.	Absent-At-Pin		media	sonda 'Installation Phases': atlas=143, winutil=3, patron dudoso
+16	536	atlas	Pre-Install.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	537	atlas	Environment Phase.	Mapped	atlas:effect:package/Executables/AtlasModules/Scripts/Operations/Remove-OneDriveCurrentUserData.ps1::<top>#3	media	regla R3 del paso 4e: coincide con el ledger
+16	538	atlas	Choices Phase.	Absent-At-Pin		media	sonda 'Choices Phase': atlas=160, winutil=4, patron dudoso
+16	539	atlas	Features Phase.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	540	atlas	Services Phase.	Mapped	atlas:effect:tests/Atlas.Toggles.Tests.ps1::<top>#0	media	regla R3 del paso 4e: coincide con el ledger
+16	541	atlas	Tweaks Phase.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	542	atlas	Components Phase.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	543	atlas	Software Phase.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	544	atlas	Shell Refresh Phase.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	545	atlas	AppX Support Phase.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	546	atlas	Windows Transition.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	547	atlas	ISO Creation.	Absent-At-Pin		media	sonda 'ISO Creation': atlas=38, winutil=3, patron dudoso
+16	548	atlas	ISO Injection.	Absent-At-Pin		media	sonda 'ISO Injection': atlas=0, winutil=6, patron dudoso
+16	549	atlas	Upgrade System.	Absent-At-Pin		media	sonda 'Upgrade System': atlas=1, winutil=0, patron dudoso
+16	550	atlas	New User Initialization.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	551	atlas	Atlas Health.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	552	atlas	Toggle State Persistence.	Mapped	atlas:effect:app/resources/iso/Desktop.ps1::<top>#0|atlas:effect:tests/Atlas.Verify.Tests.ps1::<top>#9	media	regla R3 del paso 4e: coincide con el ledger
+16	553	atlas	Package Verification.	Mapped	atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Appx/Domain/Removal.ps1::Invoke-AtlasAppxPerUserRemoval#0	media	regla R3 del paso 4e: coincide con el ledger
+16	554	atlas	Component Servicing.	Mapped	atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1::Remove-AtlasCbsRepairSourcePolicy#0	media	regla R3 del paso 4e: coincide con el ledger
+16	555	atlas	PowerShell Module Initialization.	Absent-At-Pin		baja	sin candidato en los ledgers y no es requisito EVO: no hay nada que mapear en el pin
+16	556	general	Fuentes de arquitectura y código: Atlas Architecture y WinUtil Specification.	Informative-Header		alta	nota metodologica (regla d del conteo)
+16	557	general	GitHub+1	Informative-Header		alta	nota metodologica (regla d del conteo)
+17	559	general	También hay funcionalidades que no son optimizaciones directas, pero forman parte de las herramientas que debemos estudiar.	Informative-Header		alta	cabecera o nota de la tabla aplanada de la seccion 17
+17	560	general	Funcionalidad	Informative-Header		alta	cabecera o nota de la tabla aplanada de la seccion 17
+17	561	general	WinUtil	Informative-Header		alta	cabecera o nota de la tabla aplanada de la seccion 17
+17	562	general	AtlasOS	Informative-Header		alta	cabecera o nota de la tabla aplanada de la seccion 17
+17	563	general	Perfiles y presets	Absent-At-Pin		media	celda 'Funcionalidad' de la tabla: el pin no tiene creador de USB ni motor de ISO propio; EVO lo implementa de forma nativa
+17	564	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	565	general	Opciones de instalación	EVO-Exclusive		baja	fila de la tabla de la seccion 17 sin implementacion en el pin: la asume EVO
+17	566	general	Restauración de ajustes	EVO-Exclusive		baja	fila de la tabla de la seccion 17 sin implementacion en el pin: la asume EVO
+17	567	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	568	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	569	general	Registro de estados	EVO-Exclusive		baja	fila de la tabla de la seccion 17 sin implementacion en el pin: la asume EVO
+17	570	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	571	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	572	general	Detección de cambios externos	EVO-Exclusive		baja	fila de la tabla de la seccion 17 sin implementacion en el pin: la asume EVO
+17	573	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	574	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	575	general	Informes de entorno	EVO-Exclusive		baja	fila de la tabla de la seccion 17 sin implementacion en el pin: la asume EVO
+17	576	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	577	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	578	general	Instalación de ISO	EVO-Exclusive		baja	fila de la tabla de la seccion 17 sin implementacion en el pin: la asume EVO
+17	579	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	580	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	581	general	Creación de USB	EVO-Exclusive		baja	fila de la tabla de la seccion 17 sin implementacion en el pin: la asume EVO
+17	582	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	583	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	584	general	Reparación de Windows	EVO-Exclusive		baja	fila de la tabla de la seccion 17 sin implementacion en el pin: la asume EVO
+17	585	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	586	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	587	general	Control de privilegios	EVO-Exclusive		baja	fila de la tabla de la seccion 17 sin implementacion en el pin: la asume EVO
+17	588	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	589	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	590	general	Operaciones TrustedInstaller	EVO-Exclusive		baja	fila de la tabla de la seccion 17 sin implementacion en el pin: la asume EVO
+17	591	general	No como motor propio	Absent-At-Pin		alta	fila 'Perfiles y presets': Atlas declara TrustedInstaller, pero en el pin no hay motor propio reutilizable
+17	592	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	593	general	Controles individuales	EVO-Exclusive		baja	fila de la tabla de la seccion 17 sin implementacion en el pin: la asume EVO
+17	594	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	595	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	596	general	Actualización del programa	EVO-Exclusive		baja	fila de la tabla de la seccion 17 sin implementacion en el pin: la asume EVO
+17	597	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	598	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	599	general	Diagnóstico de instalación	EVO-Exclusive		baja	fila de la tabla de la seccion 17 sin implementacion en el pin: la asume EVO
+17	600	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	601	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	602	general	Compatibilidad por versiones	EVO-Exclusive		baja	fila de la tabla de la seccion 17 sin implementacion en el pin: la asume EVO
+17	603	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	604	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	605	general	Automatización	EVO-Exclusive		baja	fila de la tabla de la seccion 17 sin implementacion en el pin: la asume EVO
+17	606	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica
+17	607	general	Sí	Informative-Header		alta	celda de columna (WinUtil/AtlasOS) de la fila 'Perfiles y presets'; no es una operacion atomica

@@ -1,0 +1,354 @@
+{
+   "metadata": {
+      "version": "1.0.0",
+      "schemaVersion": 1,
+      "provenance": "Etapa 22, sección 6 (OPTIMIZACIÓN GAMING). Fuentes: winutil@70c23c80641d7370532af2f619b2842658600842, atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f. Los literales y referencias se leen del pin; ninguno se escribe a mano.",
+      "generatedBy": "etapa 22 (sección 6)"
+   },
+   "capabilities": [
+      {
+         "id": "gaming.background-processes.control",
+         "name": "Controlar procesos en segundo plano",
+         "description": "Muestra los procesos que corren en segundo plano mientras jugás y te deja elegir cuáles pausar o cerrar. Los procesos protegidos del sistema nunca se ofrecen para cerrar.",
+         "sectionId": 6,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [
+            "memory.processes.detect-unneeded"
+         ],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 201 inventario sección 6.",
+         "technicalNote": "Línea 201 inventario sección 6: Control de procesos en segundo plano. Requisito propio de EVO sin origen en los pines. La línea 207 aclara que no son afirmaciones de que Atlas o WinUtil las implementen. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta. NO VERIFICADO: criterio para clasificar un proceso como protegido y mecanismo de pausa/reanudación.",
+         "actions": []
+      },
+      {
+         "id": "gaming.driver-tools.links",
+         "name": "Herramientas de terceros para configurar controladores",
+         "description": "Muestra los enlaces a las páginas de cuatro utilidades de terceros para configurar controladores (AutoGpuAffinity, GoInterruptPolicy, Interrupt Affinity Tool y MSI Utility V3). Solo muestra enlaces: no descarga, instala ni cambia nada.",
+         "sectionId": 6,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Atlas",
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Línea 193 inventario sección 6: Driver Configuration. atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/AutoGpuAffinity.url:2, atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/GoInterruptPolicy.url:2, atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/Interrupt Affinity Tool.url:2, atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/MSI Utility V3.url:2. ledger_refs: atlas:other:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/AutoGpuAffinity.url | atlas:other:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/GoInterruptPolicy.url | atlas:other:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/Interrupt Affinity Tool.url | atlas:other:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/MSI Utility V3.url. Línea 193 inventario sección 6.",
+         "technicalNote": "Línea 193 inventario sección 6: Driver Configuration. Origen: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/AutoGpuAffinity.url:2 (URL=https://github.com/valleyofdoom/AutoGpuAffinity), atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/GoInterruptPolicy.url:2 (URL=https://github.com/spddl/GoInterruptPolicy), atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/Interrupt Affinity Tool.url:2 (URL=https://www.techpowerup.com/download/microsoft-interrupt-affinity-tool), atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasDesktop/6. Advanced Configuration/Driver Configuration/MSI Utility V3.url:2 (URL=https://forums.guru3d.com/threads/windows-line-based-vs-message-signaled-based-interrupts-msi-tool.378044). El pin solo trae accesos directos .url (no registro, no servicios, no scripts). Qué hace cada herramienta NO VERIFICADO (solo se infiere del nombre). Las herramientas de terceros no se redistribuyen: se descargan desde su fuente. Specified porque el motor no tiene acción para abrir enlaces.",
+         "actions": []
+      },
+      {
+         "id": "gaming.fps.compare",
+         "name": "Comparar rendimiento antes y después",
+         "description": "Compara dos registros de rendimiento, por ejemplo uno tomado antes de aplicar ajustes y otro después, y muestra cuánto cambiaron los FPS y el 1 % más bajo. Solo lee los registros.",
+         "sectionId": 6,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [
+            "gaming.fps.log"
+         ],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 206 inventario sección 6.",
+         "technicalNote": "Línea 206 inventario sección 6: Comparación antes/después. Requisito propio de EVO sin origen en los pines. La línea 207 aclara que no son afirmaciones de que Atlas o WinUtil las implementen. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta. NO VERIFICADO: formato del registro y métricas de comparación.",
+         "actions": []
+      },
+      {
+         "id": "gaming.fps.log",
+         "name": "Registrar FPS, tiempo entre cuadros y 1 % más bajo",
+         "description": "Mide mientras jugás los cuadros por segundo, el tiempo entre cuadros (frametime) y el 1 % más bajo (1% lows), y guarda el registro en un archivo. No cambia ajustes del sistema.",
+         "sectionId": 6,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 205 inventario sección 6.",
+         "technicalNote": "Línea 205 inventario sección 6: Registro de FPS, frametime y 1% lows. Requisito propio de EVO sin origen en los pines. La línea 207 aclara que no son afirmaciones de que Atlas o WinUtil las implementen. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta. La captura se hace con PresentMon (ETW), herramienta de terceros con licencia MIT que la decisión de arquitectura permite incluir. NO VERIFICADO: versión y origen de descarga de PresentMon, permisos exactos para capturar ETW y método de cálculo del 1 % más bajo.",
+         "actions": []
+      },
+      {
+         "id": "gaming.game.detect",
+         "name": "Detectar el juego en ejecución",
+         "description": "Reconoce si hay un juego abierto y cuál es, para poder aplicar el perfil que le corresponde. Solo lee información: no cierra ni cambia nada.",
+         "sectionId": 6,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 199 inventario sección 6.",
+         "technicalNote": "Línea 199 inventario sección 6: Detección del juego en ejecución. Requisito propio de EVO sin origen en los pines. La línea 207 aclara que no son afirmaciones de que Atlas o WinUtil las implementen. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta. NO VERIFICADO: cómo se reconoce un juego (lista, carpeta de instalación, pantalla completa o uso de GPU).",
+         "actions": []
+      },
+      {
+         "id": "gaming.prepare.auto",
+         "name": "Preparación automática para jugar",
+         "description": "Cuando detecta que empezó un juego, prepara el equipo: activa el perfil de juego y libera memoria. Solo funciona si lo activás vos, y al terminar el juego deja todo como estaba.",
+         "sectionId": 6,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [
+            "gaming.game.detect",
+            "gaming.profile.enable",
+            "memory.ram.gaming-prepare"
+         ],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 197 inventario sección 6.",
+         "technicalNote": "Línea 197 inventario sección 6: Preparación automática para gaming. Requisito propio de EVO sin origen en los pines. La línea 207 aclara que no son afirmaciones de que Atlas o WinUtil las implementen. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta. NO VERIFICADO: qué pasos exactos incluye la preparación; diseño pendiente. Incorporar no es ejecutar: nada se dispara sin que el usuario lo active.",
+         "actions": []
+      },
+      {
+         "id": "gaming.profile.disable",
+         "name": "Desactivar el perfil de juego",
+         "description": "Quita el perfil de juego y devuelve los ajustes a como estaban antes de activarlo.",
+         "sectionId": 6,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [
+            "gaming.profile.enable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 198 inventario sección 6.",
+         "technicalNote": "Línea 198 inventario sección 6: Perfil Gaming ON/OFF. Requisito propio de EVO sin origen en los pines. La línea 207 aclara que no son afirmaciones de que Atlas o WinUtil las implementen. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta. NO VERIFICADO: mecanismo de guardado del estado anterior; diseño pendiente.",
+         "actions": []
+      },
+      {
+         "id": "gaming.profile.enable",
+         "name": "Activar el perfil de juego",
+         "description": "Aplica los ajustes del perfil de juego y guarda cómo estaba todo antes para poder volver atrás.",
+         "sectionId": 6,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [
+            "gaming.profile.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 198 inventario sección 6.",
+         "technicalNote": "Línea 198 inventario sección 6: Perfil Gaming ON/OFF. Requisito propio de EVO sin origen en los pines. La línea 207 aclara que no son afirmaciones de que Atlas o WinUtil las implementen. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta. NO VERIFICADO: qué ajustes componen el perfil; no se asume ninguno.",
+         "actions": []
+      },
+      {
+         "id": "gaming.profile.per-game",
+         "name": "Perfil personalizado por juego",
+         "description": "Guarda un perfil distinto para cada juego con los ajustes que prefieras y lo usa cuando ese juego se abre.",
+         "sectionId": 6,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [
+            "gaming.game.detect",
+            "gaming.profile.enable"
+         ],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 204 inventario sección 6.",
+         "technicalNote": "Línea 204 inventario sección 6: Perfil personalizado por juego. Requisito propio de EVO sin origen en los pines. La línea 207 aclara que no son afirmaciones de que Atlas o WinUtil las implementen. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta. NO VERIFICADO: dónde se guardan los perfiles y su formato.",
+         "actions": []
+      },
+      {
+         "id": "gaming.secondary-apps.reduce",
+         "name": "Reducir aplicaciones secundarias mientras se juega",
+         "description": "Pausa o cierra de forma temporal las aplicaciones secundarias que elijas mientras jugás y las reanuda al terminar. No desinstala nada. Cerrar una aplicación no recupera lo que no hubieras guardado.",
+         "sectionId": 6,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [
+            "memory.background-apps.manage"
+         ],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 200 inventario sección 6.",
+         "technicalNote": "Línea 200 inventario sección 6: Reducción temporal de aplicaciones secundarias. Requisito propio de EVO sin origen en los pines. La línea 207 aclara que no son afirmaciones de que Atlas o WinUtil las implementen. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta. NO VERIFICADO: qué aplicaciones se pueden pausar y cuáles solo cerrar. Los procesos protegidos del sistema nunca se proponen.",
+         "actions": []
+      },
+      {
+         "id": "gaming.services.suspend",
+         "name": "Suspender servicios de forma temporal",
+         "description": "Detiene de forma temporal los servicios que elijas mientras jugás y los vuelve a iniciar al terminar.",
+         "sectionId": 6,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 202 inventario sección 6.",
+         "technicalNote": "Línea 202 inventario sección 6: Suspensión temporal de servicios seleccionados. Requisito propio de EVO sin origen en los pines. La línea 207 aclara que no son afirmaciones de que Atlas o WinUtil las implementen. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta. NO VERIFICADO: qué servicios se ofrecen; ninguno se propone sin verificar su efecto.",
+         "actions": []
+      },
+      {
+         "id": "gaming.session.restore",
+         "name": "Recuperar el estado anterior al salir del juego",
+         "description": "Al cerrar el juego, reanuda lo que se pausó o detuvo de forma temporal y devuelve los ajustes a como estaban antes de jugar.",
+         "sectionId": 6,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [
+            "memory.session.restore"
+         ],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "Requisito propio de EVO, sin origen en los pines de WinUtil ni de Atlas. Línea 203 inventario sección 6.",
+         "technicalNote": "Línea 203 inventario sección 6: Recuperación del estado anterior al salir del juego. Requisito propio de EVO sin origen en los pines. La línea 207 aclara que no son afirmaciones de que Atlas o WinUtil las implementen. Requiere un módulo propio de EVO detrás de interfaces (acceso al sistema solo por interfaces, REQ-004); el motor todavía no lo ejecuta. NO VERIFICADO: cómo se detecta que el juego terminó. Restaura solo lo que EVO CLEAN cambió en esa sesión.",
+         "actions": []
+      }
+   ]
+}

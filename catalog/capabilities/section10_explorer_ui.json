@@ -1,0 +1,1505 @@
+{
+   "metadata": {
+      "version": "1.0.0",
+      "schemaVersion": 1,
+      "provenance": "Paso 9, seccion 10 (oleada 2). Fuentes: winutil@70c23c80641d7370532af2f619b2842658600842, atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f. Los literales de valor se leen del pin con tools/ledger_extract/build_section10_catalog.py; ninguno se escribe a mano.",
+      "generatedBy": "paso 9 (oleada 2)"
+   },
+   "capabilities": [
+      {
+         "id": "explorer.app-icon-thumbnails.hide",
+         "name": "Quitar el icono de la aplicación sobre las miniaturas",
+         "description": "Pone ShowTypeOverlay=0 para que la miniatura de un archivo no lleve encima el icono de la aplicación que lo abre. Sólo cambia la vista de miniaturas.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/AppIconThumbnail.psd1:11 (estado 'Disable'). Valores tomados del bloque Registry del pin: ShowTypeOverlay=0. Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:toggle:AppIconThumbnail",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "ShowTypeOverlay",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "ShowTypeOverlay en HKCU"
+            }
+         ]
+      },
+      {
+         "id": "explorer.check-boxes.disable",
+         "name": "Quitar las casillas de selección del Explorador",
+         "description": "Pone AutoCheckSelect=0 para que seleccionar varios archivos requiera Ctrl o arrastrar un marco, como en Windows clásico.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/explorer/disable-check-boxes.psd1:5. Valores tomados del bloque Registry del pin: AutoCheckSelect=0. Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:manifest:qol/explorer/disable-check-boxes",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "AutoCheckSelect",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "AutoCheckSelect en HKCU"
+            }
+         ]
+      },
+      {
+         "id": "explorer.compact-view.enable",
+         "name": "Activar la vista compacta del Explorador",
+         "description": "Pone UseCompactMode=1 para reducir el espacio entre elementos de una carpeta. Sólo cambia la densidad visual de la lista.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/CompactView.psd1:11 (estado 'Enable'). Valores tomados del bloque Registry del pin: UseCompactMode=1. Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:toggle:CompactView",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "UseCompactMode",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "UseCompactMode en HKCU"
+            }
+         ]
+      },
+      {
+         "id": "explorer.extract-context-menu.add",
+         "name": "Añadir «Extraer» al menú contextual de los archivos comprimidos",
+         "description": "Quita cuatro CLSID de la lista de extensiones de shell bloqueadas (HKLM Shell Extensions\\Blocked), que es como Windows desactiva el menú «Extraer» de los comprimidos. El estado 'Disable' del pin hace lo contrario: escribe una cadena vacía en esos mismos valores, que es lo que los bloquea.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/ExtractContextMenu.psd1:11 (estado 'Enable'). Valores tomados del bloque Registry del pin: {b8cdcb65-b1bf-4b42-9428-1dfdb7ee92af}=(cadena vacia); {BD472F60-27FA-11cf-B8B4-444553540000}=(cadena vacia); {EE07CEF5-3441-4CFB-870A-4002C724783A}=(cadena vacia); {D12E3394-DE4B-4777-93E9-DF0AC88F8584}=(cadena vacia). Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:toggle:ExtractContextMenu",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Blocked",
+               "valueName": "{b8cdcb65-b1bf-4b42-9428-1dfdb7ee92af}",
+               "value": "",
+               "valueType": "String",
+               "operation": "Delete",
+               "description": "{b8cdcb65-b1bf-4b42-9428-1dfdb7ee92af} en HKLM"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Blocked",
+               "valueName": "{BD472F60-27FA-11cf-B8B4-444553540000}",
+               "value": "",
+               "valueType": "String",
+               "operation": "Delete",
+               "description": "{BD472F60-27FA-11cf-B8B4-444553540000} en HKLM"
+            },
+            {
+               "type": "registry",
+               "order": 3,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Blocked",
+               "valueName": "{EE07CEF5-3441-4CFB-870A-4002C724783A}",
+               "value": "",
+               "valueType": "String",
+               "operation": "Delete",
+               "description": "{EE07CEF5-3441-4CFB-870A-4002C724783A} en HKLM"
+            },
+            {
+               "type": "registry",
+               "order": 4,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Shell Extensions\\Blocked",
+               "valueName": "{D12E3394-DE4B-4777-93E9-DF0AC88F8584}",
+               "value": "",
+               "valueType": "String",
+               "operation": "Delete",
+               "description": "{D12E3394-DE4B-4777-93E9-DF0AC88F8584} en HKLM"
+            }
+         ]
+      },
+      {
+         "id": "explorer.file-extensions.show",
+         "name": "Mostrar las extensiones de archivo",
+         "description": "Pone HideFileExt=0 en el Explorador para que se vea la extensión real de cada archivo (por ejemplo `factura.pdf.exe` en vez de `factura.pdf`). Se deshace con el diario: el valor anterior se guarda antes de escribir. Por que mejora la seguridad: MEJORA la seguridad: mostrar la extension real hace visible un `factura.pdf.exe` que el Explorador oculta por defecto, que es el vector clasico de doble extension. No quita ninguna proteccion y no cambia permisos.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Improves",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1455 (#WPFToggleShowExt, Type=Toggle). Valores tomados de la fuente: HideFileExt=0. Semantica: en un Toggle de WinUtil `Value` es la casilla ENCENDIDA y `OriginalValue` la apagada (functions/private/Invoke-WinUtilTweaks.ps1:34-46, Get-WinUtilToggleStatus.ps1:44). Reversibilidad (ADR-0003): Reversible - el motor guarda el valor previo de cada clave antes de escribir y lo restaura al deshacer. Builds: las cuatro del catalogo (extension de archivo, ocultos, tema, barras, ajuste de ventanas, Bloq Num, busqueda y Vista de tareas son claves que existen en 19045 y en las tres de Windows 11). ledger_refs: winutil:tweak:WPFToggleShowExt R2 (paso 12): SecurityImpact=Improves por: MEJORA la seguridad: mostrar la extension real hace visible un `factura.pdf.exe` que el Explorador oculta por defecto, que es el vector clasico de doble extension. No quita ninguna proteccion y no cambia permisos.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "HideFileExt = 0 en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "HideFileExt",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "0"
+            }
+         ]
+      },
+      {
+         "id": "explorer.gallery.hide",
+         "name": "Ocultar Galería en el Explorador",
+         "description": "Pone System.IsPinnedToNameSpaceTree=0 en el CLSID de Galería para que no aparezca en el panel de navegación. La Galería sigue existiendo: sólo deja de estar anclada.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/Gallery.psd1:11 (estado 'Disable'). Valores tomados del bloque Registry del pin: System.IsPinnedToNameSpaceTree=0.Builds: la Galería del Explorador es una carpeta de Windows 11 (su CLSID {e88865ea-...} no existe en 19045).  Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:toggle:Gallery",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}",
+               "valueName": "System.IsPinnedToNameSpaceTree",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "System.IsPinnedToNameSpaceTree en HKCU"
+            }
+         ]
+      },
+      {
+         "id": "explorer.hidden-files.show",
+         "name": "Mostrar los archivos y carpetas ocultos",
+         "description": "Pone Hidden=1 en el Explorador para que se vean los elementos con atributo oculto. Aumenta lo que se ve, no cambia permisos ni borra nada. Por que mejora la seguridad: MEJORA la seguridad por VISIBILIDAD: el atributo oculto es lo primero que usa el malware para esconderse del usuario. Mostrarlo no concede ni quita acceso (los permisos no cambian) y no borra nada.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Improves",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1483 (#WPFToggleHiddenFiles, Type=Toggle). Valores tomados de la fuente: Hidden=1. Semantica: en un Toggle de WinUtil `Value` es la casilla ENCENDIDA y `OriginalValue` la apagada (functions/private/Invoke-WinUtilTweaks.ps1:34-46, Get-WinUtilToggleStatus.ps1:44). Reversibilidad (ADR-0003): Reversible - el motor guarda el valor previo de cada clave antes de escribir y lo restaura al deshacer. Builds: las cuatro del catalogo (extension de archivo, ocultos, tema, barras, ajuste de ventanas, Bloq Num, busqueda y Vista de tareas son claves que existen en 19045 y en las tres de Windows 11). ledger_refs: winutil:tweak:WPFToggleHiddenFiles R2 (paso 12): SecurityImpact=Improves por: MEJORA la seguridad por VISIBILIDAD: el atributo oculto es lo primero que usa el malware para esconderse del usuario. Mostrarlo no concede ni quita acceso (los permisos no cambian) y no borra nada.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Hidden = 1 en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "Hidden",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "1"
+            }
+         ]
+      },
+      {
+         "id": "explorer.home.hide",
+         "name": "Ocultar Inicio en el Explorador y abrir en Este equipo",
+         "description": "Desancla Inicio del panel de navegación (IsPinnedToNameSpaceTree=0), pone LaunchTo=1 para que el Explorador abra en Este equipo y BORRA la clave HKLM Desktop\\NameSpace\\{f874310e…} tal como la declara el pin (paso 11: el motor ya sabe borrar claves completas con instantánea previa). Deshacer: los dos valores previos y la clave recreada con sus valores, tipos y subclaves tal como estaban.",
+         "sectionId": 10,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "explorer.home.restore"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/Home.psd1:11 (estado 'Disable'). Valores tomados del bloque Registry del pin: BORRAR CLAVE LocalMachine\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903} (DeleteKey del pin); System.IsPinnedToNameSpaceTree=0; LaunchTo=1.Builds: la carpeta Inicio (CLSID {f874310e-...}) y LaunchTo son de Windows 11; 19045 no se declara.  Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. Las claves se borran con instantanea previa del subarbol (valores, tipos y subclaves) que el diario recrea al deshacer; si la instantanea falla o supera el limite, el motor aborta sin borrar (fail-closed). ledger_refs: atlas:toggle:Home",
+         "actions": [
+            {
+               "type": "registryDeleteKey",
+               "order": 1,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}",
+               "recursive": false,
+               "description": "Borrar la clave HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Classes\\CLSID\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}",
+               "valueName": "System.IsPinnedToNameSpaceTree",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "System.IsPinnedToNameSpaceTree en HKCU"
+            },
+            {
+               "type": "registry",
+               "order": 3,
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "LaunchTo",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "LaunchTo en HKCU"
+            }
+         ]
+      },
+      {
+         "id": "explorer.home.restore",
+         "name": "Restaurar Inicio en el Explorador y abrir en Inicio",
+         "description": "Ancla la carpeta Inicio en el panel de navegacion de dos formas a la vez: CREA la clave HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903} (la entrada del panel) y escribe System.IsPinnedToNameSpaceTree=0 en su CLSID de usuario mas LaunchTo=0 para que el Explorador abra en Inicio. Es la inversa exacta de `explorer.home.hide`, que borra esa misma clave. Deshacer: los dos valores previos y la clave creada se borra; si la clave ya existia, la accion de creacion es un no-op.",
+         "sectionId": 10,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "explorer.home.hide"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/Home.psd1:11 (estado 'Enable'). Valores tomados del bloque Registry del pin: BORRAR CLAVE LocalMachine\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903} (DeleteKey del pin); System.IsPinnedToNameSpaceTree=(cadena vacia); LaunchTo=0.Builds: la carpeta Inicio (CLSID {f874310e-...}) y LaunchTo son de Windows 11; 19045 no se declara.  Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:toggle:Home",
+         "actions": [
+            {
+               "type": "registryCreateKey",
+               "order": 1,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}",
+               "description": "Crear la clave HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Classes\\CLSID\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}",
+               "valueName": "System.IsPinnedToNameSpaceTree",
+               "value": "",
+               "valueType": "String",
+               "operation": "Delete",
+               "description": "System.IsPinnedToNameSpaceTree en HKCU"
+            },
+            {
+               "type": "registry",
+               "order": 3,
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "LaunchTo",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "LaunchTo en HKCU"
+            }
+         ]
+      },
+      {
+         "id": "explorer.long-paths.enable",
+         "name": "Activar las rutas largas (más de 260 caracteres)",
+         "description": "Pone LongPathsEnabled=1 en HKLM\\SYSTEM\\CurrentControlSet\\Control\\FileSystem. Quita el límite MAX_PATH para las aplicaciones que lo respetan; las que no, siguen fallando. Requiere reinicio de las aplicaciones afectadas.",
+         "sectionId": 10,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/explorer/enable-long-paths.psd1:5. Valores tomados del bloque Registry del pin: LongPathsEnabled=1. Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:manifest:qol/explorer/enable-long-paths",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "hive": "LocalMachine",
+               "keyPath": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+               "valueName": "LongPathsEnabled",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "LongPathsEnabled en HKLM"
+            }
+         ]
+      },
+      {
+         "id": "explorer.quick-access.hide",
+         "name": "Quitar Acceso rápido del Explorador",
+         "description": "Pone HubMode=1 en HKLM para que el panel de navegación no muestre Acceso rápido.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/QuickAccess.psd1:12 (estado 'Disable'). Valores tomados del bloque Registry del pin: HubMode=1. Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:toggle:QuickAccess",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+               "valueName": "HubMode",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "HubMode en HKLM"
+            }
+         ]
+      },
+      {
+         "id": "explorer.recent-items.disable",
+         "name": "Quitar los elementos recientes del Explorador y del menú Inicio",
+         "description": "Escribe nueve valores de directiva y de usuario para que no se guarden ni se muestren los documentos y programas usados recientemente (Start_TrackDocs, Start_TrackProgs, NoRecentDocsHistory, ClearRecentDocsOnExit y compañía). El pin añade una acción de máquina para la página de Configuración que no es de registro y aquí no se declara. FUERA DE ESTA CAPACIDAD (R1): el pin declara ademas MachineAction Set-AtlasRecentItemsSettingsPage (Interface/RecentItems.psd1:18), que OCULTA la pagina privacy-general de Configuracion escribiendo la directiva SettingsPageVisibility (Atlas.Shell/Domain/SettingsPages.ps1:66-96; RecentItems.ps1:12-20), y UserAction Show-AtlasRecentItemsMessage (:19), que solo muestra un aviso. La directiva es un cambio que PERSISTE y el motor no la declara aqui: ocultar una pagina de Configuracion no es 'quitar los elementos recientes' y ademas comparte clave con system.settings-page-visibility.hide, que escribiria un valor distinto sobre la MISMA SettingsPageVisibility. Por que mejora la seguridad: MEJORA la privacidad: sin historial de documentos y programas recientes, quien use el equipo despues no ve que ficheros y aplicaciones se abrieron. No reduce ninguna proteccion de seguridad; el efecto es sobre el rastro de uso local, y por eso el impacto es `Improves` y no `Neutral`.",
+         "sectionId": 10,
+         "risk": "Low",
+         "securityImpact": "Improves",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/RecentItems.psd1:13 (estado 'Disable'). Valores tomados del bloque Registry del pin: NoStartMenuMFUprogramsList=1; NoInstrumentation=1; ClearRecentDocsOnExit=1; NoRecentDocsHistory=1; ShowOrHideMostUsedApps=2; HideRecentlyAddedApps=1; NoRemoteDestinations=1; Start_TrackProgs=0; Start_TrackDocs=0. Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:toggle:RecentItems R1 (paso 12): el pin hace ADEMAS esto, que NO se declara como accion: el pin declara ademas MachineAction Set-AtlasRecentItemsSettingsPage (Interface/RecentItems.psd1:18), que OCULTA la pagina privacy-general de Configuracion escribiendo la directiva SettingsPageVisibility (Atlas.Shell/Domain/SettingsPages.ps1:66-96; RecentItems.ps1:12-20), y UserAction Show-AtlasRecentItemsMessage (:19), que solo muestra un aviso. La directiva es un cambio que PERSISTE y el motor no la declara aqui: ocultar una pagina de Configuracion no es 'quitar los elementos recientes' y ademas comparte clave con system.settings-page-visibility.hide, que escribiria un valor distinto sobre la MISMA SettingsPageVisibility. Como el efecto del pin no queda expresado entero, State=Specified. R2 (paso 12): SecurityImpact=Improves por: MEJORA la privacidad: sin historial de documentos y programas recientes, quien use el equipo despues no ve que ficheros y aplicaciones se abrieron. No reduce ninguna proteccion de seguridad; el efecto es sobre el rastro de uso local, y por eso el impacto es `Improves` y no `Neutral`.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+               "valueName": "NoStartMenuMFUprogramsList",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "NoStartMenuMFUprogramsList en HKLM"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+               "valueName": "NoInstrumentation",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "NoInstrumentation en HKLM"
+            },
+            {
+               "type": "registry",
+               "order": 3,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+               "valueName": "ClearRecentDocsOnExit",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "ClearRecentDocsOnExit en HKLM"
+            },
+            {
+               "type": "registry",
+               "order": 4,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\Explorer",
+               "valueName": "NoRecentDocsHistory",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "NoRecentDocsHistory en HKLM"
+            },
+            {
+               "type": "registry",
+               "order": 5,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+               "valueName": "ShowOrHideMostUsedApps",
+               "value": "2",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "ShowOrHideMostUsedApps en HKLM"
+            },
+            {
+               "type": "registry",
+               "order": 6,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+               "valueName": "HideRecentlyAddedApps",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "HideRecentlyAddedApps en HKLM"
+            },
+            {
+               "type": "registry",
+               "order": 7,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Explorer",
+               "valueName": "NoRemoteDestinations",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "NoRemoteDestinations en HKLM"
+            },
+            {
+               "type": "registry",
+               "order": 8,
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "Start_TrackProgs",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "Start_TrackProgs en HKCU"
+            },
+            {
+               "type": "registry",
+               "order": 9,
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "Start_TrackDocs",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "Start_TrackDocs en HKCU"
+            }
+         ]
+      },
+      {
+         "id": "explorer.removable-drives.sidebar",
+         "name": "Mostrar las unidades extraíbles en el panel de navegación",
+         "description": "Escribe la cadena «Removable Drives» como valor predeterminado de la clave DelegateFolders\\{F5FB2C77-…} en las dos vistas de registro (64 y WOW6432Node). MEDIDO en el pin (paso 11): las dos DeleteKey de este toggle están en el estado «Disable», que es el CONTRARIO al que declara esta capacidad; incluirlas aquí borraría justo lo que la capacidad enciende, así que no se declaran. El motor ya sabe hacerlas: si una oleada declara la capacidad de ocultarlas, esas dos claves se expresan sin tocar el motor.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/RemovableDrivesInSidebar.psd1:11 (estado 'Enable'). Valores tomados del bloque Registry del pin: (predeterminado)=Removable Drives; (predeterminado)=Removable Drives. Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:toggle:RemovableDrivesInSidebar",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace\\DelegateFolders\\{F5FB2C77-0E2F-4A16-A381-3E560C68BC83}",
+               "valueName": "",
+               "value": "Removable Drives",
+               "valueType": "String",
+               "operation": "Set",
+               "description": "(predeterminado) en HKLM"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Desktop\\NameSpace\\DelegateFolders\\{F5FB2C77-0E2F-4A16-A381-3E560C68BC83}",
+               "valueName": "",
+               "value": "Removable Drives",
+               "valueType": "String",
+               "operation": "Set",
+               "description": "(predeterminado) en HKLM"
+            }
+         ]
+      },
+      {
+         "id": "explorer.shortcut-icon.classic",
+         "name": "Usar la flecha clásica en los accesos directos",
+         "description": "Escribe Shell Icons\u00029 con la flecha clásica de Atlas (ExpandString a un .ico del paquete). El estado «None» del pin usa la flecha en blanco y «Default» borra el valor.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/ShortcutIcon.psd1:11 (estado 'Classic'). Valores tomados del bloque Registry del pin: 29=%SystemRoot%\\AtlasModules\\Other\\Classic.ico,0. Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:toggle:ShortcutIcon",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Shell Icons",
+               "valueName": "29",
+               "value": "%SystemRoot%\\AtlasModules\\Other\\Classic.ico,0",
+               "valueType": "ExpandString",
+               "operation": "Set",
+               "description": "29 en HKLM"
+            }
+         ]
+      },
+      {
+         "id": "explorer.shortcut-text.hide",
+         "name": "Quitar el sufijo «- Acceso directo» de los accesos directos",
+         "description": "Pone ShortcutNameTemplate='\"%s.lnk\"' en NamingTemplates para que un acceso directo nuevo no lleve el sufijo. Sólo afecta a los accesos creados después.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/explorer/remove-shortcut-text.psd1:5. Valores tomados del bloque Registry del pin: ShortcutNameTemplate=\"%s.lnk\". Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:manifest:qol/explorer/remove-shortcut-text",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\NamingTemplates",
+               "valueName": "ShortcutNameTemplate",
+               "value": "\"%s.lnk\"",
+               "valueType": "String",
+               "operation": "Set",
+               "description": "ShortcutNameTemplate en HKCU"
+            }
+         ]
+      },
+      {
+         "id": "ui.context-menu.classic",
+         "name": "Restaurar el menú contextual clásico de Windows 11",
+         "description": "Escribe la cadena vacía en el valor predeterminado de InprocServer32 del CLSID {86ca1aa0-34aa-4e8b-a509-50c905bae2a2}. El menú antiguo sólo se activa cuando ese valor existe y está vacío: con la clave desnuda Windows sigue mostrando el menú compacto. Es exclusivo de Windows 11: en Windows 10 ese CLSID no interviene y por eso no se declara 19045. FUERA DE ESTA CAPACIDAD (R1): en la variante WinUtil el pin hace dos cosas MAS que no se declaran: crea la clave de workaround HKCU\\Software\\Classes\\CLSID\\{51668040-5e31-4023-bbe3-149163bd80f1} con el valor WinUtilClassicContextMenu=1 como marca de propiedad y le anade InprocServer32 con la cadena vacia (functions/private/Set-WinUtilClassicContextMenu.ps1:6-8, 53-72). La accion declarada es la de Atlas (OldContextMenu.psd1:9-13), que escribe el MISMO efecto por la via del CLSID {86ca1aa0-...} y no crea el workaround. El motor ya sabe crear claves (registryCreateKey, paso 12) pero no se declara aqui porque el workaround es especifico de WinUtil y su marca de propiedad existe para que SU deshacer sepa que la creo el.",
+         "sectionId": 10,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/OldContextMenu.psd1:13 (estado 'Enable'). Valores tomados del bloque Registry del pin: (predeterminado)=(cadena vacia). El mismo efecto existe en WinUtil: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1172 invoca functions/private/Set-WinUtilClassicContextMenu.ps1, que escribe el mismo CLSID {86ca1aa0-34aa-4e8b-a509-50c905bae2a2}. Ledger: winutil:tweak:WPFTweaksRightClickMenu (linea 10:326 del inventario, 'Previous Right-Click Menu').Builds: el CLSID {86ca1aa0-34aa-4e8b-a509-50c905bae2a2} es el del menú contextual de Windows 11; Windows 10 no lo usa.  Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:toggle:OldContextMenu R1 (paso 12): el pin hace ADEMAS esto, que NO se declara como accion: en la variante WinUtil el pin hace dos cosas MAS que no se declaran: crea la clave de workaround HKCU\\Software\\Classes\\CLSID\\{51668040-5e31-4023-bbe3-149163bd80f1} con el valor WinUtilClassicContextMenu=1 como marca de propiedad y le anade InprocServer32 con la cadena vacia (functions/private/Set-WinUtilClassicContextMenu.ps1:6-8, 53-72). La accion declarada es la de Atlas (OldContextMenu.psd1:9-13), que escribe el MISMO efecto por la via del CLSID {86ca1aa0-...} y no crea el workaround. El motor ya sabe crear claves (registryCreateKey, paso 12) pero no se declara aqui porque el workaround es especifico de WinUtil y su marca de propiedad existe para que SU deshacer sepa que la creo el. Como el efecto del pin no queda expresado entero, State=Specified.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32",
+               "valueName": "",
+               "value": "",
+               "valueType": "String",
+               "operation": "Set",
+               "description": "(predeterminado) en HKCU"
+            }
+         ]
+      },
+      {
+         "id": "ui.lockscreen.hide",
+         "name": "Omitir la pantalla de bloqueo",
+         "description": "Pone NoLockScreen=1 en la directiva de Personalización (HKLM): al arrancar y al despertar se va directo al inicio de sesión. No desactiva el bloqueo de sesión ni el apagado de pantalla. Se valoró declararla SecurityImpact=Reduces y se descartó: la capa que se quita es la imagen de fondo del bloqueo, no la autenticación (Win+L sigue pidiendo credenciales y la sesión se bloquea igual). Con Reduces el motor obligaría a riesgo >= Medium y a punto de restauración, lo que sería desproporcionado para escribir un valor de HKCU; queda declarado como pregunta abierta del paso 9, no escondido.",
+         "sectionId": 10,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1795 (#WPFToggleDisableLockscreen, Type=Toggle). Valores tomados de la fuente: NoLockScreen=1. Semantica: en un Toggle de WinUtil `Value` es la casilla ENCENDIDA y `OriginalValue` la apagada (functions/private/Invoke-WinUtilTweaks.ps1:34-46, Get-WinUtilToggleStatus.ps1:44). Reversibilidad (ADR-0003): Reversible - el motor guarda el valor previo de cada clave antes de escribir y lo restaura al deshacer. Privilegio Admin por escribir en HKLM. Builds: las cuatro del catalogo (extension de archivo, ocultos, tema, barras, ajuste de ventanas, Bloq Num, busqueda y Vista de tareas son claves que existen en 19045 y en las tres de Windows 11). ledger_refs: winutil:tweak:WPFToggleDisableLockscreen",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "NoLockScreen = 1 en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Personalization",
+               "valueName": "NoLockScreen",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "1"
+            }
+         ]
+      },
+      {
+         "id": "ui.logon.acrylic-blur",
+         "name": "Quitar el desenfoque acrílico de la pantalla de inicio de sesión",
+         "description": "Pone DisableAcrylicBackgroundOnLogon=0 en HKLM, que es el estado que mantiene el desenfoque acrílico del fondo de la pantalla de inicio de sesión. La casilla de WinUtil se llama 'Logon Screen Acrylic Blur' y su eje es el contrario: barra apagada = 0 = desenfoque activo.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1777 (#WPFToggleLoginBlur, Type=Toggle). Valores tomados de la fuente: DisableAcrylicBackgroundOnLogon=0. Semantica: en un Toggle de WinUtil `Value` es la casilla ENCENDIDA y `OriginalValue` la apagada (functions/private/Invoke-WinUtilTweaks.ps1:34-46, Get-WinUtilToggleStatus.ps1:44). Reversibilidad (ADR-0003): Reversible - el motor guarda el valor previo de cada clave antes de escribir y lo restaura al deshacer. Privilegio Admin por escribir en HKLM. Builds: las cuatro del catalogo (extension de archivo, ocultos, tema, barras, ajuste de ventanas, Bloq Num, busqueda y Vista de tareas son claves que existen en 19045 y en las tres de Windows 11). ledger_refs: winutil:tweak:WPFToggleLoginBlur",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "DisableAcrylicBackgroundOnLogon = 0 en HKLM",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+               "valueName": "DisableAcrylicBackgroundOnLogon",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "0"
+            }
+         ]
+      },
+      {
+         "id": "ui.notifications.center-hide",
+         "name": "Quitar el Centro de notificaciones",
+         "description": "Pone DisableNotificationCenter=1 y ToastEnabled=0. El primer valor es una directiva de usuario; el segundo apaga los avisos emergentes. No cambia qué aplicaciones pueden notificar, sólo si se muestran.",
+         "sectionId": 10,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1116 (#WPFTweaksDisableNotifications, Type=sin Type). Valores tomados de la fuente: DisableNotificationCenter=1; ToastEnabled=0. Semantica: en un Toggle de WinUtil `Value` es la casilla ENCENDIDA y `OriginalValue` la apagada (functions/private/Invoke-WinUtilTweaks.ps1:34-46, Get-WinUtilToggleStatus.ps1:44). Reversibilidad (ADR-0003): Reversible - el motor guarda el valor previo de cada clave antes de escribir y lo restaura al deshacer. Builds: las cuatro del catalogo (extension de archivo, ocultos, tema, barras, ajuste de ventanas, Bloq Num, busqueda y Vista de tareas son claves que existen en 19045 y en las tres de Windows 11). ledger_refs: winutil:tweak:WPFTweaksDisableNotifications",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "DisableNotificationCenter = 1 en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Policies\\Microsoft\\Windows\\Explorer",
+               "valueName": "DisableNotificationCenter",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "1"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "ToastEnabled = 0 en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications",
+               "valueName": "ToastEnabled",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "0"
+            }
+         ]
+      },
+      {
+         "id": "ui.numlock.startup",
+         "name": "Activar Bloq Num al iniciar sesión",
+         "description": "Pone InitialKeyboardIndicators='2' en HKU\\.Default y en HKCU. Afecta al estado de la tecla Bloq Num en el siguiente inicio de sesión, no al teclado en uso.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1661 (#WPFToggleNumLock, Type=Toggle). Valores tomados de la fuente: InitialKeyboardIndicators=2; InitialKeyboardIndicators=2. Semantica: en un Toggle de WinUtil `Value` es la casilla ENCENDIDA y `OriginalValue` la apagada (functions/private/Invoke-WinUtilTweaks.ps1:34-46, Get-WinUtilToggleStatus.ps1:44). Reversibilidad (ADR-0003): Reversible - el motor guarda el valor previo de cada clave antes de escribir y lo restaura al deshacer. Builds: las cuatro del catalogo (extension de archivo, ocultos, tema, barras, ajuste de ventanas, Bloq Num, busqueda y Vista de tareas son claves que existen en 19045 y en las tres de Windows 11). ledger_refs: winutil:tweak:WPFToggleNumLock",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "InitialKeyboardIndicators = 2 en HKU",
+               "hive": "Users",
+               "keyPath": ".Default\\Control Panel\\Keyboard",
+               "valueName": "InitialKeyboardIndicators",
+               "operation": "Set",
+               "valueType": "String",
+               "value": "2"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "InitialKeyboardIndicators = 2 en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "Control Panel\\Keyboard",
+               "valueName": "InitialKeyboardIndicators",
+               "operation": "Set",
+               "valueType": "String",
+               "value": "2"
+            }
+         ]
+      },
+      {
+         "id": "ui.scrollbars.always-visible",
+         "name": "Mantener las barras de desplazamiento siempre visibles",
+         "description": "Pone DynamicScrollbars=0 para que Windows no oculte las barras de desplazamiento cuando no se usan. Útil con ratón y en pantallas táctiles donde el gesto no es evidente.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1571 (#WPFToggleScrollbars, Type=Toggle). Valores tomados de la fuente: DynamicScrollbars=0. Semantica: en un Toggle de WinUtil `Value` es la casilla ENCENDIDA y `OriginalValue` la apagada (functions/private/Invoke-WinUtilTweaks.ps1:34-46, Get-WinUtilToggleStatus.ps1:44). Reversibilidad (ADR-0003): Reversible - el motor guarda el valor previo de cada clave antes de escribir y lo restaura al deshacer. Builds: las cuatro del catalogo (extension de archivo, ocultos, tema, barras, ajuste de ventanas, Bloq Num, busqueda y Vista de tareas son claves que existen en 19045 y en las tres de Windows 11). ledger_refs: winutil:tweak:WPFToggleScrollbars",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "DynamicScrollbars = 0 en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "Control Panel\\Accessibility",
+               "valueName": "DynamicScrollbars",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "0"
+            }
+         ]
+      },
+      {
+         "id": "ui.snap-layouts.disable",
+         "name": "Desactivar los diseños de acoplado",
+         "description": "Pone EnableSnapAssistFlyout=0 y EnableSnapBar=0 para que al pasar el ratón por el botón de maximizar no aparezcan los diseños de acoplado ni la barra de acoplar.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/SnapLayouts.psd1:11 (estado 'Disable'). Valores tomados del bloque Registry del pin: EnableSnapAssistFlyout=0; EnableSnapBar=0. Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:toggle:SnapLayouts",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "EnableSnapAssistFlyout",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "EnableSnapAssistFlyout en HKCU"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "EnableSnapBar",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "EnableSnapBar en HKCU"
+            }
+         ]
+      },
+      {
+         "id": "ui.snapping.windows",
+         "name": "Activar el ajuste de ventanas",
+         "description": "Pone WindowArrangementActive=1 (valor de tipo String en el pin) para que arrastrar una ventana al borde la ajuste a media pantalla o a una esquina.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1687 (#WPFToggleWindowSnapping, Type=Toggle). Valores tomados de la fuente: WindowArrangementActive=1. Semantica: en un Toggle de WinUtil `Value` es la casilla ENCENDIDA y `OriginalValue` la apagada (functions/private/Invoke-WinUtilTweaks.ps1:34-46, Get-WinUtilToggleStatus.ps1:44). Reversibilidad (ADR-0003): Reversible - el motor guarda el valor previo de cada clave antes de escribir y lo restaura al deshacer. Builds: las cuatro del catalogo (extension de archivo, ocultos, tema, barras, ajuste de ventanas, Bloq Num, busqueda y Vista de tareas son claves que existen en 19045 y en las tres de Windows 11). ledger_refs: winutil:tweak:WPFToggleWindowSnapping",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "WindowArrangementActive = 1 en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "Control Panel\\Desktop",
+               "valueName": "WindowArrangementActive",
+               "operation": "Set",
+               "valueType": "String",
+               "value": "1"
+            }
+         ]
+      },
+      {
+         "id": "ui.taskbar.end-task",
+         "name": "Añadir «Finalizar tarea» al menú contextual de la barra de tareas",
+         "description": "Pone TaskbarEndTask=1 en TaskbarDeveloperSettings. Añade una opción al menú de la barra de tareas para cerrar un programa colgado sin abrir el Administrador de tareas. No finaliza nada por sí sola.",
+         "sectionId": 10,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:920 (#WPFTweaksEndTaskOnTaskbar, Type=sin Type). Valores tomados de la fuente: TaskbarEndTask=1. Semantica: en un Toggle de WinUtil `Value` es la casilla ENCENDIDA y `OriginalValue` la apagada (functions/private/Invoke-WinUtilTweaks.ps1:34-46, Get-WinUtilToggleStatus.ps1:44). Reversibilidad (ADR-0003): Reversible - el motor guarda el valor previo de cada clave antes de escribir y lo restaura al deshacer. Builds: TaskbarEndTask no existe en 19045 (Windows 10) y en las primeras builds de Windows 11 tampoco; se limita a las builds del catálogo que lo leen (22631, 26100 y 26200).ledger_refs: winutil:tweak:WPFTweaksEndTaskOnTaskbar",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "TaskbarEndTask = 1 en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+               "valueName": "TaskbarEndTask",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "1"
+            }
+         ]
+      },
+      {
+         "id": "ui.taskbar.icons-centered",
+         "name": "Centrar los iconos de la barra de tareas",
+         "description": "Pone TaskbarAl=1 (iconos centrados). Es la alineación por defecto de Windows 11: TaskbarAl no existe antes de 22000.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1874 (#WPFToggleTaskbarAlignment, Type=Toggle). Valores tomados de la fuente: TaskbarAl=1. Semantica: en un Toggle de WinUtil `Value` es la casilla ENCENDIDA y `OriginalValue` la apagada (functions/private/Invoke-WinUtilTweaks.ps1:34-46, Get-WinUtilToggleStatus.ps1:44). Reversibilidad (ADR-0003): Reversible - el motor guarda el valor previo de cada clave antes de escribir y lo restaura al deshacer. Builds: TaskbarAl (centrado de iconos de la barra) sólo existe en Windows 11; en 19045 la clave se escribe pero Explorer no la lee, así que la capacidad no se ofrece ahí.ledger_refs: winutil:tweak:WPFToggleTaskbarAlignment",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "TaskbarAl = 1 en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "TaskbarAl",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "1"
+            }
+         ]
+      },
+      {
+         "id": "ui.taskbar.search-icon",
+         "name": "Mostrar el icono de búsqueda en la barra de tareas",
+         "description": "Pone SearchboxTaskbarMode=1. Sólo controla si el cuadro de búsqueda se muestra como icono en la barra; no cambia el motor de búsqueda.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1902 (#WPFToggleTaskbarSearch, Type=Toggle). Valores tomados de la fuente: SearchboxTaskbarMode=1. Semantica: en un Toggle de WinUtil `Value` es la casilla ENCENDIDA y `OriginalValue` la apagada (functions/private/Invoke-WinUtilTweaks.ps1:34-46, Get-WinUtilToggleStatus.ps1:44). Reversibilidad (ADR-0003): Reversible - el motor guarda el valor previo de cada clave antes de escribir y lo restaura al deshacer. Builds: las cuatro del catalogo (extension de archivo, ocultos, tema, barras, ajuste de ventanas, Bloq Num, busqueda y Vista de tareas son claves que existen en 19045 y en las tres de Windows 11). ledger_refs: winutil:tweak:WPFToggleTaskbarSearch",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "SearchboxTaskbarMode = 1 en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+               "valueName": "SearchboxTaskbarMode",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "1"
+            }
+         ]
+      },
+      {
+         "id": "ui.taskbar.task-view-button",
+         "name": "Mostrar el botón Vista de tareas",
+         "description": "Pone ShowTaskViewButton=1 para que el botón de Vista de tareas aparezca en la barra. El atajo Win+Tab sigue funcionando se muestre o no el botón.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1920 (#WPFToggleTaskView, Type=Toggle). Valores tomados de la fuente: ShowTaskViewButton=1. Semantica: en un Toggle de WinUtil `Value` es la casilla ENCENDIDA y `OriginalValue` la apagada (functions/private/Invoke-WinUtilTweaks.ps1:34-46, Get-WinUtilToggleStatus.ps1:44). Reversibilidad (ADR-0003): Reversible - el motor guarda el valor previo de cada clave antes de escribir y lo restaura al deshacer. Builds: las cuatro del catalogo (extension de archivo, ocultos, tema, barras, ajuste de ventanas, Bloq Num, busqueda y Vista de tareas son claves que existen en 19045 y en las tres de Windows 11). ledger_refs: winutil:tweak:WPFToggleTaskView",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "ShowTaskViewButton = 1 en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "ShowTaskViewButton",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "1"
+            }
+         ]
+      },
+      {
+         "id": "ui.theme.dark",
+         "name": "Activar el tema oscuro de Windows",
+         "description": "Pone AppsUseLightTheme=0 y SystemUsesLightTheme=0: el sistema y las aplicaciones que siguen el tema del sistema pasan a oscuro. Sólo estética; el diario guarda los dos valores previos.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1413 (#WPFToggleDarkMode, Type=Toggle). Valores tomados de la fuente: AppsUseLightTheme=0; SystemUsesLightTheme=0. Semantica: en un Toggle de WinUtil `Value` es la casilla ENCENDIDA y `OriginalValue` la apagada (functions/private/Invoke-WinUtilTweaks.ps1:34-46, Get-WinUtilToggleStatus.ps1:44). Reversibilidad (ADR-0003): Reversible - el motor guarda el valor previo de cada clave antes de escribir y lo restaura al deshacer. Builds: las cuatro del catalogo (extension de archivo, ocultos, tema, barras, ajuste de ventanas, Bloq Num, busqueda y Vista de tareas son claves que existen en 19045 y en las tres de Windows 11). ledger_refs: winutil:tweak:WPFToggleDarkMode",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "AppsUseLightTheme = 0 en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+               "valueName": "AppsUseLightTheme",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "0"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "SystemUsesLightTheme = 0 en HKCU",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize",
+               "valueName": "SystemUsesLightTheme",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "0"
+            }
+         ]
+      },
+      {
+         "id": "ui.verbose-messages.enable",
+         "name": "Mostrar mensajes detallados durante el arranque y el apagado",
+         "description": "Pone verbosestatus=1 en la directiva del sistema: en vez de «Espere…» se ve qué está haciendo Windows. Sólo informa; no cambia el arranque.",
+         "sectionId": 10,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/VerboseMessages.psd1:11 (estado 'Enable'). Valores tomados del bloque Registry del pin: verbosestatus=1. Variante WinUtil: winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1511 (#WPFToggleVerboseLogon, Type=Toggle). Valores tomados de la fuente: VerboseStatus=1. ledger_refs: winutil:tweak:WPFToggleVerboseLogon Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:toggle:VerboseMessages",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Policies\\System",
+               "valueName": "verbosestatus",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "verbosestatus en HKLM"
+            }
+         ]
+      },
+      {
+         "id": "ui.visual-effects.minimal",
+         "name": "Reducir las animaciones de la interfaz",
+         "description": "Aplica el conjunto de efectos visuales de Atlas: menos animaciones en la barra de tareas, menús y vistas en miniatura, y Desenfoque/Peek apagados. Incluye UserPreferencesMask, un binario de 8 bytes que se escribe tal cual viene del pin (base64 en el catálogo). El pin pide cerrar sesión para que surta efecto completo; el motor no puede hacerlo por ti.",
+         "sectionId": 10,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "performance.visual-effects.best-performance"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Interface/Animation.psd1:11 (estado 'Disable'). Valores tomados del bloque Registry del pin: FontSmoothing=2; UserPreferencesMask=kBIDgBAAAAA=; DragFullWindows=1; MinAnimate=0; ListviewAlphaSelect=1; IconsOnly=0; TaskbarAnimations=0; ListviewShadow=1; VisualFXSetting=3; EnableAeroPeek=0; AlwaysHibernateThumbnails=0. Reversibilidad (ADR-0003): Reversible - valores de registro con valor previo guardado por el motor. ledger_refs: atlas:toggle:Animation",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "hive": "CurrentUser",
+               "keyPath": "Control Panel\\Desktop",
+               "valueName": "FontSmoothing",
+               "value": "2",
+               "valueType": "String",
+               "operation": "Set",
+               "description": "FontSmoothing en HKCU"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "hive": "CurrentUser",
+               "keyPath": "Control Panel\\Desktop",
+               "valueName": "UserPreferencesMask",
+               "value": "kBIDgBAAAAA=",
+               "valueType": "Binary",
+               "operation": "Set",
+               "description": "UserPreferencesMask en HKCU"
+            },
+            {
+               "type": "registry",
+               "order": 3,
+               "hive": "CurrentUser",
+               "keyPath": "Control Panel\\Desktop",
+               "valueName": "DragFullWindows",
+               "value": "1",
+               "valueType": "String",
+               "operation": "Set",
+               "description": "DragFullWindows en HKCU"
+            },
+            {
+               "type": "registry",
+               "order": 4,
+               "hive": "CurrentUser",
+               "keyPath": "Control Panel\\Desktop\\WindowMetrics",
+               "valueName": "MinAnimate",
+               "value": "0",
+               "valueType": "String",
+               "operation": "Set",
+               "description": "MinAnimate en HKCU"
+            },
+            {
+               "type": "registry",
+               "order": 5,
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "ListviewAlphaSelect",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "ListviewAlphaSelect en HKCU"
+            },
+            {
+               "type": "registry",
+               "order": 6,
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "IconsOnly",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "IconsOnly en HKCU"
+            },
+            {
+               "type": "registry",
+               "order": 7,
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "TaskbarAnimations",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "TaskbarAnimations en HKCU"
+            },
+            {
+               "type": "registry",
+               "order": 8,
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+               "valueName": "ListviewShadow",
+               "value": "1",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "ListviewShadow en HKCU"
+            },
+            {
+               "type": "registry",
+               "order": 9,
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects",
+               "valueName": "VisualFXSetting",
+               "value": "3",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "VisualFXSetting en HKCU"
+            },
+            {
+               "type": "registry",
+               "order": 10,
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\DWM",
+               "valueName": "EnableAeroPeek",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "EnableAeroPeek en HKCU"
+            },
+            {
+               "type": "registry",
+               "order": 11,
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\DWM",
+               "valueName": "AlwaysHibernateThumbnails",
+               "value": "0",
+               "valueType": "DWord",
+               "operation": "Set",
+               "description": "AlwaysHibernateThumbnails en HKCU"
+            }
+         ]
+      }
+   ]
+}

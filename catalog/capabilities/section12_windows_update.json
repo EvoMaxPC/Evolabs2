@@ -1,0 +1,975 @@
+{
+   "metadata": {
+      "version": "1.0.0",
+      "schemaVersion": 1,
+      "provenance": "Etapa 8 Parte B, sección 12 (Windows Update y Mantenimiento). Fuentes: winutil@70c23c80641d7370532af2f619b2842658600842, atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f. Los literales y las referencias se leen del pin con tools/ledger_extract/build_section12_catalog.py; ninguno se escribe a mano.",
+      "generatedBy": "etapa 8 Parte B (sección 12)"
+   },
+   "capabilities": [
+      {
+         "id": "services.atlas.cbs-repair-source-policy",
+         "name": "Configurar el origen de reparación de Windows",
+         "description": "Modifica la configuración que Windows usa para localizar archivos necesarios al reparar sus componentes.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1::Remove-AtlasCbsRepairSourcePolicy#0. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1::Remove-AtlasCbsRepairSourcePolicy#0. Línea 423 inventario sección 12.",
+         "technicalNote": "Línea 423 inventario sección 12 (regla R3 del paso 4e): coincide con el ledger de conciliación. Capacidad preexistente de la Etapa 8.",
+         "actions": []
+      },
+      {
+         "id": "updates.cbs-repair-source",
+         "name": "Reparar el almacén de componentes de Windows",
+         "description": "Comprueba y repara los componentes de Windows y sus archivos del sistema.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1::Remove-AtlasCbsRepairSourcePolicy#0. Líneas 419, 422, 423 inventario sección 12.",
+         "technicalNote": "Efectos NO expresables por el motor (2D): DISM (RepairWindowsComponents.ps1:11), sfc (RepairWindowsComponents.ps1:20).",
+         "actions": []
+      },
+      {
+         "id": "updates.defer-feature-updates",
+         "name": "Aplazar actualizaciones de características",
+         "description": "Configura DeferFeatureUpdates=1 y DeferFeatureUpdatesPeriodInDays=365 para aplazar actualizaciones de características de Windows. Aplazar actualizaciones de seguridad implica Reduces.",
+         "sectionId": 12,
+         "risk": "Medium",
+         "securityImpact": "Reduces",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json (Invoke-WPFUpdatessecurity.ps1). ledger_refs: winutil:tweak:WPFTweaksDeferFeatureUpdates. Línea 413 inventario sección 12.",
+         "technicalNote": "Línea 413 inventario sección 12: Disable Feature Updates. SecurityImpact=Reduces porque aplazar actualizaciones de características deja de recibir parches de seguridad asociados.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "DeferFeatureUpdates=1 (aplazar características)",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+               "valueName": "DeferFeatureUpdates",
+               "operation": "Set",
+               "value": "1",
+               "valueType": "DWord"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "DeferFeatureUpdatesPeriodInDays=365",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+               "valueName": "DeferFeatureUpdatesPeriodInDays",
+               "operation": "Set",
+               "value": "365",
+               "valueType": "DWord"
+            }
+         ]
+      },
+      {
+         "id": "updates.defer-quality-updates",
+         "name": "Aplazar actualizaciones de calidad",
+         "description": "Configura DeferQualityUpdates=1 y DeferQualityUpdatesPeriodInDays=4 para aplazar actualizaciones de calidad de Windows. Aplazar actualizaciones de seguridad implica Reduces.",
+         "sectionId": 12,
+         "risk": "Medium",
+         "securityImpact": "Reduces",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json (Invoke-WPFUpdatessecurity.ps1). ledger_refs: winutil:tweak:WPFTweaksDeferQualityUpdates. Línea 413 inventario sección 12 (relacionada).",
+         "technicalNote": "Línea 413 inventario sección 12 (relacionada): aplazar actualizaciones de calidad. SecurityImpact=Reduces.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "DeferQualityUpdates=1 (aplazar calidad)",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+               "valueName": "DeferQualityUpdates",
+               "operation": "Set",
+               "value": "1",
+               "valueType": "DWord"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "DeferQualityUpdatesPeriodInDays=4",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+               "valueName": "DeferQualityUpdatesPeriodInDays",
+               "operation": "Set",
+               "value": "4",
+               "valueType": "DWord"
+            }
+         ]
+      },
+      {
+         "id": "updates.delivery-optimization",
+         "name": "Desactivar Entrega Optimizada",
+         "description": "Establece DODownloadMode=0 para desactivar la entrega de actualizaciones entre pares (Delivery Optimization). Reversible: el diario restaura el valor previo.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json (Invoke-WPFUpdatesdisable.ps1 / Invoke-WPFUpdatessecurity.ps1). ledger_refs: winutil:tweak:WPFTweaksDeliveryOptimization. Líneas 402 y 416 inventario sección 12.",
+         "technicalNote": "Líneas 402 y 416 inventario sección 12: Delivery Optimization. Efecto expresible como registro (Set-ItemProperty DODownloadMode=0).",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "DODownloadMode=0 (desactivar Delivery Optimization)",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\DeliveryOptimization\\Config",
+               "valueName": "DODownloadMode",
+               "operation": "Set",
+               "value": "0",
+               "valueType": "DWord"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "DODownloadMode=0 (Directiva de grupo Delivery Optimization)",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\DeliveryOptimization",
+               "valueName": "DODownloadMode",
+               "operation": "Set",
+               "value": "0",
+               "valueType": "DWord"
+            }
+         ]
+      },
+      {
+         "id": "updates.disable-insider",
+         "name": "Desactivar actualizaciones Insider",
+         "description": "Borra la clave de registro WindowsSelfHost que inscribe el equipo en el programa Windows Insider. Reversible: el diario guarda el estado previo de la clave.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json (Invoke-WPFFixesUpdate.ps1). ledger_refs: winutil:feature:WPFFixesUpdate. Línea 414 inventario sección 12.",
+         "technicalNote": "Línea 414 inventario sección 12: Disable Insider Updates. Efecto expresible como registroDeleteKey (borrar clave WindowsSelfHost).",
+         "actions": [
+            {
+               "type": "registryDeleteKey",
+               "order": 1,
+               "description": "Borrar clave WindowsSelfHost (Insider)",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\WindowsSelfHost"
+            }
+         ]
+      },
+      {
+         "id": "updates.disable-nagging",
+         "name": "Desactivar notificaciones de actualización",
+         "description": "Desactiva las notificaciones y ofertas de actualización de Windows Update (nagging). Reversible.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/tweaks.manifest.psd1. ledger_refs: atlas:effect:windows-update/disable-nagging. Línea 415 inventario sección 12.",
+         "technicalNote": "Línea 415 inventario sección 12: Disable Update Nagging. Efecto expresible como registro (Set-ItemProperty).",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Desactivar nagging de Windows Update",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate\\UX\\Settings",
+               "valueName": "IsUxOptIn",
+               "operation": "Set",
+               "value": "0",
+               "valueType": "DWord"
+            }
+         ]
+      },
+      {
+         "id": "updates.exclude-wu-drivers",
+         "name": "Excluir controladores de Windows Update",
+         "description": "Configura ExcludeWUDriversInQualityUpdate=1 para excluir los controladores de las actualizaciones de calidad de Windows Update. Reversible.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json (Invoke-WPFUpdatessecurity.ps1). ledger_refs: winutil:tweak:WPFTweaksExcludeWUDrivers. Línea 418 inventario sección 12.",
+         "technicalNote": "Línea 418 inventario sección 12: Update Drivers. Efecto expresible como registro (Set-ItemProperty).",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "ExcludeWUDriversInQualityUpdate=1",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+               "valueName": "ExcludeWUDriversInQualityUpdate",
+               "operation": "Set",
+               "value": "1",
+               "valueType": "DWord"
+            }
+         ]
+      },
+      {
+         "id": "updates.feature-install",
+         "name": "Instalar características de Windows",
+         "description": "Instala características y componentes opcionales de Windows.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json (WPFFeatureInstall, Invoke-WinUtilFeatureInstall). ledger_refs: winutil:feature:WPFFeatureInstall. Línea 404 inventario sección 12.",
+         "technicalNote": "Línea 404 inventario sección 12: Feature Installation. Efecto NO expresable por el motor (2D): instalación de características vía DISM/comando (Invoke-WinUtilFeatureInstall.ps1).",
+         "actions": []
+      },
+      {
+         "id": "updates.msrt-telemetry.disable",
+         "name": "Desactivar telemetría de MSRT",
+         "description": "Establece DontReportInfectionInformation=1, HeartbeatTrackingIndex=0 y SpyNetReportingLocation vacío para detener el informe de infección y el latido del MSRT a Microsoft. Reversible.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-msrt-telemetry.psd1. ledger_refs: atlas:manifest:qol/windows-update/disable-msrt-telemetry. Línea 417 inventario sección 12.",
+         "technicalNote": "Línea 417 inventario sección 12: Disable MSRT Telemetry. Efecto expresible como registro (Set-ItemProperty/DeleteItemValue) vía disable-msrt-telemetry.psd1:6-8.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "DontReportInfectionInformation=1",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\MRT",
+               "valueName": "DontReportInfectionInformation",
+               "operation": "Set",
+               "value": "1",
+               "valueType": "DWord"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "HeartbeatTrackingIndex=0",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\RemovalTools\\MpGears",
+               "valueName": "HeartbeatTrackingIndex",
+               "operation": "Set",
+               "value": "0",
+               "valueType": "DWord"
+            },
+            {
+               "type": "registry",
+               "order": 3,
+               "description": "SpyNetReportingLocation vacío (MultiString)",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\RemovalTools\\MpGears",
+               "valueName": "SpyNetReportingLocation",
+               "operation": "Set",
+               "value": "",
+               "valueType": "MultiString"
+            }
+         ]
+      },
+      {
+         "id": "updates.no-auto-reboot",
+         "name": "Evitar reinicios automáticos con una sesión abierta",
+         "description": "Evita que el equipo se despierte para instalar actualizaciones y bloquea los reinicios automáticos mientras haya una sesión iniciada cuando la instalación está programada. Reversible.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-auto-reboot.psd1:8,11. ledger_refs: atlas:manifest:qol/windows-update/disable-auto-reboot. Línea 411 inventario sección 12; valores medidos en disable-auto-reboot.psd1:8,11 (AUPowerManagement=0; NoAutoRebootWithLoggedOnUsers=1).",
+         "technicalNote": "Línea 411 inventario sección 12: Disable Automatic Reboot. El pin Atlas declara dos valores de registro bajo HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU: AUPowerManagement=0 (disable-auto-reboot.psd1:8) y NoAutoRebootWithLoggedOnUsers=1 (disable-auto-reboot.psd1:11); el catálogo los expresa como Set=0 y Set=1 (no RemoveEntry/Delete). El comentario de origen indica que el segundo valor solo aplica a instalaciones automáticas programadas (AUOptions=4).",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Establece AUPowerManagement=0 (no despertar para instalar)",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+               "valueName": "AUPowerManagement",
+               "operation": "Set",
+               "value": "0",
+               "valueType": "DWord"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "Establece NoAutoRebootWithLoggedOnUsers=1 (no reiniciar con sesión iniciada)",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+               "valueName": "NoAutoRebootWithLoggedOnUsers",
+               "operation": "Set",
+               "value": "1",
+               "valueType": "DWord"
+            }
+         ]
+      },
+      {
+         "id": "updates.pause-updates",
+         "name": "Pausar actualizaciones de Windows",
+         "description": "Establece los valores de pausa de Windows Update (PausedFeatureStatus, PauseFeatureUpdatesStartTime/EndTime, PauseQualityUpdatesStartTime/EndTime, PauseUpdatesStartTime/ExpiryTime) para suspender la búsqueda e instalación de actualizaciones. Reversible.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/catalog.json (PauseUpdates). ledger_refs: atlas:toggle:PauseUpdates. Línea 409 inventario sección 12.",
+         "technicalNote": "Línea 409 inventario sección 12: Pause Updates. Efecto expresible como registro (Set-ItemProperty en pausa.*) vía update_access.rs:64 y WindowsTransition.ps1:66-70.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "PausedFeatureStatus=1",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\WindowsUpdate\\UX\\Settings",
+               "valueName": "PausedFeatureStatus",
+               "operation": "Set",
+               "value": "1",
+               "valueType": "DWord"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "PauseFeatureUpdatesStartTime",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\WindowsUpdate\\UX\\Settings",
+               "valueName": "PauseFeatureUpdatesStartTime",
+               "operation": "Set",
+               "value": "3000-12-31T14:03:37Z",
+               "valueType": "DWord"
+            },
+            {
+               "type": "registry",
+               "order": 3,
+               "description": "PauseQualityUpdatesStartTime",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\WindowsUpdate\\UX\\Settings",
+               "valueName": "PauseQualityUpdatesStartTime",
+               "operation": "Set",
+               "value": "3000-12-31T14:03:37Z",
+               "valueType": "DWord"
+            }
+         ]
+      },
+      {
+         "id": "updates.system-restore-point.create",
+         "name": "Crear punto de restauración del sistema",
+         "description": "Crea un punto de restauración antes de aplicar cambios de Windows Update.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:914 (Checkpoint-Computer System Restore Point). ledger_refs: winutil:tweak-op:WPFToggleLoginBlur:registry:0. Línea 406 inventario sección 12.",
+         "technicalNote": "Línea 406 inventario sección 12: System Restore Point. DESVIACIÓN: WPFToggleLoginBlur (DisableAcrylicBackgroundOnLogon) no es un punto de restauración real, pero el mapped_id del ledger cita esa operación. Se declara una capacidad propia Specified con motivo Checkpoint-Computer (archivo:línea config/tweaks.json:914).",
+         "actions": []
+      },
+      {
+         "id": "updates.windows-preparation",
+         "name": "Preparación de actualizaciones de Windows",
+         "description": "Comprueba e instala actualizaciones de Windows y de las aplicaciones de Microsoft Store antes de aplicar otros cambios. Puede preparar el paso a una versión más reciente de Windows y solicitar un reinicio cuando sea necesario.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:3-10,16-17,21-28. ledger_refs: atlas:effect:package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1::Invoke-PreparationRestoreHealth#0. Línea 420 inventario sección 12.",
+         "technicalNote": "Línea 420 inventario sección 12: Update Windows Preparation. El pin describe que prepara Windows y las aplicaciones de Store antes de cambios de Atlas y que puede mover Windows a una versión nueva (Update-Windows.ps1:3-10); VerifyOnly solo comprueba actualizaciones pendientes y no cambia nada (líneas 16-17). La versión destino y el commit de la feature update son parámetros/decisiones explícitos (líneas 21-28). Efecto de orquestación no expresable por el motor (preparation.rs:806).",
+         "actions": []
+      },
+      {
+         "id": "updates.windows-transition",
+         "name": "Fijar versión de lanzamiento de Windows",
+         "description": "Configura TargetReleaseVersion y TargetReleaseVersionInfo para fijar la versión de lanzamiento de Windows y evitar actualizaciones de características no deseadas. Reversible.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Preparation/WindowsTransition.ps1. ledger_refs: atlas:effect:windows-transition. Línea 421 inventario sección 12.",
+         "technicalNote": "Línea 421 inventario sección 12: Windows Transition. Efecto expresible como registro (New-ItemProperty).",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "TargetReleaseVersion=1 (habilitar fijación)",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+               "valueName": "TargetReleaseVersion",
+               "operation": "Set",
+               "value": "1",
+               "valueType": "DWord"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "ProductVersion=Windows 11",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+               "valueName": "ProductVersion",
+               "operation": "Set",
+               "value": "Windows 11",
+               "valueType": "String"
+            },
+            {
+               "type": "registry",
+               "order": 3,
+               "description": "TargetReleaseVersionInfo=22H2",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+               "valueName": "TargetReleaseVersionInfo",
+               "operation": "Set",
+               "value": "22H2",
+               "valueType": "String"
+            }
+         ]
+      },
+      {
+         "id": "updates.windows-update.mode",
+         "name": "Configurar Windows Update",
+         "description": "Permite restaurar la configuración de Windows Update, conservar las actualizaciones de seguridad con inicio manual o detener sus servicios y bloquear la búsqueda de actualizaciones. Las tareas programadas y los archivos relacionados se describen por separado.",
+         "sectionId": 12,
+         "risk": "Medium",
+         "securityImpact": "Reduces",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json + atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Advanced/ToggleWindowsUpdates.ps1. ledger_refs: winutil:feature:WPFFixesUpdate + atlas:effect:tests/Atlas.Verify.Tests.ps1::<top>#9. Líneas 398-400, 408, 410, 412 inventario sección 12.",
+         "technicalNote": "MultiesEstado: Default/Security/Disable. Seguridad Reduces: desactivar o retrasar actualizaciones deja de recibir parches de seguridad automáticos. ADR-0003: Reversible (diario guarda estado y tipo de arranque), Confirmation=SummaryAndRestorePoint por Reduces+Medium. Línea 136 sección 4 (wuauserv+UsoSvc+UpdateOrchestrator): mapeada vía MAPPED_OVERRIDES en build_final_reconciliation.py.",
+         "actions": [
+            {
+               "type": "service",
+               "order": 1,
+               "description": "Detener BITS",
+               "serviceName": "BITS",
+               "operation": "Stop"
+            },
+            {
+               "type": "service",
+               "order": 2,
+               "description": "Detener wuauserv",
+               "serviceName": "wuauserv",
+               "operation": "Stop"
+            },
+            {
+               "type": "service",
+               "order": 3,
+               "description": "Detener UsoSvc",
+               "serviceName": "UsoSvc",
+               "operation": "Stop"
+            },
+            {
+               "type": "service",
+               "order": 4,
+               "description": "Detener WaaSMedicSvc",
+               "serviceName": "WaaSMedicSvc",
+               "operation": "Stop"
+            },
+            {
+               "type": "service",
+               "order": 5,
+               "description": "Arranque BITS = Manual",
+               "serviceName": "BITS",
+               "operation": "SetStartupType",
+               "startupType": "Manual"
+            },
+            {
+               "type": "service",
+               "order": 6,
+               "description": "Arranque wuauserv = Manual",
+               "serviceName": "wuauserv",
+               "operation": "SetStartupType",
+               "startupType": "Manual"
+            },
+            {
+               "type": "service",
+               "order": 7,
+               "description": "Arranque UsoSvc = Automatic",
+               "serviceName": "UsoSvc",
+               "operation": "SetStartupType",
+               "startupType": "Automatic"
+            },
+            {
+               "type": "service",
+               "order": 8,
+               "description": "Arranque WaaSMedicSvc = Manual",
+               "serviceName": "WaaSMedicSvc",
+               "operation": "SetStartupType",
+               "startupType": "Manual"
+            },
+            {
+               "type": "registry",
+               "order": 9,
+               "description": "NoAutoUpdate=1 (bloquear WU)",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+               "valueName": "NoAutoUpdate",
+               "operation": "Set",
+               "value": "1",
+               "valueType": "DWord"
+            },
+            {
+               "type": "registry",
+               "order": 10,
+               "description": "AUOptions=2 (no buscar actualizaciones)",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+               "valueName": "AUOptions",
+               "operation": "Set",
+               "value": "2",
+               "valueType": "DWord"
+            },
+            {
+               "type": "registry",
+               "order": 11,
+               "description": "DisableWindowsUpdateAccess=1",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+               "valueName": "DisableWindowsUpdateAccess",
+               "operation": "Set",
+               "value": "1",
+               "valueType": "DWord"
+            }
+         ]
+      },
+      {
+         "id": "updates.windows-update.mode-tasks-and-files",
+         "name": "Modo Windows Update: tareas y archivos",
+         "description": "Al desactivar Windows Update, deshabilita algunas tareas programadas del sistema y oculta la página de actualizaciones en Configuración.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Advanced/ToggleWindowsUpdates.ps1. ledger_refs: atlas:effect:tests/Atlas.Verify.Tests.ps1::<top>#9. Hermana Specified de updates.windows-update.mode.",
+         "technicalNote": "Efectos NO expresables por el motor (2D): las tareas UpdateOrchestrator\\Schedule Scan, UpdateOrchestrator\\USO_UxBroker y UpdateOrchestrator\\Reboot se deshabilitan con Disable-ScheduledTask (ToggleWindowsUpdates.ps1:10-12,39) y se reactivan con Enable-ScheduledTask (línea 36). También oculta la página de Windows Update en Configuración (línea 63) y la vuelve a mostrar al reactivar (línea 78).",
+         "actions": []
+      },
+      {
+         "id": "updates.windows-update.reset",
+         "name": "Restablecer componentes de Windows Update",
+         "description": "Restablece los componentes de Windows Update: detiene los servicios BITS, wuauserv, appidsvc y cryptsvc; restablece el tipo de arranque y vuelve a arrancar los servicios; quita valores de registro de WindowsUpdate (AccountDomainSid, PingID, SusClientId, etc.); restaura claves de directiva. Los efectos de archivo/carpeta (renombrar DataStore/Catroot2/Download, borrar qmgr*.dat, WindowsUpdate.log) quedan en la capacidad hermana updates.windows-update.reset-tasks-and-files.",
+         "sectionId": 12,
+         "risk": "Medium",
+         "securityImpact": "Reduces",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json (WPFFixesUpdate, función Invoke-WPFFixesUpdate). ledger_refs: winutil:feature:WPFFixesUpdate. Línea 397 inventario sección 12.",
+         "technicalNote": "Línea 397 inventario sección 12 (regla R1 del paso 4e): coincide con el ledger de conciliación. El pin también hace operaciones de archivo/carpeta no expresables (ver hermana Specified).",
+         "actions": [
+            {
+               "type": "service",
+               "order": 1,
+               "description": "Detener BITS",
+               "serviceName": "BITS",
+               "operation": "Stop"
+            },
+            {
+               "type": "service",
+               "order": 2,
+               "description": "Detener wuauserv",
+               "serviceName": "wuauserv",
+               "operation": "Stop"
+            },
+            {
+               "type": "service",
+               "order": 3,
+               "description": "Detener appidsvc",
+               "serviceName": "appidsvc",
+               "operation": "Stop"
+            },
+            {
+               "type": "service",
+               "order": 4,
+               "description": "Detener cryptsvc",
+               "serviceName": "cryptsvc",
+               "operation": "Stop"
+            },
+            {
+               "type": "registry",
+               "order": 5,
+               "description": "Quitar AccountDomainSid",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate",
+               "valueName": "AccountDomainSid",
+               "operation": "Delete"
+            },
+            {
+               "type": "registry",
+               "order": 6,
+               "description": "Quitar PingID",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate",
+               "valueName": "PingID",
+               "operation": "Delete"
+            },
+            {
+               "type": "registry",
+               "order": 7,
+               "description": "Quitar SusClientId",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\WindowsUpdate",
+               "valueName": "SusClientId",
+               "operation": "Delete"
+            },
+            {
+               "type": "registry",
+               "order": 8,
+               "description": "Quitar ExcludeWUDriversInQualityUpdate",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate",
+               "valueName": "ExcludeWUDriversInQualityUpdate",
+               "operation": "Delete"
+            },
+            {
+               "type": "registry",
+               "order": 9,
+               "description": "Quitar PreventDeviceMetadataFromNetwork",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\Device Metadata",
+               "valueName": "PreventDeviceMetadataFromNetwork",
+               "operation": "Delete"
+            },
+            {
+               "type": "registryDeleteKey",
+               "order": 10,
+               "description": "Borrar clave WindowsUpdate AU",
+               "hive": "LocalMachine",
+               "keyPath": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU"
+            },
+            {
+               "type": "service",
+               "order": 11,
+               "description": "Arranque BITS = Manual",
+               "serviceName": "BITS",
+               "operation": "SetStartupType",
+               "startupType": "Manual"
+            },
+            {
+               "type": "service",
+               "order": 12,
+               "description": "Arranque wuauserv = Manual",
+               "serviceName": "wuauserv",
+               "operation": "SetStartupType",
+               "startupType": "Manual"
+            },
+            {
+               "type": "service",
+               "order": 13,
+               "description": "Arranque BITS",
+               "serviceName": "BITS",
+               "operation": "Start"
+            },
+            {
+               "type": "service",
+               "order": 14,
+               "description": "Arranque wuauserv",
+               "serviceName": "wuauserv",
+               "operation": "Start"
+            }
+         ]
+      },
+      {
+         "id": "updates.windows-update.reset-tasks-and-files",
+         "name": "Restablecer componentes de Windows Update",
+         "description": "Renombra carpetas usadas por Windows Update, elimina archivos temporales y registros, y restablece los permisos del servicio de actualización.",
+         "sectionId": 12,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json (WPFFixesUpdate, función Invoke-WPFFixesUpdate). ledger_refs: winutil:feature:WPFFixesUpdate. Hermana Specified de updates.windows-update.reset.",
+         "technicalNote": "Efectos NO expresables por el motor (2D): Rename-Item SoftwareDistribution\\DataStore (Invoke-WPFFixesUpdate.ps1:64), Rename-Item System32\\Catroot2 (línea 65), Rename-Item SoftwareDistribution\\Download (línea 70), Remove-Item WindowsUpdate.log (línea 74), Remove-Item qmgr*.dat (línea 58), sc.exe sdset wuauserv (línea 95).",
+         "actions": []
+      }
+   ]
+}

@@ -1,0 +1,933 @@
+{
+   "metadata": {
+      "version": "1.0.0",
+      "schemaVersion": 1,
+      "provenance": "Etapa 16, sección 8 (Administración de Inicio y Apagado). Fuentes: winutil@70c23c80641d7370532af2f619b2842658600842, atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f. Los literales y las referencias se leen del pin con tools/ledger_extract/build_section8_catalog.py; ninguno se escribe a mano.",
+      "generatedBy": "etapa 16 (sección 8)"
+   },
+   "capabilities": [
+      {
+         "id": "boot.advanced-options.disable",
+         "name": "Ocultar las opciones avanzadas de arranque",
+         "description": "Evita que el menú de opciones avanzadas de arranque aparezca automáticamente. El inicio continúa con normalidad hacia el sistema.",
+         "sectionId": 8,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "boot.advanced-options.enable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/AdvancedBootOptions.ps1:1. ledger_refs: atlas:toggle:AdvancedBootOptions.",
+         "technicalNote": "Arranque: borra {globalsettings} advancedoptions. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/AdvancedBootOptions.ps1:1 (Disable-AtlasAdvancedBootOptions: Remove-AtlasToggleBcdValue -Element advancedoptions) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/AdvancedBootOptions.psd1:15 (estado Disable).  NO VERIFICADO: bcdedit real nunca ejecutado; cómo muestra /enum {globalsettings} estos elementos (ADR-0007, límite b). Línea 249 inventario sección 8.",
+         "actions": [
+            {
+               "type": "bcd",
+               "order": 1,
+               "description": "Ocultar las opciones avanzadas en el arranque",
+               "entry": "{globalsettings}",
+               "element": "advancedoptions",
+               "operation": "Delete"
+            }
+         ]
+      },
+      {
+         "id": "boot.advanced-options.enable",
+         "name": "Mostrar las opciones avanzadas de arranque",
+         "description": "Hace que el menú de opciones avanzadas de arranque se muestre en cada inicio. Facilita acceder a las herramientas de recuperación sin pulsar teclas.",
+         "sectionId": 8,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "boot.advanced-options.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/AdvancedBootOptions.ps1:1. ledger_refs: atlas:toggle:AdvancedBootOptions.",
+         "technicalNote": "Arranque: {globalsettings} advancedoptions true. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/AdvancedBootOptions.ps1:1 (Enable-AtlasAdvancedBootOptions: bcdedit /set {globalsettings} advancedoptions true) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/AdvancedBootOptions.psd1:11 (estado Enable, MachineAction Enable-AtlasAdvancedBootOptions). El estado contrario borra el valor (Disable-AtlasAdvancedBootOptions: Remove-AtlasToggleBcdValue). Reversibilidad: Reversible — el motor guarda el valor previo de la entrada de arranque y lo repone. NO VERIFICADO: bcdedit real nunca ejecutado; cómo muestra /enum {globalsettings} estos elementos (ADR-0007, límite b). Línea 249 inventario sección 8.",
+         "actions": [
+            {
+               "type": "bcd",
+               "order": 1,
+               "description": "Mostrar las opciones avanzadas en el arranque",
+               "entry": "{globalsettings}",
+               "element": "advancedoptions",
+               "operation": "Set",
+               "value": "true"
+            }
+         ]
+      },
+      {
+         "id": "boot.automatic-repair.disable",
+         "name": "Desactivar la reparación automática del arranque",
+         "description": "Evita que el sistema intente reparar el arranque por sí mismo tras varios fallos seguidos. El equipo no entrará en recuperación automática.",
+         "sectionId": 8,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "boot.automatic-repair.enable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/AutomaticRepair.ps1:1. ledger_refs: atlas:toggle:AutomaticRepair.",
+         "technicalNote": "Arranque: {current} bootstatuspolicy IgnoreAllFailures (desactiva reparación). Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/AutomaticRepair.ps1:1 (Disable-AtlasAutomaticRepair: bcdedit /set {current} bootstatuspolicy IgnoreAllFailures) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/AutomaticRepair.psd1:12 (estado Disable). Reversibilidad: Reversible con RestorePoint — Medium exige RestorePoint; el motor guarda el valor previo. NO VERIFICADO: bcdedit real nunca ejecutado; cómo muestra /enum {globalsettings} estos elementos (ADR-0007, límite b). Línea 250 inventario sección 8.",
+         "actions": [
+            {
+               "type": "bcd",
+               "order": 1,
+               "description": "Desactivar la reparación automática",
+               "entry": "{current}",
+               "element": "bootstatuspolicy",
+               "operation": "Set",
+               "value": "IgnoreAllFailures"
+            }
+         ]
+      },
+      {
+         "id": "boot.automatic-repair.enable",
+         "name": "Activar la reparación automática del arranque",
+         "description": "Permite que el sistema intente reparar el arranque por sí mismo tras varios fallos. Facilita la recuperación sin intervención manual.",
+         "sectionId": 8,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "boot.automatic-repair.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/AutomaticRepair.ps1:1. ledger_refs: atlas:toggle:AutomaticRepair.",
+         "technicalNote": "Arranque: {current} bootstatuspolicy DisplayAllFailures (activa reparación). Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/AutomaticRepair.ps1:1 (Enable-AtlasAutomaticRepair: bcdedit /set {current} bootstatuspolicy DisplayAllFailures) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/AutomaticRepair.psd1:20 (estado Enable, valor por defecto del pin/SilentDefault Enable).  NO VERIFICADO: bcdedit real nunca ejecutado; cómo muestra /enum {globalsettings} estos elementos (ADR-0007, límite b). Línea 250 inventario sección 8.",
+         "actions": [
+            {
+               "type": "bcd",
+               "order": 1,
+               "description": "Activar la reparación automática",
+               "entry": "{current}",
+               "element": "bootstatuspolicy",
+               "operation": "Set",
+               "value": "DisplayAllFailures"
+            }
+         ]
+      },
+      {
+         "id": "boot.configuration.tune",
+         "name": "Ajustar la espera y el menú de arranque",
+         "description": "Ajusta el tiempo de espera del menú de arranque a diez segundos y lo cambia al formato clásico en texto. Agiliza el inicio sin tocar el sistema instalado.",
+         "sectionId": 8,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/bcdedit-tweaks.psd1:6. ledger_refs: atlas:manifest:qol/bcdedit-tweaks. Línea 244 inventario sección 8. Origen: bcdedit-tweaks.psd1:6-8.",
+         "technicalNote": "Línea 244 inventario sección 8: AtlasOS/Atlas. Tweak de un solo uso: bcdedit /timeout 10 y bcdedit /set bootmenupolicy legacy (archivo:línea atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/bcdedit-tweaks.psd1:6-8). NO VERIFICADO: el pin usa `bcdedit /timeout 10`; la acción bcd de EVO escribe `/set {bootmgr} timeout`; esa equivalencia no está en el pin (ADR-0007 límite g). NO EXPRESABLE como acción bcd única: el pin ejecuta dos comandos distintos en secuencia.",
+         "actions": []
+      },
+      {
+         "id": "boot.highest-mode.disable",
+         "name": "Desactivar el modo gráfico máximo en el arranque",
+         "description": "Usa el modo gráfico normal durante el arranque. Es la configuración habitual del sistema.",
+         "sectionId": 8,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "boot.highest-mode.enable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/HighestMode.ps1:1. ledger_refs: atlas:toggle:HighestMode.",
+         "technicalNote": "Arranque: borra {globalsettings} highestmode. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/HighestMode.ps1:1 (Disable-AtlasHighestMode: Remove-AtlasToggleBcdValue -Element highestmode) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/HighestMode.psd1:12 (estado Disable por defecto).  NO VERIFICADO: bcdedit real nunca ejecutado; cómo muestra /enum {globalsettings} estos elementos (ADR-0007, límite b). Línea 252 inventario sección 8.",
+         "actions": [
+            {
+               "type": "bcd",
+               "order": 1,
+               "description": "Desactivar el modo gráfico máximo",
+               "entry": "{globalsettings}",
+               "element": "highestmode",
+               "operation": "Delete"
+            }
+         ]
+      },
+      {
+         "id": "boot.highest-mode.enable",
+         "name": "Activar el modo gráfico máximo en el arranque",
+         "description": "Hace que las aplicaciones de arranque usen la resolución más alta que admite la pantalla. El contenido de inicio se ve con mayor nitidez.",
+         "sectionId": 8,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "boot.highest-mode.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/HighestMode.ps1:1. ledger_refs: atlas:toggle:HighestMode.",
+         "technicalNote": "Arranque: {globalsettings} highestmode true. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/HighestMode.ps1:1 (Enable-AtlasHighestMode: bcdedit /set {globalsettings} highestmode true) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/HighestMode.psd1:20 (estado Enable).  NO VERIFICADO: bcdedit real nunca ejecutado; cómo muestra /enum {globalsettings} estos elementos (ADR-0007, límite b). Línea 252 inventario sección 8.",
+         "actions": [
+            {
+               "type": "bcd",
+               "order": 1,
+               "description": "Activar el modo gráfico máximo",
+               "entry": "{globalsettings}",
+               "element": "highestmode",
+               "operation": "Set",
+               "value": "true"
+            }
+         ]
+      },
+      {
+         "id": "boot.kernel-parameters.disable",
+         "name": "No permitir editar los parámetros del núcleo en el arranque",
+         "description": "Impide abrir el editor de opciones de arranque para cambiar los parámetros del núcleo. El inicio queda protegido frente a cambios accidentales.",
+         "sectionId": 8,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "boot.kernel-parameters.enable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/KernelParameters.ps1:1. ledger_refs: atlas:toggle:KernelParameters.",
+         "technicalNote": "Arranque: borra {globalsettings} optionsedit. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/KernelParameters.ps1:1 (Disable-AtlasKernelParameters: Remove-AtlasToggleBcdValue -Element optionsedit) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/KernelParameters.psd1:12 (estado Disable por defecto).  NO VERIFICADO: bcdedit real nunca ejecutado; cómo muestra /enum {globalsettings} estos elementos (ADR-0007, límite b). Línea 253 inventario sección 8.",
+         "actions": [
+            {
+               "type": "bcd",
+               "order": 1,
+               "description": "Impedir la edición de parámetros del núcleo",
+               "entry": "{globalsettings}",
+               "element": "optionsedit",
+               "operation": "Delete"
+            }
+         ]
+      },
+      {
+         "id": "boot.kernel-parameters.enable",
+         "name": "Permitir editar los parámetros del núcleo en el arranque",
+         "description": "Permite abrir el editor de opciones de arranque para modificar los parámetros del núcleo antes de iniciar Windows. Útil para diagnóstico avanzado.",
+         "sectionId": 8,
+         "risk": "Medium",
+         "securityImpact": "Reduces",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "boot.kernel-parameters.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/KernelParameters.ps1:1. ledger_refs: atlas:toggle:KernelParameters.",
+         "technicalNote": "Arranque: {globalsettings} optionsedit true (permite editar parámetros desde el menú). Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/KernelParameters.ps1:1 (Enable-AtlasKernelParameters: bcdedit /set {globalsettings} optionsedit true) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/KernelParameters.psd1:20 (estado Enable). Permite editar opciones de arranque desde el menú; deja el sistema más expuesto a cambios accidentales en el arranque, por eso Medium/Reduces/Summary/RestorePoint. NO VERIFICADO: bcdedit real nunca ejecutado; cómo muestra /enum {globalsettings} estos elementos (ADR-0007, límite b). Línea 253 inventario sección 8.",
+         "actions": [
+            {
+               "type": "bcd",
+               "order": 1,
+               "description": "Permitir la edición de parámetros del núcleo",
+               "entry": "{globalsettings}",
+               "element": "optionsedit",
+               "operation": "Set",
+               "value": "true"
+            }
+         ]
+      },
+      {
+         "id": "boot.logo.hide",
+         "name": "Ocultar el logotipo durante el arranque",
+         "description": "No muestra el logotipo de Windows al iniciar el equipo. El fondo queda en negro hasta que aparece la pantalla de inicio de sesión.",
+         "sectionId": 8,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "boot.logo.show"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/BootLogo.ps1:1. ledger_refs: atlas:toggle:BootLogo.",
+         "technicalNote": "Arranque: {globalsettings} custom:16000067 true (oculta logo). Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/BootLogo.ps1:1 (Disable-AtlasBootLogo: bcdedit /set {globalsettings} custom:16000067 true) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/BootLogo.psd1:12 (estado Disable = ocultar). Elemento sin documentar por Microsoft; fuente comunitaria citada por el pin: winaero.com/how-to-disable-windows-8-boot-logo-spining-icon-and-some-other-hidden-settings (BootLogo.ps1:5-6).  NO VERIFICADO: bcdedit real nunca ejecutado; cómo muestra /enum {globalsettings} estos elementos (ADR-0007, límite b). Línea 251 inventario sección 8.",
+         "actions": [
+            {
+               "type": "bcd",
+               "order": 1,
+               "description": "Ocultar el logotipo en el arranque",
+               "entry": "{globalsettings}",
+               "element": "custom:16000067",
+               "operation": "Set",
+               "value": "true"
+            }
+         ]
+      },
+      {
+         "id": "boot.logo.show",
+         "name": "Mostrar el logotipo durante el arranque",
+         "description": "Muestra el logotipo de Windows al iniciar el equipo. Es la apariencia habitual del arranque.",
+         "sectionId": 8,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "boot.logo.hide"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/BootLogo.ps1:1. ledger_refs: atlas:toggle:BootLogo.",
+         "technicalNote": "Arranque: borra {globalsettings} custom:16000067 (muestra logo). Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/BootLogo.ps1:1 (Enable-AtlasBootLogo: Remove-AtlasToggleBcdValue -Element custom:16000067) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/BootLogo.psd1:20 (estado Enable por defecto).  NO VERIFICADO: bcdedit real nunca ejecutado; cómo muestra /enum {globalsettings} estos elementos (ADR-0007, límite b). Línea 251 inventario sección 8.",
+         "actions": [
+            {
+               "type": "bcd",
+               "order": 1,
+               "description": "Mostrar el logotipo en el arranque",
+               "entry": "{globalsettings}",
+               "element": "custom:16000067",
+               "operation": "Delete"
+            }
+         ]
+      },
+      {
+         "id": "boot.menu.legacy",
+         "name": "Usar el menú de arranque clásico en texto",
+         "description": "Muestra el menú de arranque en modo texto antes de cargar Windows. Facilita pulsar F8 para las opciones avanzadas y es más rápido al no cargar la interfaz gráfica.",
+         "sectionId": 8,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas",
+            "WinUtil"
+         ],
+         "conflictsWith": [
+            "boot.menu.standard"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/NewBootMenu.ps1:1. ledger_refs: atlas:toggle:NewBootMenu | winutil:feature:WPFFeatureEnableLegacyRecovery.",
+         "technicalNote": "Arranque: {current} bootmenupolicy legacy (menú clásico). Fuente Atlas: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/NewBootMenu.ps1:1 (Disable-AtlasNewBootMenu: bcdedit /set {current} bootmenupolicy legacy) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/NewBootMenu.psd1:12 (estado Disable = clásico, por defecto del pin). Fuente WinUtil: winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:96 (WPFFeatureEnableLegacyRecovery: InvokeScript bcdedit /set bootmenupolicy legacy).  NO VERIFICADO: bcdedit real nunca ejecutado; cómo muestra /enum {globalsettings} estos elementos (ADR-0007, límite b). Línea 254 inventario sección 8.",
+         "actions": [
+            {
+               "type": "bcd",
+               "order": 1,
+               "description": "Usar el menú clásico en texto",
+               "entry": "{current}",
+               "element": "bootmenupolicy",
+               "operation": "Set",
+               "value": "legacy"
+            }
+         ]
+      },
+      {
+         "id": "boot.menu.standard",
+         "name": "Usar el menú de arranque gráfico",
+         "description": "Muestra el menú de arranque gráfico antes de cargar Windows. Ofrece la apariencia moderna y el acceso con ratón.",
+         "sectionId": 8,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas",
+            "WinUtil"
+         ],
+         "conflictsWith": [
+            "boot.menu.legacy"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/NewBootMenu.ps1:1. ledger_refs: atlas:toggle:NewBootMenu | winutil:feature:WPFFeatureDisableLegacyRecovery.",
+         "technicalNote": "Arranque: {current} bootmenupolicy standard (menú gráfico). Fuente Atlas: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/NewBootMenu.ps1:1 (Enable-AtlasNewBootMenu: bcdedit /set {current} bootmenupolicy standard) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/NewBootMenu.psd1:20 (estado Enable). Fuente WinUtil: winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:107 (WPFFeatureDisableLegacyRecovery: InvokeScript bcdedit /set bootmenupolicy standard).  NO VERIFICADO: bcdedit real nunca ejecutado; cómo muestra /enum {globalsettings} estos elementos (ADR-0007, límite b). Línea 254 inventario sección 8.",
+         "actions": [
+            {
+               "type": "bcd",
+               "order": 1,
+               "description": "Usar el menú gráfico",
+               "entry": "{current}",
+               "element": "bootmenupolicy",
+               "operation": "Set",
+               "value": "standard"
+            }
+         ]
+      },
+      {
+         "id": "boot.spinning-animation.hide",
+         "name": "Ocultar la animación de carga durante el arranque",
+         "description": "No muestra el círculo giratorio al iniciar Windows. El arranque se ve más limpio y sin distracciones.",
+         "sectionId": 8,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "boot.spinning-animation.show"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/SpinningAnimations.ps1:2. ledger_refs: atlas:toggle:SpinningAnimations.",
+         "technicalNote": "Arranque: {globalsettings} custom:16000069 true (oculta animación). Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/SpinningAnimations.ps1:2 (Disable-AtlasSpinningAnimations: bcdedit /set {globalsettings} custom:16000069 true) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/SpinningAnimations.psd1:12 (estado Disable = ocultar). Elemento sin documentar por Microsoft; fuente comunitaria citada por el pin: winaero.com/how-to-disable-windows-8-boot-logo-spining-icon-and-some-other-hidden-settings (SpinningAnimations.ps1:5-6).  NO VERIFICADO: bcdedit real nunca ejecutado; cómo muestra /enum {globalsettings} estos elementos (ADR-0007, límite b). Línea 255 inventario sección 8.",
+         "actions": [
+            {
+               "type": "bcd",
+               "order": 1,
+               "description": "Ocultar la animación de carga",
+               "entry": "{globalsettings}",
+               "element": "custom:16000069",
+               "operation": "Set",
+               "value": "true"
+            }
+         ]
+      },
+      {
+         "id": "boot.spinning-animation.show",
+         "name": "Mostrar la animación de carga durante el arranque",
+         "description": "Muestra el círculo giratorio al iniciar Windows. Indica que el sistema está cargando.",
+         "sectionId": 8,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [
+            "boot.spinning-animation.hide"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/SpinningAnimations.ps1:2. ledger_refs: atlas:toggle:SpinningAnimations.",
+         "technicalNote": "Arranque: borra {globalsettings} custom:16000069 (muestra animación). Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/SpinningAnimations.ps1:2 (Enable-AtlasSpinningAnimations: Remove-AtlasToggleBcdValue -Element custom:16000069) y atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/SpinningAnimations.psd1:20 (estado Enable por defecto).  NO VERIFICADO: bcdedit real nunca ejecutado; cómo muestra /enum {globalsettings} estos elementos (ADR-0007, límite b). Línea 255 inventario sección 8.",
+         "actions": [
+            {
+               "type": "bcd",
+               "order": 1,
+               "description": "Mostrar la animación de carga",
+               "entry": "{globalsettings}",
+               "element": "custom:16000069",
+               "operation": "Delete"
+            }
+         ]
+      },
+      {
+         "id": "boot.values.view",
+         "name": "Ver los valores actuales de arranque",
+         "description": "Muestra los valores con los que está configurado el arranque en un informe de solo lectura. No cambia nada del sistema.",
+         "sectionId": 8,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "None",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/ViewCurrentValues.ps1:2. ledger_refs: atlas:toggle:ViewCurrentValues. Línea 256 inventario sección 8. Solo lectura: bcdedit /enum {current}.",
+         "technicalNote": "Línea 256 inventario sección 8: View Current Boot Values. El pin solo muestra con bcdedit /enum {current} (archivo:línea atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/ViewCurrentValues.ps1:10, Show-AtlasBootValues: bcdedit /enum {current}). NO EXPRESABLE: solo muestra /enum {current}; el motor no tiene acción que lea y muestre sin cambiar estado. Fuente adicional: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Toggles/Boot/ViewCurrentValues.psd1:2 (toggle ViewCurrentValues, NoStateRecord). Línea 256 inventario sección 8.",
+         "actions": []
+      },
+      {
+         "id": "power.ultimate-performance.disable",
+         "name": "Volver a los planes de energía por defecto",
+         "description": "Restaura los planes de energía a los valores por defecto del sistema. Deshace el plan de máximo rendimiento si estaba activo.",
+         "sectionId": 8,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [
+            "power.ultimate-performance.enable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFUltimatePerformance.ps1:33. ledger_refs: winutil:tweak:WPFRemoveUltPerf. Línea 240 inventario sección 8. Origen WinUtil WPFRemoveUltPerf.",
+         "technicalNote": "Línea 240 inventario sección 8: Ultimate Performance Profile — desactivar. WinUtil restaura los esquemas por defecto con powercfg (archivo:línea winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFUltimatePerformance.ps1:33: powercfg /restoredefaultschemes). Tweak botón en winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:2006 (WPFRemoveUltPerf, categoría \"Performance Plans - NOT FOR LAPTOPS\"). NO EXPRESABLE: powercfg no está permitido. NO VERIFICADO: si /restoredefaultschemes elimina planes personalizados (el pin no lo dice). Reversibilidad: Reversible con RestorePoint — Medium exige RestorePoint.",
+         "actions": []
+      },
+      {
+         "id": "power.ultimate-performance.enable",
+         "name": "Activar el plan de energía de máximo rendimiento",
+         "description": "Activa el plan de alto rendimiento que evita límites de ahorro de energía. El equipo prioriza el rendimiento y no es recomendable en portátiles porque aumenta el consumo y el calor.",
+         "sectionId": 8,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [
+            "power.ultimate-performance.disable"
+         ],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFUltimatePerformance.ps1:13. ledger_refs: winutil:tweak:WPFAddUltPerf. Línea 240 inventario sección 8. Origen WinUtil WPFAddUltPerf.",
+         "technicalNote": "Línea 240 inventario sección 8: Ultimate Performance Profile — activar. WinUtil añade y activa el esquema con powercfg (archivo:línea winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFUltimatePerformance.ps1:13-23: powercfg /duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61, lee el GUID de la salida y powercfg /setactive). Tweak botón en winutil@70c23c80641d7370532af2f619b2842658600842:config/tweaks.json:1998 (WPFAddUltPerf, categoría \"Performance Plans - NOT FOR LAPTOPS\"). Documentado como no recomendado en portátiles: docs/src/content/docs/knownissues.mdx:22-24 (Ultimate Performance Plan Not Working). NO EXPRESABLE: usa powercfg /duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61, lee el GUID de la salida y lo pasa a powercfg /setactive; powercfg no está en la lista permitida y el motor no pasa la salida de un comando a otro.",
+         "actions": []
+      },
+      {
+         "id": "startup.autologon.configure",
+         "name": "Iniciar sesión automáticamente sin pedir contraseña",
+         "description": "Guarda las credenciales para que la sesión se inicie sola al encender el equipo. Evita escribir la contraseña cada vez, pero deja la cuenta más expuesta si otras personas tienen acceso físico.",
+         "sectionId": 8,
+         "risk": "High",
+         "securityImpact": "Reduces",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "SummaryAndRestorePoint",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "WinUtil"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFPanelAutologin.ps1:3. ledger_refs: winutil:feature:WPFPanelAutologin. Línea 241 inventario sección 8. Origen WinUtil WPFPanelAutologin.",
+         "technicalNote": "Línea 241 inventario sección 8: AutoLogon. WinUtil descarga Autologon.exe de Sysinternals y lo ejecuta con /accepteula (archivo:línea winutil@70c23c80641d7370532af2f619b2842658600842:functions/public/Invoke-WPFPanelAutologin.ps1:3-4: Invoke-WebRequest https://live.sysinternals.com/Autologon.exe -OutFile $autologonPath; Start-Process -FilePath $autologonPath -ArgumentList /accepteula). Tweak botón en winutil@70c23c80641d7370532af2f619b2842658600842:config/feature.json:137 (WPFPanelAutologin, Type Button, Fixes). NO EXPRESABLE: descarga Autologon.exe de live.sysinternals.com y lo abre con /accepteula; el motor no descarga ni abre programas, y EVO no debe guardar contraseñas. Reversibilidad: Reversible con RestorePoint — High/Reduces exige RestorePoint y SummaryAndRestorePoint.",
+         "actions": []
+      },
+      {
+         "id": "startup.new-user.initialize",
+         "name": "Preparar la configuración de las cuentas nuevas",
+         "description": "Deja preparados los ajustes iniciales para que cada cuenta que se cree después reciba la configuración prevista al iniciar sesión por primera vez.",
+         "sectionId": 8,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/misc/add-newUser-script.psd1:3. ledger_refs: atlas:manifest:misc/add-newUser-script. Línea 257 inventario sección 8. Origen Atlas add-newUser-script.psd1.",
+         "technicalNote": "Línea 257 inventario sección 8: Initialize New User. Atlas escribe una tarea RunOnce en el perfil por defecto para ejecutar su script en el primer inicio de cada cuenta nueva (archivo:línea atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/misc/add-newUser-script.psd1:3: HKU\\Atlas_DefaultUser\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\RunOnce, RunScript ExpandString wscript Invoke-InitializeNewUserHidden.vbs). NO EXPRESABLE: escribe en el perfil por defecto (hive no cargado) y ejecuta un script de Atlas; EVO necesita su propio script (no se copian cuerpos, ADR-0002). Reversibilidad: Reversible con RestorePoint — Medium exige RestorePoint.",
+         "actions": []
+      },
+      {
+         "id": "startup.shutdown-apps.force-close",
+         "name": "Cerrar las aplicaciones sin preguntar al apagar",
+         "description": "Hace que el sistema cierre directamente las aplicaciones al apagar o reiniciar, sin mostrar la pantalla que pide guardar cambios. Evita bloqueos durante el apagado, pero puede perderse trabajo no guardado.",
+         "sectionId": 8,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/startup-shutdown/force-end-shutdown-apps.psd1:6. ledger_refs: atlas:manifest:qol/startup-shutdown/force-end-shutdown-apps. Línea 248 inventario sección 8. Valores tomados: AutoEndTasks=1 (HKCU).",
+         "technicalNote": "Cierre forzado al final de sesión: HKCU\\Control Panel\\Desktop, AutoEndTasks='1' String. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/startup-shutdown/force-end-shutdown-apps.psd1:6 (Registry AutoEndTasks=1). El pin lo deja desactivado por defecto en tweaks.manifest.psd1:265: \"Closing apps without a prompt can lose unsaved work.\" (Disabled Reason). Reversibilidad (ADR-0003): Reversible con RestorePoint — Medium exige RestorePoint y confirmación Summary; el motor guarda el valor previo. Línea 248 inventario sección 8.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Forzar el cierre de aplicaciones al apagar",
+               "hive": "CurrentUser",
+               "keyPath": "Control Panel\\Desktop",
+               "valueName": "AutoEndTasks",
+               "operation": "Set",
+               "valueType": "String",
+               "value": "1"
+            }
+         ]
+      },
+      {
+         "id": "startup.shutdown-time.decrease",
+         "name": "Acortar la espera al apagar",
+         "description": "Reduce a dos segundos el tiempo que el sistema espera a que las aplicaciones respondan antes de cerrarlas al apagar. El apagado es más rápido, sin cambiar qué se cierra.",
+         "sectionId": 8,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/startup-shutdown/decrease-shutdown-time.psd1:5. ledger_refs: atlas:manifest:qol/startup-shutdown/decrease-shutdown-time. Línea 246 inventario sección 8. Valores tomados: HungAppTimeout=2000, WaitToKillAppTimeOut=2000 (HKCU).",
+         "technicalNote": "Atajo del apagado en el escritorio: HKCU\\Control Panel\\Desktop, HungAppTimeout='2000' String y WaitToKillAppTimeOut='2000' String. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/startup-shutdown/decrease-shutdown-time.psd1:5-6 (Registry HungAppTimeout=2000, WaitToKillAppTimeOut=2000). WaitToKillServiceTimeout se deja a propósito en 5000 por defecto: los servicios con trabajo legítimo al apagar (bases de datos, sincronización, VSS) se perderían a 2000 y el ahorro visible viene de los dos timeouts de aplicación (psd1:7-9). Reversibilidad (ADR-0003): Reversible — valores de registro con valor previo guardado. Línea 246 inventario sección 8.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Reducir el tiempo de espera de aplicaciones que no responden",
+               "hive": "CurrentUser",
+               "keyPath": "Control Panel\\Desktop",
+               "valueName": "HungAppTimeout",
+               "operation": "Set",
+               "valueType": "String",
+               "value": "2000"
+            },
+            {
+               "type": "registry",
+               "order": 2,
+               "description": "Reducir el tiempo para cerrar aplicaciones al apagar",
+               "hive": "CurrentUser",
+               "keyPath": "Control Panel\\Desktop",
+               "valueName": "WaitToKillAppTimeOut",
+               "operation": "Set",
+               "valueType": "String",
+               "value": "2000"
+            }
+         ]
+      },
+      {
+         "id": "startup.startup-delay.disable",
+         "name": "Quitar la espera antes de abrir los programas de inicio",
+         "description": "Elimina la pausa inicial que retrasa la apertura de las aplicaciones que se inician con la sesión. El escritorio queda listo antes, sin cambiar qué programas se abren.",
+         "sectionId": 8,
+         "risk": "Safe",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "SessionUndo",
+         "reversibility": "Reversible",
+         "confirmation": "None",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/startup-shutdown/disable-startup-delay.psd1:5. ledger_refs: atlas:manifest:qol/startup-shutdown/disable-startup-delay. Línea 245 inventario sección 8. Valores tomados de la fuente: StartupDelayInMSec=0 (HKCU).",
+         "technicalNote": "Desactivación del retraso de inicio del Explorador: HKCU\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize, StartupDelayInMSec=0 DWord. Fuente: atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/qol/startup-shutdown/disable-startup-delay.psd1:5 (Registry StartupDelayInMSec=0). Valores tomados del bloque Registry del pin: StartupDelayInMSec=0. Reversibilidad (ADR-0003): Reversible — el motor guarda el valor previo y lo restaura al deshacer. Línea 245 inventario sección 8.",
+         "actions": [
+            {
+               "type": "registry",
+               "order": 1,
+               "description": "Quitar el retraso de inicio",
+               "hive": "CurrentUser",
+               "keyPath": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize",
+               "valueName": "StartupDelayInMSec",
+               "operation": "Set",
+               "valueType": "DWord",
+               "value": "0"
+            }
+         ]
+      },
+      {
+         "id": "startup.user-shell.refresh",
+         "name": "Refrescar el escritorio del usuario",
+         "description": "Cierra y vuelve a abrir los procesos del escritorio para aplicar cambios visuales sin reiniciar. Solo afecta a la sesión actual y no modifica la configuración guardada.",
+         "sectionId": 8,
+         "risk": "Low",
+         "securityImpact": "Neutral",
+         "privilege": "User",
+         "restore": "None",
+         "reversibility": "NothingToRestore",
+         "confirmation": "SimpleClick",
+         "state": "Implemented",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Operations/Invoke-AtlasUserShellRefresh.ps1:19. ledger_refs: atlas:script:package/Executables/AtlasModules/Scripts/Operations/Invoke-AtlasUserShellRefresh.ps1. Línea 259 inventario sección 8. Origen Atlas Invoke-AtlasUserShellRefresh.ps1.",
+         "technicalNote": "Acción shell ShellRefresh: cierra ShellExperienceHost y explorer solo en la sesión actual (espera hasta 5 s a cada uno), espera hasta 5 s a que Windows restaure el shell y, si no lo hizo y EVO no es elevado, inicia explorer.exe desde la carpeta de Windows y espera hasta 15 s. Con proceso elevado nunca inicia explorer.exe: espera hasta 15 s más a que Windows lo relance y falla si no ocurre. Pin: Invoke-AtlasUserShellRefresh.ps1 (operación ShellRefresh, modo -CurrentSession) y Processes.ps1 (Stop-AtlasProcess, Wait-AtlasExplorerShellRecovery). Desviación declarada: el pin rechaza el token elevado (código de salida 11) y EVO, que arranca elevado por manifiesto, lo admite sin lanzar explorer.exe. No se expresa el modo -ExpectedUserSid de la instalación. Implemented con pruebas contra dobles; no verificado en una VM.",
+         "actions": [
+            {
+               "type": "shell",
+               "order": 1,
+               "description": "Cerrar el shell del usuario y esperar a que Windows lo restaure",
+               "operation": "ShellRefresh"
+            }
+         ]
+      },
+      {
+         "id": "startup.user-upgrade.register",
+         "name": "Migrar las cuentas existentes al actualizar",
+         "description": "Deja preparada la migración de los perfiles existentes cuando se instala una nueva versión. Cada usuario conserva su escritorio al iniciar sesión.",
+         "sectionId": 8,
+         "risk": "Medium",
+         "securityImpact": "Neutral",
+         "privilege": "Admin",
+         "restore": "RestorePoint",
+         "reversibility": "Reversible",
+         "confirmation": "Summary",
+         "state": "Specified",
+         "variants": [
+            "Evo",
+            "Atlas"
+         ],
+         "conflictsWith": [],
+         "dependsOn": [],
+         "supportedBuilds": [
+            19045,
+            22631,
+            26100,
+            26200
+         ],
+         "provenance": "atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/misc/register-user-upgrade.psd1:6. ledger_refs: atlas:manifest:misc/register-user-upgrade. Línea 258 inventario sección 8. Origen Atlas register-user-upgrade.psd1, OnUpgrade Only.",
+         "technicalNote": "Línea 258 inventario sección 8: User Upgrade. Atlas registra en HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Run la clave AtlasUserUpgrade para ejecutar su script de migración en el siguiente inicio (archivo:línea atlas@ec3c4058ad0ebd5289a4d07f2af5d6c86e8d455f:package/Executables/AtlasModules/Scripts/Tweaks/misc/register-user-upgrade.psd1:6: ExpandString wscript Invoke-AtlasUserUpgradeHidden.vbs, OnUpgrade='Only'). NO EXPRESABLE: registra la ejecución de un script de Atlas solo en actualizaciones; EVO no tiene equivalente propio. Reversibilidad: Reversible con RestorePoint — Medium exige RestorePoint.",
+         "actions": []
+      }
+   ]
+}

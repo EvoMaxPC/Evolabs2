@@ -1,0 +1,266 @@
+capability_id	section	state	source	source_ref	pin_ops	expressed	outside	outside_kinds	presentacion	declared_in_description	verdict
+explorer.app-icon-thumbnails.hide	10	Implemented	atlas	package/Executables/AtlasModules/Toggles/Interface/AppIconThumbnail.psd1:11	1	1	0		0	no	OK
+explorer.check-boxes.disable	10	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/explorer/disable-check-boxes.psd1:5.	0	1	0		0	no	OK
+explorer.compact-view.enable	10	Implemented	atlas	package/Executables/AtlasModules/Toggles/Interface/CompactView.psd1:11	1	1	0		0	no	OK
+explorer.extract-context-menu.add	10	Implemented	atlas	package/Executables/AtlasModules/Toggles/Interface/ExtractContextMenu.psd1:11	4	4	0		0	no	OK
+explorer.file-extensions.show	10	Implemented	winutil	config/tweaks.json:1455	1	1	0		1	no	OK
+explorer.gallery.hide	10	Implemented	atlas	package/Executables/AtlasModules/Toggles/Interface/Gallery.psd1:11	1	1	0		0	no	OK
+explorer.hidden-files.show	10	Implemented	winutil	config/tweaks.json:1483	1	1	0		1	no	OK
+explorer.home.hide	10	Implemented	atlas	package/Executables/AtlasModules/Toggles/Interface/Home.psd1:11	2	3	0		0	si	OK
+explorer.home.restore	10	Implemented	atlas	package/Executables/AtlasModules/Toggles/Interface/Home.psd1:11	2	3	0		0	si	OK
+explorer.long-paths.enable	10	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/explorer/enable-long-paths.psd1:5.	0	1	0		0	no	OK
+explorer.quick-access.hide	10	Implemented	atlas	package/Executables/AtlasModules/Toggles/Interface/QuickAccess.psd1:12	1	1	0		0	no	OK
+explorer.recent-items.disable	10	Specified	atlas	package/Executables/AtlasModules/Toggles/Interface/RecentItems.psd1:13	9	9	2	machine-action,user-action	1	si	OK
+explorer.removable-drives.sidebar	10	Implemented	atlas	package/Executables/AtlasModules/Toggles/Interface/RemovableDrivesInSidebar.psd1:11	2	2	0		0	si	OK
+explorer.shortcut-icon.classic	10	Implemented	atlas	package/Executables/AtlasModules/Toggles/Interface/ShortcutIcon.psd1:11	1	1	0		0	no	OK
+explorer.shortcut-text.hide	10	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/explorer/remove-shortcut-text.psd1:5.	0	1	0		0	no	OK
+ui.context-menu.classic	10	Specified	winutil	config/tweaks.json:1172	1	1	1	command	0	si	OK
+ui.lockscreen.hide	10	Implemented	winutil	config/tweaks.json:1795	1	1	0		0	no	OK
+ui.logon.acrylic-blur	10	Implemented	winutil	config/tweaks.json:1777	1	1	0		0	no	OK
+ui.notifications.center-hide	10	Implemented	winutil	config/tweaks.json:1116	2	2	0		0	no	OK
+ui.numlock.startup	10	Implemented	winutil	config/tweaks.json:1661	2	2	0		0	no	OK
+ui.scrollbars.always-visible	10	Implemented	winutil	config/tweaks.json:1571	1	1	0		0	no	OK
+ui.snap-layouts.disable	10	Implemented	atlas	package/Executables/AtlasModules/Toggles/Interface/SnapLayouts.psd1:11	2	2	0		0	no	OK
+ui.snapping.windows	10	Implemented	winutil	config/tweaks.json:1687	1	1	0		0	no	OK
+ui.taskbar.end-task	10	Implemented	winutil	config/tweaks.json:920	1	1	0		0	no	OK
+ui.taskbar.icons-centered	10	Implemented	winutil	config/tweaks.json:1874	1	1	0		1	no	OK
+ui.taskbar.search-icon	10	Implemented	winutil	config/tweaks.json:1902	1	1	0		0	no	OK
+ui.taskbar.task-view-button	10	Implemented	winutil	config/tweaks.json:1920	1	1	0		0	no	OK
+ui.theme.dark	10	Implemented	winutil	config/tweaks.json:1413	2	2	0		2	no	OK
+ui.verbose-messages.enable	10	Implemented	winutil	config/tweaks.json:1511	1	1	0		0	no	OK
+ui.visual-effects.minimal	10	Implemented	atlas	package/Executables/AtlasModules/Toggles/Interface/Animation.psd1:11	11	11	0		0	no	OK
+network.dns.servers	11	Specified	winutil	config/tweaks.json:1990	0	0	0		0	no	OK
+network.file-sharing	11	Specified	atlas	package/Executables/AtlasModules/Toggles/General/FileSharing.psd1:2	0	0	4	command,machine-action,user-action	0	no	OK
+network.ipv6.disable	11	Specified	winutil	config/tweaks.json:1266	1	0	1	unexpressed	0	no	OK
+network.ipv6.prefer-ipv4	11	Implemented	winutil	config/tweaks.json:1208	1	1	0		0	no	OK
+network.llmnr.disable	11	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/networking/disable-llmnr.psd1:6.	0	1	0		0	no	OK
+network.panel.connections	11	Specified	winutil	config/feature.json:215	0	0	0		0	no	OK
+network.smb.anonymous-access.restrict	11	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/restrict-anonymous-access.psd1:6.	0	1	0		0	no	OK
+network.smb.anonymous-enumeration.restrict	11	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/restrict-anonymous-enumeration.psd1:6	0	1	0		0	no	OK
+network.smb.bandwidth-throttling.disable	11	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/networking/shares/disable-smb-bandwidth-throttling.psd1:6.	0	1	0		0	no	OK
+network.ssh-server.enable	11	Specified	winutil	config/feature.json:354	0	0	0		0	si	OK
+network.teredo.disable	11	Specified	winutil	config/tweaks.json:1224	1	0	1	unexpressed	0	no	OK
+services.atlas.cbs-repair-source-policy	12	Specified	atlas	package/Executables/AtlasModules/Scripts/Modules/Atlas.Software/Domain/CbsPackages.ps1::Remove-AtlasCbsRepairSourcePolicy#0.	0	0	0		0	no	OK
+updates.cbs-repair-source	12	Specified	atlas	package/Executables/AtlasModules/Toggles/Troubleshooting/RepairWindowsComponents.ps1.	0	0	0		0	no	OK
+updates.defer-feature-updates	12	Implemented	winutil	config/tweaks.json	0	2	0		0	no	OK
+updates.defer-quality-updates	12	Implemented	winutil	config/tweaks.json	0	2	0		0	no	OK
+updates.delivery-optimization	12	Implemented	winutil	config/tweaks.json	1	2	0		0	no	OK
+updates.disable-insider	12	Implemented	winutil	config/feature.json	0	1	0		0	no	OK
+updates.disable-nagging	12	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/tweaks.manifest.psd1.	0	1	0		0	no	OK
+updates.exclude-wu-drivers	12	Implemented	winutil	config/tweaks.json	0	1	0		0	no	OK
+updates.feature-install	12	Specified	winutil	config/feature.json	0	0	0		0	no	OK
+updates.msrt-telemetry.disable	12	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-msrt-telemetry.psd1.	0	3	0		0	no	OK
+updates.no-auto-reboot	12	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/windows-update/disable-auto-reboot.psd1:8,11.	0	2	0		0	no	OK
+updates.pause-updates	12	Implemented	atlas	package/Executables/AtlasModules/Toggles/catalog.json	0	3	0		0	no	OK
+updates.system-restore-point.create	12	Specified	winutil	config/tweaks.json:914	0	0	0		0	no	OK
+updates.windows-preparation	12	Specified	atlas	package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:3-10,16-17,21-28.	0	0	0		0	no	OK
+updates.windows-transition	12	Implemented	atlas	package/Executables/AtlasModules/Scripts/Preparation/WindowsTransition.ps1.	0	3	0		0	no	OK
+updates.windows-update.mode	12	Implemented	winutil	config/tweaks.json	0	11	0		0	no	OK
+updates.windows-update.mode-tasks-and-files	12	Specified	atlas	package/Executables/AtlasModules/Toggles/Advanced/ToggleWindowsUpdates.ps1.	0	0	0		0	no	OK
+updates.windows-update.reset	12	Implemented	winutil	config/feature.json	0	14	0		0	no	OK
+updates.windows-update.reset-tasks-and-files	12	Specified	winutil	config/feature.json	0	0	0		0	no	OK
+security.adobe-url-blocklist.enable	13	Specified	winutil	config/tweaks.json:WPFTweaksBlockAdobeNet:1139.	0	0	0		0	si	OK
+security.app-browser-control.hide	13	Implemented	atlas	package/Executables/AtlasModules/Toggles/Security/HideAppBrowserControl.psd1:12	1	1	0		0	no	OK
+security.app-browser-control.show	13	Implemented	atlas	package/Executables/AtlasModules/Toggles/Security/HideAppBrowserControl.psd1:21	1	1	0		0	no	OK
+security.autologon-signon.disable	13	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/security/disable-automatic-restart-signon.psd1:6.	0	1	0		0	no	OK
+security.bitlocker.disable	13	Specified	winutil	config/tweaks.json:WPFTweaksDisableBitLocker:657.	0	0	0		0	no	OK
+security.defender.disable	13	Specified	atlas	package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Defender.ps1:263.	0	0	0		0	no	OK
+security.defender.enable	13	Specified	atlas	package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Defender.ps1:263.	0	0	0		0	no	OK
+security.fth.disable	13	Implemented	atlas	package/Executables/AtlasModules/Toggles/Security/FaultTolerantHeap.psd1:12	1	1	0		0	no	OK
+security.fth.enable	13	Implemented	atlas	package/Executables/AtlasModules/Toggles/Security/FaultTolerantHeap.psd1:21	1	1	0		0	no	OK
+security.mitigations.enable	13	Specified	atlas	package/Executables/AtlasModules/Toggles/Security/Mitigations.psd1:40	0	0	1	machine-action	0	no	OK
+security.mitigations.windows-default	13	Specified	atlas	package/Executables/AtlasModules/Toggles/Security/Mitigations.psd1:24	7	0	8	machine-action,unexpressed	0	no	OK
+security.panel.firewall.open	13	Specified	winutil	config/feature.json:WPFPanelFirewall:314.	0	0	0		0	no	OK
+security.panel.security-maintenance.open	13	Specified	winutil	config/feature.json:WPFPanelSecurity:270.	0	0	0		0	no	OK
+security.rdp-unsigned-warnings.disable	13	Implemented	winutil	config/tweaks.json:WPFTweaksDisableWarningForUnsignedRdp:301.	2	2	0		0	no	OK
+security.recovery.safe-mode	13	Specified	atlas	package/Executables/AtlasModules/Scripts/Operations/SafeMode.ps1:6.	0	0	0		0	no	OK
+security.remote-assistance.disable	13	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/security/disable-remote-assistance.psd1:5.	0	2	0		0	no	OK
+security.sam-anonymous.block	13	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/security/block-anonymous-enum-sam.psd1:6.	0	1	0		0	no	OK
+security.security-health-tray.add	13	Implemented	atlas	package/Executables/AtlasModules/Scripts/Registry/SecurityHealthTray/enable.reg:3.	0	1	0		0	no	OK
+security.security-health-tray.remove	13	Implemented	atlas	package/Executables/AtlasModules/Scripts/Registry/SecurityHealthTray/disable.reg:3.	0	1	0		0	no	OK
+security.uac.secure-desktop.disable	13	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/security/disable-uac-secure-desktop.psd1:5.	0	1	0		0	no	OK
+security.vbs.disable	13	Specified	atlas	package/Executables/AtlasModules/Toggles/Security/VbsState.psd1:8.	0	0	3	command,machine-action	0	no	OK
+security.vbs.enable	13	Specified	atlas	package/Executables/AtlasModules/Toggles/Security/VbsState.psd1:16.	0	0	3	command,machine-action	0	no	OK
+security.windows-security.configuration	13	Specified	atlas	NO_VERIFICADO.	0	0	0		0	no	OK
+security.windows-security.hide-unused-pages	13	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/debloat/hide-unused-security-pages.psd1:5.	0	3	0		0	no	OK
+privacy.telemetry.no-telemetry-package	14	Specified	atlas	package/Executables/AtlasModules/Toggles/Troubleshooting/TelemetryComponents.ps1:25-36	0	0	4	command,machine-action	0	no	OK
+repair.disk-check	14	Implemented	winutil	functions/public/Invoke-WPFSystemRepair.ps1:19.	0	0	0		0	no	OK
+repair.dism-restore-health	14	Implemented	winutil	functions/public/Invoke-WPFSystemRepair.ps1:34	0	0	0		0	no	OK
+repair.dns-benchmark	14	Specified	winutil	functions/private/Get-WinUtilDNSBenchmark.ps1.	0	0	0		0	no	OK
+repair.edge-state-detection	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Entry/Test-EdgeState.cmd:82-84	0	0	0		0	no	OK
+repair.environment-report	14	Specified	winutil	functions/private/Get-WinUtilEnvironmentReport.ps1	0	0	0		0	no	OK
+repair.explorer-restart	14	Implemented	winutil	functions/private/Invoke-WinUtilExplorerUpdate.ps1:37-38.	0	0	0		0	no	OK
+repair.installed-appx-detection	14	Specified	winutil	functions/private/Get-WinUtilInstalledAPPX.ps1.	0	0	0		0	no	OK
+repair.microsoft-store-reset	14	Implemented	atlas	package/Executables/AtlasModules/Scripts/Preparation/Update-Windows.ps1:1601.	0	0	0		0	no	OK
+repair.network-adapter-defaults	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Modules/Atlas.Network/Domain/Defaults.ps1:106-115,163-186	0	0	0		0	no	OK
+repair.network-configuration-reset	14	Implemented	winutil	functions/public/Invoke-WPFFixesNetwork.ps1:2-3.	0	0	0		0	no	OK
+repair.ntp-fix	14	Implemented	winutil	functions/public/Invoke-WPFFixesNTPPool.ps1:12.	0	2	0		0	no	OK
+repair.package-log-summary	14	Specified	winutil	functions/private/Get-WinUtilPackageLogSummary.ps1.	0	0	0		0	no	OK
+repair.process-explorer-install-removal	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Operations/ProcessExplorer-Package.ps1:659-699,737-743.	0	0	0		0	no	OK
+repair.recent-logs	14	Specified	winutil	functions/private/Get-WinUtilRecentLogs.ps1.	0	0	0		0	no	OK
+repair.safe-mode	14	Specified	atlas	package/Executables/AtlasModules/Toggles/Troubleshooting/SafeMode.ps1	0	0	0		0	no	OK
+repair.service-state-backup	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Install/Phases/Invoke-ServicesPhase.ps1:23.	0	0	0		0	no	OK
+repair.service-state-restoration	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Entry/Invoke-AtlasResetServices.ps1:112-114	0	0	0		0	no	OK
+repair.sfc-scan	14	Implemented	winutil	functions/public/Invoke-WPFSystemRepair.ps1:29	0	0	0		0	no	OK
+repair.system-health-check	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Entry/Test-AtlasHealth.ps1	0	0	0		0	no	OK
+repair.tweak-state-detection	14	Specified	winutil	functions/private/Get-WinUtilTweaksStateReport.ps1.	0	0	0		0	no	OK
+repair.windows-installer-errors	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Modules/Atlas.Security/Domain/Permissions.ps1.	0	0	0		0	no	OK
+repair.winget-reinstall	14	Specified	winutil	functions/public/Invoke-WPFFixesWinget.ps1:12	0	0	0		0	no	OK
+repair.winget-trust-verification	14	Specified	atlas	package/Executables/AtlasModules/Scripts/Entry/Test-TrustedWinget.ps1.	0	0	0		0	no	OK
+cleanup.temp.user	1	Implemented	winutil	config/tweaks.json#WPFTweaksDeleteTempFiles	0	0	0		0	no	OK
+cleanup.temp.system	1	Implemented	winutil	config/tweaks.json#WPFTweaksDeleteTempFiles	0	0	0		0	no	OK
+cleanup.delivery.optimization	1	Implemented	winutil	config/tweaks.json#WPFTweaksDeliveryOptimization	0	1	0		0	no	OK
+cleanup.wer.reports	1	Implemented	atlas	package/Executables/AtlasModules/Scripts/Install/Tasks/Invoke-DiskCleanup.ps1	0	1	0		0	no	OK
+cleanup.recycle.bin	1	Implemented	atlas	package/Executables/AtlasModules/Scripts/Install/Tasks/Invoke-DiskCleanup.ps1	0	1	0		0	no	OK
+cleanup.winsxs.component	1	Implemented	winutil	config/tweaks.json#WPFTweaksDiskCleanup	0	0	0		0	no	OK
+cleanup.memory.dumps	1	Implemented	atlas	package/Executables/AtlasModules/Scripts/Install/Tasks/Invoke-DiskCleanup.ps1	0	0	0		0	no	OK
+cleanup.winsxs.resetbase	1	Specified	winutil	config/tweaks.json#WPFTweaksDiskCleanup	0	0	2	command	0	no	OK
+debloat.appx.consumer	2	Implemented	winutil	config/appx.json	0	0	0		0	no	OK
+debloat.cortana.remove	2	Implemented	winutil	package/Executables/AtlasModules/Scripts/Modules/Atlas.Appx/Domain/Removal.ps1	0	0	0		0	no	OK
+debloat.onedrive.uninstall	2	Implemented	winutil	config/tweaks.json#WPFTweaksRemoveOneDrive	0	0	0		0	no	OK
+debloat.edge.policies	2	Implemented	winutil	config/tweaks.json#WPFTweaksEdgeDebloat	17	17	0		0	no	OK
+debloat.start.websearch	2	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/privacy/search-settings.psd1	1	11	0		0	no	OK
+debloat.windows.ai.recall	2	Specified	winutil	config/tweaks.json#WPFTweaksWindowsAI	3	5	10	command,unexpressed	0	si	OK
+debloat.copilot.remove	2	Specified	winutil	config/tweaks.json#WPFTweaksWindowsAI	4	2	11	command,machine-action,unexpressed	0	no	OK
+debloat.content.delivery	2	Implemented	winutil	config/tweaks.json#WPFTweaksConsumerFeatures	0	20	0		0	no	OK
+debloat.telemetry.appx	2	Implemented	winutil	config/appx.json	0	0	0		0	no	OK
+debloat.edge.remove	2	Specified	winutil	config/tweaks.json#WPFTweaksRemoveEdge	0	0	1	command	0	no	OK
+debloat.widgets.disable	2	Implemented	atlas	package/Executables/AtlasModules/Toggles/General/Widgets.psd1	3	3	0		1	no	OK
+debloat.explorer.home-gallery	2	Implemented	winutil	config/tweaks.json#WPFTweaksRemoveHomeAndGallery	3	3	0		0	no	OK
+debloat.start.recommendations	2	Implemented	winutil	config/tweaks.json#WPFToggleStartMenuRecommendations	3	3	0		1	no	OK
+debloat.store.search	2	Specified	winutil	config/tweaks.json#WPFTweaksDisableStoreSearch	0	0	1	command	0	no	OK
+debloat.explorer.auto-folder-discovery	2	Specified	winutil	config/tweaks.json#WPFTweaksDisableExplorerAutoDiscovery	0	0	3	command	0	no	OK
+debloat.devices.companion-apps	2	Implemented	winutil	config/tweaks.json#WPFTweaksPreventDeviceMetadataFromNetwork	1	1	0		0	no	OK
+debloat.drivers.razer	2	Specified	winutil	config/tweaks.json#WPFTweaksRazerBlock	2	2	3	command	0	no	OK
+debloat.drivers.logitech	2	Specified	winutil	config/tweaks.json#WPFTweaksLogiBlock	0	0	5	command	0	no	OK
+debloat.network.adobe-blocklist	2	Specified	winutil	config/tweaks.json#WPFTweaksBlockAdobeNet	0	0	0		0	no	OK
+privacy.browser.brave-debloat	2	Implemented	winutil	config/tweaks.json#WPFTweaksBraveDebloat	12	12	0		0	no	OK
+debloat.start.layout	2	Specified	atlas	package/Executables/AtlasModules/Scripts/Modules/Atlas.Shell/Domain/Start.ps1	0	0	0		0	no	OK
+debloat.settings.home	2	Implemented	winutil	config/tweaks.json#WPFToggleHideSettingsHome	1	1	0		0	no	OK
+privacy.telemetry.diagtrack	3	Implemented	winutil	config/tweaks.json#WPFTweaksTelemetry	0	2	0		0	no	OK
+privacy.telemetry.dmwappush	3	Specified	winutil	functions/private/Invoke-WinUtilISOScript.ps1	0	1	0		0	no	OK
+privacy.advertising.id	3	Implemented	winutil	config/tweaks.json#WPFTweaksTelemetry	0	3	0		0	no	OK
+privacy.activity.history	3	Implemented	winutil	config/tweaks.json#WPFTweaksActivity	3	3	0		0	no	OK
+privacy.feedback.frequency	3	Implemented	winutil	config/tweaks.json#WPFTweaksTelemetry	0	3	0		0	no	OK
+privacy.location.sensors	3	Implemented	winutil	config/tweaks.json#WPFTweaksLocation	4	4	0		0	no	OK
+privacy.ceip.tasks	3	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/debloat/disable-scheduled-tasks.psd1	0	1	0		0	no	OK
+privacy.diagnostic.data.level	3	Implemented	winutil	config/tweaks.json#WPFTweaksTelemetry	0	7	0		0	no	OK
+privacy.kms.activation.telemetry	3	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/privacy/telemetry/disable-activation-telemetry.psd1	0	1	0		0	no	OK
+services.atlas.bluetooth	4	Specified	atlas	package/Executables/AtlasModules/Toggles/Services/Bluetooth.psd1:13	2	34	4	machine-action,unexpressed,user-action	0	no	OK
+services.atlas.lanmanworkstation	4	Specified	atlas	package/Executables/AtlasModules/Toggles/Services/LanmanWorkstation.psd1:11	0	14	1	machine-action	0	si	OK
+services.atlas.networkdiscovery	4	Implemented	atlas	package/Executables/AtlasModules/Toggles/Services/NetworkDiscovery.psd1:11	0	8	0		0	no	OK
+services.atlas.nvidiadisplaycontainer	4	Specified	atlas	package/Executables/AtlasModules/Toggles/Services/NVidiaDisplayContainer.psd1:11	0	0	1	machine-action	0	no	OK
+services.atlas.printing	4	Specified	atlas	package/Executables/AtlasModules/Toggles/Services/Printing.psd1:11	0	0	1	machine-action	0	no	OK
+services.atlas.superfetch	4	Specified	atlas	package/Executables/AtlasModules/Toggles/Services/SuperFetch.psd1:11	0	0	1	machine-action	0	no	OK
+services.winutil.cscservice	4	Implemented	winutil	config/tweaks.json:WPFTweaksServices	1	2	0		0	no	OK
+services.winutil.diagtrack	4	Implemented	winutil	config/tweaks.json:WPFTweaksServices	1	2	0		0	no	OK
+services.winutil.mapsbroker	4	Implemented	winutil	config/tweaks.json:WPFTweaksServices	1	2	0		0	no	OK
+services.winutil.sharedaccess	4	Implemented	winutil	config/tweaks.json:WPFTweaksServices	1	2	0		0	no	OK
+services.winutil.storsvc	4	Implemented	winutil	config/tweaks.json:WPFTweaksServices	1	2	0		0	no	OK
+services.winutil.svchostsplit	4	Specified	winutil	config/tweaks.json:WPFTweaksSvcHostSplitting	0	0	0		0	si	OK
+graphics.mpo.disable-compat	5	Implemented	winutil	config/tweaks.json:1589	2	2	0		0	no	OK
+graphics.mpo.disable-full	5	Implemented	winutil	config/tweaks.json:1589	2	2	0		0	no	OK
+graphics.mpo.enable	5	Implemented	winutil	config/tweaks.json:1589	2	2	0		0	no	OK
+performance.background-apps.disable	5	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-background-apps.psd1:8	2	2	0		0	no	OK
+performance.background-apps.disable-winutil	5	Implemented	winutil	config/tweaks.json:1288	1	1	0		0	no	OK
+performance.background-apps.enable	5	Implemented	atlas	package/Executables/AtlasModules/Toggles/General/BackgroundApps.psd1:18	2	2	0		0	no	OK
+performance.cpu-idle.context-menu-add	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/CpuIdleContextMenu.psd1:2	12	0	12	unexpressed	0	no	OK
+performance.cpu-idle.context-menu-remove	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/CpuIdleContextMenu.psd1:2	0	0	0		0	no	OK
+performance.cpu-idle.disable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/CpuIdle.psd1:2	0	0	3	command,machine-action	0	no	OK
+performance.cpu-idle.enable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/CpuIdle.psd1:2	0	0	1	machine-action	0	no	OK
+performance.folder-discovery.disable	5	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-auto-folder-discovery.psd1:5-5.	0	2	0		0	no	OK
+performance.fso-game-bar.disable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/FSOGameBar.psd1:2	1	0	4	command,machine-action,unexpressed,user-action	0	no	OK
+performance.fso-game-bar.enable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/FSOGameBar.psd1:2	1	0	4	command,machine-action,unexpressed,user-action	0	no	OK
+performance.game-bar.disable	5	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-game-bar.psd1:6.	0	8	0		0	no	OK
+performance.maintenance.no-wake	5	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/config-automatic-maintenance.psd1:6.	0	1	0		0	no	OK
+performance.mmcss.responsiveness	5	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/config-mmcss.psd1:9.	0	1	0		0	no	OK
+performance.ntfs.optimize	5	Specified	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/system/optimize-ntfs.psd1:2.	0	0	0		0	no	OK
+performance.priority-separation.foreground	5	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/system/win32-priority-separation.psd1:3.	0	1	0		0	no	OK
+performance.run-with-priority.add	5	Specified	atlas	package/Executables/AtlasModules/Toggles/Interface/RunWithPriority.psd1:2	0	0	2	command,machine-action	0	no	OK
+performance.run-with-priority.remove	5	Specified	atlas	package/Executables/AtlasModules/Toggles/Interface/RunWithPriority.psd1:2	0	0	2	command,machine-action	0	no	OK
+performance.search-power-modes.respect	5	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/respect-power-modes-search.psd1:5.	0	1	0		0	no	OK
+performance.svchost-split.disable	5	Specified	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/system/disable-service-host-split.psd1:2	0	0	0		0	no	OK
+performance.timer-resolution.disable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/TimerResolution.psd1:2	1	0	4	command,machine-action,unexpressed	0	no	OK
+performance.timer-resolution.enable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/TimerResolution.psd1:2	1	0	4	command,machine-action,unexpressed	0	no	OK
+performance.visual-effects.best-performance	5	Implemented	winutil	config/tweaks.json:795	10	11	0		0	no	OK
+power.fast-startup.disable	5	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/scripts/set-power-settings.psd1:6.	0	1	0		0	no	OK
+power.hibernation.disable	5	Specified	winutil	config/tweaks.json:32	2	0	3	machine-action,unexpressed	0	no	OK
+power.hibernation.enable	5	Specified	winutil	config/tweaks.json:32	2	0	3	machine-action,unexpressed	0	no	OK
+power.panel.power-options	5	Specified	winutil	config/feature.json:226	0	0	0		0	no	OK
+power.plan-file-association.add	5	Specified	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/explorer/import-power-plan.psd1:2.	0	0	0		0	no	OK
+power.saving.disable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/PowerSaving.psd1:2	0	0	3	command,machine-action	0	no	OK
+power.saving.enable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/PowerSaving.psd1:2	0	0	1	machine-action	0	no	OK
+power.sleep-study.disable	5	Specified	atlas	package/Executables/AtlasModules/Scripts/Tweaks/performance/disable-sleep-study.psd1:2	1	0	4	command,machine-action,unexpressed	0	no	OK
+power.sleep-study.enable	5	Specified	atlas	package/Executables/AtlasModules/Toggles/General/SleepStudy.psd1:2	1	0	4	command,machine-action,unexpressed	0	no	OK
+gaming.background-processes.control	6	Specified	atlas		0	0	0		0	no	OK
+gaming.driver-tools.links	6	Specified	atlas	package/Executables/AtlasDesktop/6.	0	0	0		0	no	OK
+gaming.fps.compare	6	Specified	atlas		0	0	0		0	no	OK
+gaming.fps.log	6	Specified	atlas		0	0	0		0	no	OK
+gaming.game.detect	6	Specified	atlas		0	0	0		0	no	OK
+gaming.prepare.auto	6	Specified	atlas		0	0	0		0	no	OK
+gaming.profile.disable	6	Specified	atlas		0	0	0		0	no	OK
+gaming.profile.enable	6	Specified	atlas		0	0	0		0	no	OK
+gaming.profile.per-game	6	Specified	atlas		0	0	0		0	no	OK
+gaming.secondary-apps.reduce	6	Specified	atlas		0	0	0		0	no	OK
+gaming.services.suspend	6	Specified	atlas		0	0	0		0	no	OK
+gaming.session.restore	6	Specified	atlas		0	0	0		0	no	OK
+background.search-indexing.disable	7	Specified	atlas	package/Executables/AtlasModules/Toggles/General/Indexing.psd1:10	0	0	1	machine-action	0	no	OK
+background.search-indexing.full	7	Specified	atlas	package/Executables/AtlasModules/Toggles/General/Indexing.psd1:24	0	0	1	machine-action	0	no	OK
+background.search-indexing.minimal	7	Specified	atlas	package/Executables/AtlasModules/Toggles/General/Indexing.psd1:17	0	0	1	machine-action	0	no	OK
+background.store-archiving.disable	7	Implemented	atlas	package/Executables/AtlasModules/Toggles/General/AppStoreArchiving.psd1:12	1	1	0		0	no	OK
+background.store-archiving.enable	7	Implemented	atlas	package/Executables/AtlasModules/Toggles/General/AppStoreArchiving.psd1:21	1	1	0		0	no	OK
+debloat.widgets.remove	7	Specified	winutil	config/tweaks.json:61	0	0	5	command	1	no	OK
+memory.background-apps.manage	7	Specified	atlas		0	0	0		0	no	OK
+memory.processes.detect-resident	7	Specified	atlas		0	0	0		0	no	OK
+memory.processes.detect-unneeded	7	Specified	atlas		0	0	0		0	no	OK
+memory.ram.gaming-prepare	7	Specified	atlas		0	0	0		0	no	OK
+memory.ram.ranking	7	Specified	atlas		0	0	0		0	no	OK
+memory.ram.release	7	Specified	atlas		0	0	0		0	no	OK
+memory.ram.scan	7	Specified	atlas		0	0	0		0	no	OK
+memory.session.restore	7	Specified	atlas		0	0	0		0	no	OK
+memory.startup-apps.manage	7	Specified	atlas		0	0	0		0	no	OK
+boot.advanced-options.disable	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/AdvancedBootOptions.ps1:1.	0	0	0		0	no	OK
+boot.advanced-options.enable	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/AdvancedBootOptions.ps1:1.	0	0	0		0	no	OK
+boot.automatic-repair.disable	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/AutomaticRepair.ps1:1.	0	0	0		0	no	OK
+boot.automatic-repair.enable	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/AutomaticRepair.ps1:1.	0	0	0		0	no	OK
+boot.configuration.tune	8	Specified	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/bcdedit-tweaks.psd1:6.	0	0	0		0	no	OK
+boot.highest-mode.disable	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/HighestMode.ps1:1.	0	0	0		0	no	OK
+boot.highest-mode.enable	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/HighestMode.ps1:1.	0	0	0		0	no	OK
+boot.kernel-parameters.disable	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/KernelParameters.ps1:1.	0	0	0		0	no	OK
+boot.kernel-parameters.enable	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/KernelParameters.ps1:1.	0	0	0		0	no	OK
+boot.logo.hide	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/BootLogo.ps1:1.	0	0	0		0	no	OK
+boot.logo.show	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/BootLogo.ps1:1.	0	0	0		0	no	OK
+boot.menu.legacy	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/NewBootMenu.ps1:1.	0	0	0		0	no	OK
+boot.menu.standard	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/NewBootMenu.ps1:1.	0	0	0		0	no	OK
+boot.spinning-animation.hide	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/SpinningAnimations.ps1:2.	0	0	0		0	no	OK
+boot.spinning-animation.show	8	Implemented	atlas	package/Executables/AtlasModules/Toggles/Boot/SpinningAnimations.ps1:2.	0	0	0		0	no	OK
+boot.values.view	8	Specified	atlas	package/Executables/AtlasModules/Toggles/Boot/ViewCurrentValues.ps1:2.	0	0	0		0	no	OK
+power.ultimate-performance.disable	8	Specified	winutil	functions/public/Invoke-WPFUltimatePerformance.ps1:33.	0	0	0		0	no	OK
+power.ultimate-performance.enable	8	Specified	winutil	functions/public/Invoke-WPFUltimatePerformance.ps1:13.	0	0	0		0	no	OK
+startup.autologon.configure	8	Specified	winutil	functions/public/Invoke-WPFPanelAutologin.ps1:3.	0	0	0		0	no	OK
+startup.new-user.initialize	8	Specified	atlas	package/Executables/AtlasModules/Scripts/Tweaks/misc/add-newUser-script.psd1:3.	0	0	0		0	no	OK
+startup.shutdown-apps.force-close	8	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/startup-shutdown/force-end-shutdown-apps.psd1:6.	0	1	0		0	no	OK
+startup.shutdown-time.decrease	8	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/startup-shutdown/decrease-shutdown-time.psd1:5.	0	2	0		0	no	OK
+startup.startup-delay.disable	8	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/startup-shutdown/disable-startup-delay.psd1:5.	0	1	0		0	no	OK
+startup.user-shell.refresh	8	Implemented	atlas	package/Executables/AtlasModules/Scripts/Operations/Invoke-AtlasUserShellRefresh.ps1:19.	0	0	0		0	no	OK
+startup.user-upgrade.register	8	Specified	atlas	package/Executables/AtlasModules/Scripts/Tweaks/misc/register-user-upgrade.psd1:6.	0	0	0		0	no	OK
+system.error-reporting.crash-control	9	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/system/crash-control-qol.psd1:5-11.	0	5	0		0	no	OK
+system.error-reporting.wpbt-disable	9	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/system/disable-wpbt.psd1:8.	0	1	0		0	no	OK
+system.game-mode.enable	9	Implemented	winutil	config/tweaks.json#WPFToggleGameMode	2	2	0		0	no	OK
+system.hibernation.hide	9	Specified	atlas	package/Executables/AtlasModules/Toggles/General/Hibernation.psd1:12	1	1	1	machine-action	0	si	OK
+system.keyboard-shortcuts.disable	9	Implemented	atlas	package/Executables/AtlasModules/Toggles/Interface/KeyboardShortcuts.psd1:11	3	3	0		0	no	OK
+system.location.consent-deny	9	Specified	atlas	package/Executables/AtlasModules/Toggles/General/Location.psd1:14	2	6	1	machine-action	0	si	OK
+system.menu-delay.disable	9	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/shell/disable-menu-delay.psd1:5.	0	1	0		0	no	OK
+system.mitigations.disable	9	Specified	atlas	package/Executables/AtlasModules/Toggles/Security/Mitigations.psd1:12	4	4	1	machine-action	0	si	OK
+system.mouse-acceleration.enable	9	Implemented	winutil	config/tweaks.json#WPFToggleMouseAcceleration	3	3	0		0	no	OK
+system.network.location-wizard.disable	9	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/shell/disable-network-location-wizard.psd1:5.	0	1	0		0	no	OK
+system.oem-information.identify	9	Specified	atlas	package/Executables/AtlasModules/Scripts/Tweaks/misc/config-oem-information.psd1:5-7.	0	3	0		0	no	OK
+system.registry-backup.enable	9	Specified	winutil	config/feature.json#WPFFeatureRegBackup	2	2	2	unexpressed	0	no	OK
+system.search-indexing.disable	9	Implemented	winutil	config/tweaks.json#WPFTweaksDisableSearchIndexing.	1	2	0		0	no	OK
+system.services.manual-profile	9	Implemented	winutil	config/tweaks.json#WPFTweaksServices.	1	5	0		0	no	OK
+system.settings-page-visibility.hide	9	Implemented	atlas	package/Executables/AtlasModules/Scripts/Tweaks/qol/set-hidden-settings-pages.ps1:5	0	1	0		0	no	OK
+system.sleep.s0-network-keep	9	Implemented	winutil	config/tweaks.json#WPFToggleStandbyFix	1	1	0		0	no	OK
+system.sleep.s3-enable	9	Implemented	winutil	config/tweaks.json#WPFToggleS3Sleep	1	1	0		0	no	OK
+system.time.ntp-servers	9	Specified	atlas	package/Executables/AtlasModules/Scripts/Tweaks/misc/config-time.psd1:9-10.	0	3	0		0	si	OK
+system.time.utc-rtc	9	Implemented	winutil	config/tweaks.json#WPFTweaksUTC	1	1	0		0	no	OK
+system.tray.battery-percentage	9	Implemented	winutil	config/tweaks.json:WPFToggleBatteryPercentage:registry:0.	1	1	0		0	no	OK

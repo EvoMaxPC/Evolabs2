@@ -1,14 +1,14 @@
   Determining projects to restore...
-  Restored D:\a\Evolabs2\Evolabs2\src\Evo.Detection\Evo.Detection.csproj (in 206 ms).
-  Restored D:\a\Evolabs2\Evolabs2\src\Evo.Windows\Evo.Windows.csproj (in 6.58 sec).
-  Restored D:\a\Evolabs2\Evolabs2\tests\Evo.Catalog.Tests\Evo.Catalog.Tests.csproj (in 7.74 sec).
-  Restored D:\a\Evolabs2\Evolabs2\tests\Evo.Engine.Tests\Evo.Engine.Tests.csproj (in 1.13 sec).
-  Restored D:\a\Evolabs2\Evolabs2\tests\Evo.Windows.Tests\Evo.Windows.Tests.csproj (in 7.34 sec).
-  Restored D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\Evo.App.Tests.csproj (in 7.74 sec).
-  Restored D:\a\Evolabs2\Evolabs2\src\Evo.Testing\Evo.Testing.csproj (in 2 ms).
-  Restored D:\a\Evolabs2\Evolabs2\tests\Evo.Core.Tests\Evo.Core.Tests.csproj (in 4 ms).
-  Restored D:\a\Evolabs2\Evolabs2\src\Evo.Engine\Evo.Engine.csproj (in 2 ms).
-  Restored D:\a\Evolabs2\Evolabs2\tests\Evo.Detection.Tests\Evo.Detection.Tests.csproj (in 4 ms).
-  Restored D:\a\Evolabs2\Evolabs2\src\Evo.Core\Evo.Core.csproj (in 1 ms).
+  Restored D:\a\Evolabs2\Evolabs2\src\Evo.Windows\Evo.Windows.csproj (in 3.38 sec).
+  Restored D:\a\Evolabs2\Evolabs2\tests\Evo.Engine.Tests\Evo.Engine.Tests.csproj (in 5.2 sec).
+  Restored D:\a\Evolabs2\Evolabs2\tests\Evo.Core.Tests\Evo.Core.Tests.csproj (in 5.2 sec).
+  Restored D:\a\Evolabs2\Evolabs2\tests\Evo.Detection.Tests\Evo.Detection.Tests.csproj (in 1.74 sec).
+  Restored D:\a\Evolabs2\Evolabs2\tests\Evo.Windows.Tests\Evo.Windows.Tests.csproj (in 5.2 sec).
+  Restored D:\a\Evolabs2\Evolabs2\src\Evo.Core\Evo.Core.csproj (in 2 ms).
   Restored D:\a\Evolabs2\Evolabs2\src\Evo.Catalog\Evo.Catalog.csproj (in 2 ms).
-  Restored D:\a\Evolabs2\Evolabs2\src\Evo.App\Evo.App.csproj (in 5 ms).
+  Restored D:\a\Evolabs2\Evolabs2\src\Evo.Testing\Evo.Testing.csproj (in 3 ms).
+  Restored D:\a\Evolabs2\Evolabs2\tests\Evo.Catalog.Tests\Evo.Catalog.Tests.csproj (in 7 ms).
+  Restored D:\a\Evolabs2\Evolabs2\src\Evo.App\Evo.App.csproj (in 12 ms).
+  Restored D:\a\Evolabs2\Evolabs2\src\Evo.Engine\Evo.Engine.csproj (in 3 ms).
+  Restored D:\a\Evolabs2\Evolabs2\src\Evo.Detection\Evo.Detection.csproj (in 3 ms).
+  Restored D:\a\Evolabs2\Evolabs2\tests\Evo.App.Tests\Evo.App.Tests.csproj (in 11 ms).

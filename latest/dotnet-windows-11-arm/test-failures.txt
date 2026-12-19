@@ -1,1 +1,6 @@
-sin tests fallidos
+Evo.App.Tests.RollbackReportingTests.AppendError_AfterRollback_PreservesPreviousReport (Evo.App.Tests): Assert.Contains() Failure: Sub-string not found
+String:    "[Execute] cap.error-history\r\n  Acciones: "···
+Not found: "No reversibles: 1"
+   at Evo.App.Tests.RollbackReportingTests.AppendError_AfterRollback_PreservesPreviousReport() in /_/tests/Evo.App.Tests/RollbackReportingTests.cs:line 145
+--- End of stack trace from previous location ---
+

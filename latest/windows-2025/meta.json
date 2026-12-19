@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "label": "windows-2025",
+  "status": "success",
+  "run_id": "50445321707",
+  "run_attempt": "1",
+  "sha": "fa97c99bcbe151c75c89253b20e61f62e446b4b5",
+  "repository": "EvoMaxPC/Evolabs2",
+  "runner_name": "GitHub Actions 1000002789",
+  "runner_os": "Windows",
+  "runner_image": "win25-vs2026",
+  "generated_utc": "2026-12-19T04:49:23Z",
+  "ref": "refs/heads/main",
+  "event": "push",
+  "files": 4
+}

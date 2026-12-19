@@ -160,6 +160,14 @@ catch (Exception ex) when (ex is not OutOfMemoryException)
         }
 
         var deleted = context.Registry.DeleteKey(hive, deleteAction.KeyPath, deleteAction.Recursive);
+        if (!deleted)
+        {
+            return Task.FromResult(ActionResult.Fail(
+                action.Key,
+                "No se pudo borrar la clave de registro: el accesor informó de que no se realizó el borrado.",
+                snapshot.Summary(),
+                Describe(deleteAction)));
+        }
 
         context.Journal.Add(new RegistryDeleteKeyUndoEntry
         {
@@ -177,7 +185,7 @@ catch (Exception ex) when (ex is not OutOfMemoryException)
         return Task.FromResult(ActionResult.Ok(
             action.Key,
             snapshot.Summary(),
-            deleted ? "deleted" : "deleted-nothing",
+            "deleted",
             true,
             Describe(deleteAction)));
     }

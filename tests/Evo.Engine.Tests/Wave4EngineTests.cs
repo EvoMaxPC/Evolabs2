@@ -149,6 +149,26 @@ public sealed class Wave4EngineTests
         Assert.Equal(0, failing.DeleteKeyCalls);
     }
 
+    [Fact]
+    public async Task DeleteKey_AccessorRejectsDelete_ReturnsFailedWithoutJournal()
+    {
+        var harness = TestHarness.Create();
+        SeedTree(harness);
+        var registry = new RefusingDeleteKeyRegistry(harness.Registry);
+        var journal = new UndoJournal();
+
+        var result = await new RegistryDeleteKeyExecutor().ExecuteAsync(
+            DeleteKeyAction(recursive: true),
+            ContextFor(harness, journal, registry: registry));
+
+        Assert.Equal(ActionStatus.Failed, result.Status);
+        Assert.False(result.Applied);
+        Assert.Contains("no se realizó el borrado", result.ErrorMessage, StringComparison.Ordinal);
+        Assert.Empty(journal.Entries);
+        Assert.Equal(1, registry.DeleteKeyCalls);
+        Assert.True(harness.Registry.KeyExists(RegistryHive.LocalMachine, KeyPath));
+    }
+
     /// <summary>T1 fail-closed: si la instantánea supera el límite documentado
     /// (valores/profundidad), el motor aborta sin borrar.</summary>
     [Fact]
@@ -1139,6 +1159,44 @@ public sealed class Wave4EngineTests
             DeleteKeyCalls++;
             return _inner.DeleteKey(hive, keyPath, recursive);
         }
+    }
+
+    /// <summary>Accesor con árbol legible cuyo borrado es rechazado.</summary>
+    private sealed class RefusingDeleteKeyRegistry : IRegistryAccessor, IRegistryTreeReader, IRegistryKeyCreator
+    {
+        private readonly FakeRegistryAccessor _inner;
+
+        public RefusingDeleteKeyRegistry(FakeRegistryAccessor inner) => _inner = inner;
+
+        public int DeleteKeyCalls { get; private set; }
+
+        public object? GetValue(RegistryHive hive, string keyPath, string valueName) =>
+            _inner.GetValue(hive, keyPath, valueName);
+
+        public void SetValue(RegistryHive hive, string keyPath, string valueName, object value,
+            RegistryValueKind kind) =>
+            _inner.SetValue(hive, keyPath, valueName, value, kind);
+
+        public bool DeleteValue(RegistryHive hive, string keyPath, string valueName) =>
+            _inner.DeleteValue(hive, keyPath, valueName);
+
+        public bool KeyExists(RegistryHive hive, string keyPath) =>
+            _inner.KeyExists(hive, keyPath);
+
+        public bool DeleteKey(RegistryHive hive, string keyPath, bool recursive)
+        {
+            DeleteKeyCalls++;
+            return false;
+        }
+
+        public IReadOnlyList<string> GetSubKeyNames(RegistryHive hive, string keyPath) =>
+            _inner.GetSubKeyNames(hive, keyPath);
+
+        public IReadOnlyList<string> GetValueNames(RegistryHive hive, string keyPath) =>
+            _inner.GetValueNames(hive, keyPath);
+
+        public void EnsureKey(RegistryHive hive, string keyPath) =>
+            _inner.EnsureKey(hive, keyPath);
     }
 
     /// <summary>Accesor cuya enumeración del árbol falla (instantánea imposible).</summary>

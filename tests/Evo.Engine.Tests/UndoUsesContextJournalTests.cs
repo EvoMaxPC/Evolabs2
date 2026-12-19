@@ -217,4 +217,59 @@ public sealed class UndoUsesContextJournalTests
         Assert.Equal("1", entrada.PreviousState);
         Assert.Equal(1, entrada.PreviousValue);
     }
+
+    [Fact]
+    public async Task ExecuteAsync_SharedCoordinatorAndContextJournal_DoesNotDuplicateEntries()
+    {
+        var harness = TestHarness.Create();
+        const string key = @"SOFTWARE\Evo\SharedJournal";
+        harness.Registry.Seed(RegistryHive.LocalMachine, key, "A", 1);
+        var context = harness.Context(ExecutionMode.Execute) with
+        {
+            Journal = harness.Coordinator.Journal,
+        };
+        var actions = new CapabilityAction[]
+        {
+            SetDword(1, "A", "99", RegistryHiveKind.LocalMachine, key),
+        };
+        var contract = TestHarness.Contract(
+            actions, id: "cap.shared", risk: RiskLevel.Safe,
+            restore: RestoreLevel.SessionUndo, confirmation: ConfirmationType.None);
+
+        var summary = await harness.Coordinator.ExecuteAsync(
+            TestHarness.Plan(contract, actions), ExecutionMode.Execute, context);
+
+        Assert.Equal(1, summary.Succeeded);
+        Assert.Single(summary.UndoJournalEntry);
+        Assert.Single(context.Journal.Entries);
+        Assert.Single(harness.Coordinator.Journal.Entries);
+
+        var rollback = await harness.Coordinator.RollbackAsync(context);
+        Assert.Equal(1, rollback.Count);
+        Assert.Equal(1, (int?)harness.Registry.GetValue(RegistryHive.LocalMachine, key, "A"));
+    }
+
+    [Fact]
+    public async Task ExecuteAsync_DistinctCoordinatorAndContextJournals_EachReceivesOneEntry()
+    {
+        var harness = TestHarness.Create();
+        const string key = @"SOFTWARE\Evo\DistinctJournals";
+        harness.Registry.Seed(RegistryHive.LocalMachine, key, "A", 1);
+        var context = harness.Context(ExecutionMode.Execute);
+        var actions = new CapabilityAction[]
+        {
+            SetDword(1, "A", "99", RegistryHiveKind.LocalMachine, key),
+        };
+        var contract = TestHarness.Contract(
+            actions, id: "cap.distinct", risk: RiskLevel.Safe,
+            restore: RestoreLevel.SessionUndo, confirmation: ConfirmationType.None);
+
+        var summary = await harness.Coordinator.ExecuteAsync(
+            TestHarness.Plan(contract, actions), ExecutionMode.Execute, context);
+
+        Assert.Equal(1, summary.Succeeded);
+        Assert.Single(context.Journal.Entries);
+        Assert.Single(harness.Coordinator.Journal.Entries);
+        Assert.NotSame(context.Journal, harness.Coordinator.Journal);
+    }
 }

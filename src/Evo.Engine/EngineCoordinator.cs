@@ -503,7 +503,13 @@ public sealed class EngineCoordinator
             foreach (var entry in executionJournal.Entries)
             {
                 contextJournal.Add(entry);
-                Journal.Add(entry);
+                // Algunos llamantes usan coordinator.Journal como context.Journal.
+                // En ese caso ambos destinos son el mismo objeto: añadir dos veces
+                // duplicaría el deshacer y podría restaurar estados intermedios.
+                if (!object.ReferenceEquals(contextJournal, Journal))
+                {
+                    Journal.Add(entry);
+                }
             }
         }
 

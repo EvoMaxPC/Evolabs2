@@ -1,16 +1,16 @@
 {
   "schema": 1,
   "label": "dotnet-windows-11-arm",
-  "status": "success",
-  "run_id": "50445321570",
+  "status": "failure",
+  "run_id": "50455754025",
   "run_attempt": "1",
-  "sha": "fa97c99bcbe151c75c89253b20e61f62e446b4b5",
+  "sha": "9d539210932b729797c2e69cabcf78542b2cf331",
   "repository": "EvoMaxPC/Evolabs2",
-  "runner_name": "GitHub Actions 1000002786",
+  "runner_name": "GitHub Actions 1000002795",
   "runner_os": "Windows",
   "runner_image": "win11-vs2026-arm64",
-  "generated_utc": "2026-12-19T04:50:20Z",
-  "ref": "refs/heads/main",
+  "generated_utc": "2026-12-19T06:43:50Z",
+  "ref": "refs/heads/arena/8c9f753d-evolabs2",
   "event": "push",
   "files": 21
 }
